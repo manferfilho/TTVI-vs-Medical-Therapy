@@ -1,0 +1,63 @@
+#trial,TRISCEND II
+#source,UID 1 NEJMoa2401918.pdf page 7 Figure 2 panel B (Hospitalization for Heart Failure), vector drawing commands
+#extraction,"DP-112: page content stream tokenised, graphics state tracked, paths in page coordinates; no pixels read for the curve"
+#panel,B_hfh
+#arm,TTVR
+#arm_colour_in_source,"stroking CMYK (0.05, 0.39, 0.85, 0.05); confirmed against the in-plot Control and Valve replacement labels"
+#axis_calibration,"drawn tick marks of the same page: 11 y ticks (0 to 100 by 10) and 4 x ticks (0, 1, 6, 12 months), piecewise linear between ticks, which is exact at every tick"
+#origin,"leftmost drawn point maps to -0.001 months and +0.003 per cent; time written as 0.000, value floored at 0.0000"
+#reported_end,20.9
+#drawn_end,20.8835
+#deviation_drawn_minus_printed_pp,-0.016
+#n_at_risk_0_1_6_12_months,259 229 198 176
+#published_events_12m,NR (TRISCEND II publishes no event counts for these curves)
+#drawn_steps_to_12m,41
+#events_by_guyot_inversion_of_the_drawn_steps,50
+#truncation,"the drawn path ends at the 12-month tick; the terminal row carries the last value to 12.000"
+#rescaling,"none; no re-anchoring (DP-113)"
+#note,cumulative incidence per cent; one row per drawn step carrying the post-step value; x mapped piecewise at the drawn ticks 0, 1, 6, 12 months
+#guard,"DP-114: the anchor guard reads drawn_end, not reported_end"
+time_months,cuminc_pct,surv_prob
+0.0,0.0033,0.99997
+0.1613,1.1671,0.98833
+0.2154,1.9457,0.98054
+0.3234,3.1221,0.96878
+0.4045,3.5137,0.96486
+0.4584,4.3049,0.95695
+0.5395,4.7,0.953
+0.5665,5.0951,0.94905
+0.7554,5.4993,0.94501
+0.7824,5.9034,0.94097
+0.9175,6.3121,0.93688
+1.3451,6.7243,0.93276
+1.7211,7.1365,0.92863
+2.1835,7.5542,0.92446
+2.2124,7.9754,0.92025
+2.4146,8.3967,0.91603
+3.1662,9.2437,0.90756
+3.195,9.6649,0.90335
+3.5996,10.0916,0.89908
+4.0334,10.5132,0.89487
+4.0621,10.9394,0.89061
+4.2355,11.3655,0.88635
+4.3802,11.7871,0.88213
+4.6691,12.2132,0.87787
+4.7847,12.6358,0.87364
+4.9582,13.061,0.86939
+5.1607,13.4925,0.86507
+5.2472,13.9177,0.86082
+5.305,14.3484,0.85652
+5.4496,14.7754,0.85225
+5.5653,15.2051,0.84795
+6.4787,15.6313,0.84369
+7.0786,16.0619,0.83938
+7.6785,16.488,0.83512
+8.3085,16.9223,0.83078
+8.6386,17.3574,0.82643
+8.6987,17.7925,0.82207
+9.2686,18.6619,0.81338
+10.1385,19.106,0.80894
+10.2585,19.9835,0.80016
+11.5784,20.4322,0.79568
+11.9384,20.8835,0.79116
+12.0,20.8835,0.79116

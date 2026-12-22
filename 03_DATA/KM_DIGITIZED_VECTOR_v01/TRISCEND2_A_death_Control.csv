@@ -1,0 +1,40 @@
+#trial,TRISCEND II
+#source,UID 1 NEJMoa2401918.pdf page 7 Figure 2 panel A (Death from Any Cause), vector drawing commands
+#extraction,"DP-112: page content stream tokenised, graphics state tracked, paths in page coordinates; no pixels read for the curve"
+#panel,A_death
+#arm,Control
+#arm_colour_in_source,"stroking CMYK (0.65, 0.4, 0.0, 0.02); confirmed against the in-plot Control and Valve replacement labels"
+#axis_calibration,"drawn tick marks of the same page: 11 y ticks (0 to 100 by 10) and 4 x ticks (0, 1, 6, 12 months), piecewise linear between ticks, which is exact at every tick"
+#origin,"leftmost drawn point maps to -0.001 months and +0.003 per cent; time written as 0.000, value floored at 0.0000"
+#reported_end,15.2
+#drawn_end,15.2137
+#deviation_drawn_minus_printed_pp,+0.014
+#n_at_risk_0_1_6_12_months,133 123 112 96
+#published_events_12m,NR (TRISCEND II publishes no event counts for these curves)
+#drawn_steps_to_12m,18
+#events_by_guyot_inversion_of_the_drawn_steps,18
+#truncation,"the drawn path ends at the 12-month tick; the terminal row carries the last value to 12.000"
+#rescaling,"none; no re-anchoring (DP-113)"
+#note,cumulative incidence per cent; one row per drawn step carrying the post-step value; x mapped piecewise at the drawn ticks 0, 1, 6, 12 months
+#guard,"DP-114: the anchor guard reads drawn_end, not reported_end"
+time_months,cuminc_pct,surv_prob
+0.0,0.0031,0.99997
+0.8904,0.7941,0.99206
+0.9176,1.5905,0.9841
+2.6746,2.4166,0.97583
+3.0792,3.2517,0.96748
+3.484,4.0868,0.95913
+3.715,4.9166,0.95083
+5.8245,5.7607,0.94239
+6.6581,6.6076,0.93392
+7.4382,7.4607,0.92539
+7.4982,8.3085,0.91692
+8.1581,9.1571,0.90843
+8.3682,10.004,0.89996
+8.5182,10.8563,0.89144
+10.1983,11.7204,0.8828
+11.0085,12.5944,0.87406
+11.0386,13.4666,0.86533
+11.1584,14.3397,0.8566
+11.6983,15.2137,0.84786
+12.0,15.2137,0.84786

@@ -1,0 +1,27 @@
+section,quantity,unit,raster,vector,difference,note
+trial-level Cox,"TRISCEND II Figure 2A, all-cause death, 12 m [hazard ratio]",HR,0.871124,0.873198,0.002073,"feeds B_mortality_longest, C_cox_strat_mortality, C_rmst mortality, section K"
+trial-level Cox,"TRISCEND II Figure 2A, all-cause death, 12 m [SE of log HR]",SE,0.294709,0.294703,-6e-06,"feeds B_mortality_longest, C_cox_strat_mortality, C_rmst mortality, section K"
+trial-level Cox,"TRISCEND II Figure 2B, first HFH, 12 m [hazard ratio]",HR,0.772927,0.793313,0.020386,"feeds B_HFH_longest, C_cox_strat_HFH, C_rmst HFH, section K"
+trial-level Cox,"TRISCEND II Figure 2B, first HFH, 12 m [SE of log HR]",SE,0.229521,0.228648,-0.000873,"feeds B_HFH_longest, C_cox_strat_HFH, C_rmst HFH, section K"
+trial-level Cox,"TRISCEND II Figure 2C, death or HFH, 12 m [hazard ratio]",HR,0.865298,0.86797,0.002672,feeds F_composite_death_HFH_TRISCEND2 and the composite pool
+trial-level Cox,"TRISCEND II Figure 2C, death or HFH, 12 m [SE of log HR]",SE,0.195691,0.195686,-5e-06,feeds F_composite_death_HFH_TRISCEND2 and the composite pool
+trial-level Cox,"TRISCEND II Figure 2D, death or TV intervention, 12 m [hazard ratio]",HR,0.67736,0.681207,0.003847,feeds A_trial_effects only
+trial-level Cox,"TRISCEND II Figure 2D, death or TV intervention, 12 m [SE of log HR]",SE,0.261969,0.261955,-1.4e-05,feeds A_trial_effects only
+trial-level Cox,"TRILUMINATE Figure S5, first HFH, 350 cohort, 12 m [hazard ratio]",HR,1.267984,1.267776,-0.000208,NOT READ BY ANY DOWNSTREAM ANALYSIS: no QMD references the S5 or 350 stubs
+trial-level Cox,"TRILUMINATE Figure S5, first HFH, 350 cohort, 12 m [SE of log HR]",SE,0.300024,0.300025,1e-06,NOT READ BY ANY DOWNSTREAM ANALYSIS: no QMD references the S5 or 350 stubs
+trial-level Cox,"TRILUMINATE Figure S5, death or TV surgery, 350 cohort, 12 m [hazard ratio]",HR,0.89692,0.897269,0.000349,NOT READ BY ANY DOWNSTREAM ANALYSIS: no QMD references the S5 or 350 stubs
+trial-level Cox,"TRILUMINATE Figure S5, death or TV surgery, 350 cohort, 12 m [SE of log HR]",SE,0.343629,0.343628,-1e-06,NOT READ BY ANY DOWNSTREAM ANALYSIS: no QMD references the S5 or 350 stubs
+RMST tau = 365 d,"TRISCEND II, mortality [RMST difference]",days,-7.852294,-7.755712,0.096582,raster CI -24.4293 to 8.7247; vector CI -24.2705 to 8.7591
+RMST tau = 365 d,"TRISCEND II, HFH [RMST difference]",days,6.666512,5.46048,-1.206032,raster CI -16.8821 to 30.2152; vector CI -18.1586 to 29.0796
+stratified Cox,"C_cox_strat, mortality (TRILUMINATE 24 m + TRISCEND II 12 m)",HR,0.985147,0.985897,0.00075,"strata = trial, Efron ties"
+stratified Cox,"C_cox_strat, first HFH (TRILUMINATE 12 m + TRISCEND II 12 m)",HR,0.836342,0.847554,0.011211,"strata = trial, Efron ties"
+pooled random effects,"B_mortality_longest [HR, REML + Hartung-Knapp]",HR,0.857173,0.857633,0.00046,k = 5
+pooled random effects,B_mortality_longest [lower 95% CI],HR,0.521028,0.521255,0.000228,
+pooled random effects,B_mortality_longest [upper 95% CI],HR,1.410184,1.411081,0.000897,
+pooled random effects,B_mortality_longest [tau squared],log HR^2,0.033543,0.033599,5.6e-05,
+pooled random effects,B_mortality_longest [I squared],proportion,0.367728,0.367866,0.000138,
+pooled random effects,"B_HFH_longest [HR, REML + Hartung-Knapp]",HR,0.631043,0.635712,0.004669,k = 4
+pooled random effects,B_HFH_longest [lower 95% CI],HR,0.309916,0.310281,0.000365,
+pooled random effects,B_HFH_longest [upper 95% CI],HR,1.284913,1.302465,0.017552,
+pooled random effects,B_HFH_longest [tau squared],log HR^2,0.15995,0.163684,0.003734,
+pooled random effects,B_HFH_longest [I squared],proportion,0.77282,0.778084,0.005264,

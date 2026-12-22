@@ -1,0 +1,51 @@
+#trial,TRISCEND II
+#source,UID 1 NEJMoa2401918.pdf page 7 Figure 2 panel B (Hospitalization for Heart Failure), vector drawing commands
+#extraction,"DP-112: page content stream tokenised, graphics state tracked, paths in page coordinates; no pixels read for the curve"
+#panel,B_hfh
+#arm,Control
+#arm_colour_in_source,"stroking CMYK (0.65, 0.4, 0.0, 0.02); confirmed against the in-plot Control and Valve replacement labels"
+#axis_calibration,"drawn tick marks of the same page: 11 y ticks (0 to 100 by 10) and 4 x ticks (0, 1, 6, 12 months), piecewise linear between ticks, which is exact at every tick"
+#origin,"leftmost drawn point maps to -0.001 months and +0.003 per cent; time written as 0.000, value floored at 0.0000"
+#reported_end,26.1
+#drawn_end,26.1286
+#deviation_drawn_minus_printed_pp,+0.029
+#n_at_risk_0_1_6_12_months,133 116 100 79
+#published_events_12m,NR (TRISCEND II publishes no event counts for these curves)
+#drawn_steps_to_12m,29
+#events_by_guyot_inversion_of_the_drawn_steps,31
+#truncation,"the drawn path ends at the 12-month tick; the terminal row carries the last value to 12.000"
+#rescaling,"none; no re-anchoring (DP-113)"
+#note,cumulative incidence per cent; one row per drawn step carrying the post-step value; x mapped piecewise at the drawn ticks 0, 1, 6, 12 months
+#guard,"DP-114: the anchor guard reads drawn_end, not reported_end"
+time_months,cuminc_pct,surv_prob
+0.0,0.0033,0.99997
+0.0265,0.7549,0.99245
+0.1076,1.502,0.98498
+0.1613,2.2536,0.97746
+0.3774,3.006,0.96994
+0.4314,3.7657,0.96234
+0.4856,4.5218,0.95478
+0.6476,5.2779,0.94722
+0.7554,6.042,0.93958
+0.8634,6.8206,0.93179
+1.143,7.628,0.92372
+1.2007,8.4363,0.91564
+1.7499,9.2617,0.90738
+2.7616,10.0916,0.89908
+2.9927,10.9259,0.89074
+3.0505,11.7565,0.88244
+5.1317,12.6141,0.87386
+5.9409,13.4781,0.86522
+6.0587,14.3439,0.85656
+6.9287,15.2268,0.84773
+7.2286,16.1141,0.83886
+7.5284,17.0051,0.82995
+7.6185,17.897,0.82103
+7.8887,19.6844,0.80316
+8.6086,20.597,0.79403
+9.3284,21.506,0.78494
+10.1084,22.4195,0.7758
+10.5883,23.3457,0.76654
+11.5784,25.1934,0.74807
+11.9684,26.1286,0.73871
+12.0,26.1286,0.73871

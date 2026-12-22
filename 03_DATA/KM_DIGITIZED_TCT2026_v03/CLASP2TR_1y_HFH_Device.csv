@@ -1,0 +1,62 @@
+#trial,CLASP II TR
+#source,UID 5002 TCT2026_CLASP_II_TR_Arnold_2026-11-02_slides.pdf page 17 inset panel (raster 749x448 px extracted with pdfimages: CLASP_p17-005.png); Kaplan-Meier; mITT 294 device / 148 control
+#extraction,"Raster digitization on the author's computer, 18 Dec 2026: soft colour weight per arm; per column top edge of the line plus half the line width (3 px) for levels; monotone carry-forward; rises below max(0.12 pp, 0.4x100/n0) merged into the next step (README_KM_DIGITIZED v02 rule); each step timed at the centre of its vertical stroke (weighted x-centroid of the stroke's interior rows)"
+#panel,slide 17 inset (0 to 20 percent axis)
+#outcome,first_HFH
+#arm,device (PASCAL + OMT)
+#arm_colour_in_source,"blue, about RGB 65 167 200"
+#axis_calibration,"x: least squares on the 0, 30, 180, 365 d ticks (residuals -0.11, -0.04, 0.29, -0.14 px; 1 px = 0.567 d); y: ticks 0 and 20 percent, 12.2 px per pp"
+#occlusion,"device curves only: where no blue pixel is visible in a column and the grey control line there is a plain horizontal stroke (vertical extent <= 4 px), the device level is taken as that grey stroke's centre, because the blue line is hidden under it; a step first seen in such a column is timed where the blue line disappears"
+#reported_30d,2.0
+#reported_180d,8.8
+#reported_end,13.2
+#drawn_30d,2.05
+#drawn_180d,8.85
+#drawn_365d,13.2
+#drawn_end,13.2
+#deviation_drawn_minus_printed_pp,"+0.05 at 30 d, +0.05 at 180 d, -0.00 at 365 d"
+#reported_logrank_p,0.831
+#n_at_risk_0_30_180_365_days,294 284 251 230
+#drawn_steps_to_365d,35
+#verification,"at-risk numbers and printed estimates confirmed by two independent extractions (assessor A and assessor B, 10_VERIFICATION/TCT2026_TRIALS_20261218_v01)"
+#rescaling,"none; levels and times are as drawn (DP-113 principle)"
+#note,"cumulative incidence percentage; one row per drawn step carrying the post-step value; the terminal row carries the value forward to 365 d"
+#fix_v03,"n_at_risk line corrected: v02 carried both arms as a Python dict, read by R as NA"
+time_days,cuminc_pct,surv_prob
+0.000,0.0000,1.00000
+0.893,0.4098,0.99590
+4.692,1.0656,0.98934
+7.789,1.3934,0.98607
+13.486,1.7213,0.98279
+16.888,2.0492,0.97951
+30.979,2.4590,0.97541
+44.712,2.8279,0.97172
+48.679,3.1148,0.96885
+58.899,3.4426,0.96557
+60.184,3.8525,0.96148
+62.058,4.5082,0.95492
+73.148,4.9180,0.95082
+74.835,5.2459,0.94754
+83.854,5.5738,0.94426
+119.094,5.9836,0.94016
+120.114,6.3115,0.93689
+121.758,6.6393,0.93361
+132.689,7.0492,0.92951
+138.740,7.3770,0.92623
+145.774,7.7049,0.92295
+147.881,8.1148,0.91885
+159.707,8.4426,0.91557
+172.915,8.8525,0.91148
+181.859,9.1803,0.90820
+193.838,9.5082,0.90492
+203.977,9.9180,0.90082
+209.007,10.2459,0.89754
+210.778,10.6557,0.89344
+215.871,10.9836,0.89016
+221.165,11.3934,0.88607
+243.722,11.7213,0.88279
+260.860,12.1311,0.87869
+273.817,12.4590,0.87541
+284.989,12.8689,0.87131
+334.864,13.1967,0.86803
+365.000,13.1967,0.86803

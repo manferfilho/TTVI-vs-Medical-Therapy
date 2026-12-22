@@ -1,0 +1,22 @@
+BAYES_CONSOLE_LOG.txt written 2026-12-18 11:30:03 by 03_extended_analyses_v37.qmd
+DP-47 specification: half-normal prior on tau on the log scale, scale 0.5 primary with 1.0 and
+0.25 as sensitivities; effect prior normal(0, 4) on the log scale, effectively flat.
+
+COVERAGE: all three prior scales on all three outcomes, nine posterior summaries in nine rows.
+DP-70 (2026-09-04) extended the composite from HN(0.50) alone to all three scales. The reason is
+the opposite of the one that had kept it at one: with k = 2 the data carry almost no information
+about the between-trial standard deviation, so the posterior is MORE sensitive to the half-normal
+scale there than at k = 4 or k = 5, and the single unreported sensitivity would have sat exactly
+where it bites hardest. v09 and every earlier version reported one scale for the composite.
+
+[BAYES all-cause mortality       ] HN(0.50) k=7 | HR median 0.9882 (0.6932-1.4919) | tau median 0.2481 | PI 0.4528-2.3607 | P(HR<1)=0.528 P(HR<0.9)=0.281 P(HR<0.8)=0.097 | HR mean 1.0001
+[BAYES all-cause mortality       ] HN(1.00) k=7 | HR median 0.9962 (0.6682-1.6141) | tau median 0.2946 | PI 0.3832-2.9025 | P(HR<1)=0.509 P(HR<0.9)=0.280 P(HR<0.8)=0.107 | HR mean 1.0120
+[BAYES all-cause mortality       ] HN(0.25) k=7 | HR median 0.9737 (0.7222-1.3455) | tau median 0.1720 | PI 0.5574-1.7941 | P(HR<1)=0.573 P(HR<0.9)=0.291 P(HR<0.8)=0.085 | HR mean 0.9798
+[BAYES first HF hospitalisation  ] HN(0.50) k=6 | HR median 0.6629 (0.4297-1.0434) | tau median 0.3881 | PI 0.2393-1.8810 | P(HR<1)=0.964 P(HR<0.9)=0.921 P(HR<0.8)=0.819 | HR mean 0.6655
+[BAYES first HF hospitalisation  ] HN(1.00) k=6 | HR median 0.6648 (0.4027-1.1209) | tau median 0.4382 | PI 0.1967-2.3008 | P(HR<1)=0.948 P(HR<0.9)=0.899 P(HR<0.8)=0.795 | HR mean 0.6675
+[BAYES first HF hospitalisation  ] HN(0.25) k=6 | HR median 0.6576 (0.4634-0.9502) | tau median 0.3037 | PI 0.3057-1.4509 | P(HR<1)=0.985 P(HR<0.9)=0.955 P(HR<0.8)=0.866 | HR mean 0.6601
+[BAYES all-cause mortality       ] HN(0.50) k=5, conference-only trials excluded | HR median 0.9251 (0.6365-1.4039) = v36 primary
+[BAYES first HF hospitalisation  ] HN(0.50) k=4, conference-only trials excluded | HR median 0.6107 (0.3618-1.0593) = v36 primary
+[BAYES composite death or HFH    ] HN(0.50) k=2 | HR median 0.5811 (0.2478-1.4058) | tau median 0.4678 | PI 0.1345-2.5937 | P(HR<1)=0.915 P(HR<0.9)=0.877 P(HR<0.8)=0.814 | HR mean 0.5851
+[BAYES composite death or HFH    ] HN(1.00) k=2 | HR median 0.5860 (0.1537-2.3456) | tau median 0.6844 | PI 0.0551-6.5493 | P(HR<1)=0.846 P(HR<0.9)=0.805 P(HR<0.8)=0.745 | HR mean 0.5926
+[BAYES composite death or HFH    ] HN(0.25) k=2 | HR median 0.5748 (0.3324-1.0195) | tau median 0.3026 | PI 0.2332-1.4571 | P(HR<1)=0.971 P(HR<0.9)=0.946 P(HR<0.8)=0.895 | HR mean 0.5777

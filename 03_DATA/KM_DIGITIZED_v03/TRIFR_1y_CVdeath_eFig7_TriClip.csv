@@ -1,0 +1,17 @@
+#trial,Tri.Fr
+#source,UID 11 JAMA 2025 Supplement 2 (600 dpi scan)
+#panel,CVdeath_eFig7
+#arm,TriClip
+#reported_end,see figure
+#n_at_risk_0_6_12_months,152 143 120
+#note,log-rank p=0.3693
+#cleaning,"v02: t0 anchored; changes smaller than max(0.12 pp, 0.4*100/n0) merged into the next step (anti-aliasing jitter)"
+time_months,surv_pct,surv_prob
+0.0,100.0,1.0
+1.181,99.3359,0.99336
+4.2722,98.9436,0.98944
+4.5559,97.9938,0.97994
+5.8453,97.7047,0.97705
+6.241,97.2987,0.97299
+10.4935,96.5967,0.96597
+12.0,96.5898,0.9659

@@ -1,0 +1,21 @@
+RTSA 0.2.2 warnings recorded verbatim from the render of 02_meta_analysis_v07.qmd.
+
+1. Required information size adjustment:
+   "NB. The required information size adjusted by Diversity (D^2). This might cause an under-powered analysis. Consider changing the argument `random_adj` from `D2` (default) to `tau2`."
+
+2. Ordering of the cumulative z-curve:
+   "The order of the Trial Sequential Analysis will be based on the order of the studies in the data-set. Please add a 'order' column in the data-set to specify the order."
+   ANSWERED by DP-32: trials enter in chronological order of primary publication, TRICAVAL 2020, TRILUMINATE Pivotal 2023, TRISCEND II (online 30 October 2024), Tri.Fr (online 27 November 2024; order corrected in v61), TRIC-I-HF 2026, then the two trials presented at TCT 2026 in order of presentation, TRAVEL III (1 November) and CLASP II TR (2 November) (v55, DP-272). The order is applied by tsa_order_set() before every fit and is printed in the console, in the MASTER_RESULTS note and in the figure footer.
+
+3. Retrospective design:
+   "design was not provided for the analysis. The analysis will be retrospective and the results validity is affected."
+
+4. Build mismatch:
+   "Warning: pacote 'RTSA' foi compilado no R versao 4.5.3" against R 4.5.2 in use.
+
+5. Futility boundaries (DP-30 and the 2026-08-21 dual-run test):
+   v10 runs every trial sequential analysis twice, futility = "none" (the proven DP-30 configuration) and futility = "non-binding" with es_beta = "esOF" under a 600 s elapsed cap. If the non-binding fit completes it is the primary and the none fit is kept as a sensitivity; if it errors or times out, the none fit stays primary and the error is recorded verbatim in MASTER_RESULTS. The v04 attempt at the non-binding configuration did not terminate (>30 minutes, interrupted).
+
+6. Known package defects worked around in this pipeline (not RTSA warnings, our own findings):
+   print.RTSA() fails with "object 'r_tmp_lcl1' not found" when the random-effects TSA-adjusted confidence interval is NA at every look (all-cause mortality). The fit itself completes.
+   plot.RTSA() renders an empty confidence interval in the same situation, verbatim "95% TSA-adjusted CI: ;". F06 and F07 are therefore drawn by tsa_plot_house() in base R from the fitted object.

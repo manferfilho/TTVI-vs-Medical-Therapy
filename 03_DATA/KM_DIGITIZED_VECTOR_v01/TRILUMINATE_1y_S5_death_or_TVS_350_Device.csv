@@ -1,0 +1,43 @@
+#trial,TRILUMINATE Pivotal (primary cohort n=350)
+#source,UID 2 nejmoa2300525_appendix.pdf page 21 Figure S5 panel A (Freedom from All-Cause Mortality or Tricuspid Valve Surgery), vector drawing commands
+#extraction,"DP-112: page content stream tokenised, graphics state tracked, paths in page coordinates; no pixels read for the curve"
+#panel,death_or_TVS_350
+#arm,Device
+#arm_colour_in_source,"stroking RGB (0.0, 0.0, 1.0); blue is the TEER group and red the control group, confirmed from the panel B legend swatch and from the printed survival ordering in both panels"
+#axis_calibration,"Figure S5 draws NO tick marks, so the axes are calibrated on the tick LABEL boxes of the same page: 11 y labels (100 to 50 per cent by 5) by least squares, maximum residual 0.275 pt, and 4 x labels (0, 30, 180, 365 days) piecewise linear; the label boxes sit 1.24 pt off the 100 per cent line the two curves of this panel share, and that constant offset (-0.496 pp) is removed by anchoring on S(0) = 100, which is an identity of the estimator and not a printed value"
+#origin,"leftmost drawn point maps to +0.511 d and 100.000 per cent after the offset; time written as 0.000, value capped at 100.0000"
+#reported_end,90.6
+#drawn_end,90.6315
+#reported_30d,98.8
+#drawn_30d,98.8693
+#reported_180d,91.8
+#drawn_180d,92.4083
+#deviation_drawn_minus_printed_pp,"+0.069 at 30 d, +0.608 at 180 d, +0.031 at 365 d"
+#n_at_risk_0_30_180_365_days,175 170 158 144
+#cum_events_0_30_180_365,0 2 14 16
+#published_events_365d,16
+#drawn_steps_to_365d,16
+#events_by_guyot_inversion_of_the_drawn_steps,16
+#truncation,"truncated at the 365-day tick; the terminal row carries the last value to 365.000"
+#rescaling,"none beyond the declared constant axis offset; no re-anchoring to the printed estimates (DP-113)"
+#note,event-free per cent; one row per drawn step carrying the post-step value
+#guard,"DP-114: the anchor guard reads drawn_end, drawn_30d and drawn_180d, not the reported values"
+time_days,surv_pct,surv_prob
+0.0,100.0,1.0
+11.2342,99.3539,0.99354
+26.5532,98.8693,0.98869
+39.4617,98.2232,0.98223
+53.0866,97.7386,0.97739
+65.9545,97.0925,0.97093
+69.7392,96.4464,0.96446
+71.2531,95.9618,0.95962
+72.767,95.3157,0.95316
+106.0722,94.8312,0.94831
+106.8291,94.1851,0.94185
+142.4052,93.539,0.93539
+147.7038,93.0544,0.93054
+149.2176,92.4083,0.92408
+181.0072,91.7622,0.91762
+186.2965,91.2776,0.91278
+344.9761,90.6315,0.90631
+365.0,90.6315,0.90631

@@ -1,0 +1,52 @@
+#trial,TRISCEND II
+#source,UID 1 NEJMoa2401918.pdf page 7 Figure 2 panel A (Death from Any Cause), vector drawing commands
+#extraction,"DP-112: page content stream tokenised, graphics state tracked, paths in page coordinates; no pixels read for the curve"
+#panel,A_death
+#arm,TTVR
+#arm_colour_in_source,"stroking CMYK (0.05, 0.39, 0.85, 0.05); confirmed against the in-plot Control and Valve replacement labels"
+#axis_calibration,"drawn tick marks of the same page: 11 y ticks (0 to 100 by 10) and 4 x ticks (0, 1, 6, 12 months), piecewise linear between ticks, which is exact at every tick"
+#origin,"leftmost drawn point maps to -0.001 months and +0.003 per cent; time written as 0.000, value floored at 0.0000"
+#reported_end,12.6
+#drawn_end,12.6025
+#deviation_drawn_minus_printed_pp,+0.003
+#n_at_risk_0_1_6_12_months,259 245 231 216
+#published_events_12m,NR (TRISCEND II publishes no event counts for these curves)
+#drawn_steps_to_12m,30
+#events_by_guyot_inversion_of_the_drawn_steps,32
+#truncation,"the drawn path ends at the 12-month tick; the terminal row carries the last value to 12.000"
+#rescaling,"none; no re-anchoring (DP-113)"
+#note,cumulative incidence per cent; one row per drawn step carrying the post-step value; x mapped piecewise at the drawn ticks 0, 1, 6, 12 months
+#guard,"DP-114: the anchor guard reads drawn_end, not reported_end"
+time_months,cuminc_pct,surv_prob
+0.0,0.0031,0.99997
+0.0799,0.3895,0.9961
+0.2689,1.1634,0.98837
+0.3771,1.5517,0.98448
+0.4041,1.9382,0.98062
+0.5663,2.3292,0.97671
+0.6204,2.7166,0.97283
+0.6742,3.1076,0.96892
+0.7013,3.495,0.96505
+0.9716,3.8859,0.96114
+1.1142,4.6688,0.95331
+1.7211,5.0643,0.94936
+1.8365,5.4598,0.9454
+2.0677,5.8562,0.94144
+2.2412,6.2526,0.93747
+2.3855,6.6481,0.93352
+2.7614,7.0436,0.92956
+2.8192,7.4391,0.92561
+4.1483,7.8346,0.92165
+4.8131,8.2301,0.9177
+5.0155,8.6265,0.91374
+6.028,9.022,0.90978
+6.538,9.4175,0.90583
+6.9281,9.813,0.90187
+7.7081,10.2083,0.89792
+7.7381,10.6043,0.89396
+7.9482,10.9995,0.89001
+8.9082,11.3946,0.88605
+9.8384,11.7942,0.88206
+11.2483,12.1984,0.87802
+11.3985,12.6025,0.87397
+12.0,12.6025,0.87397

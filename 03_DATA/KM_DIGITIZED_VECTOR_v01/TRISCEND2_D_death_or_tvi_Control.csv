@@ -1,0 +1,46 @@
+#trial,TRISCEND II
+#source,UID 1 NEJMoa2401918.pdf page 7 Figure 2 panel D (Death from Any Cause or Tricuspid-Valve Intervention), vector drawing commands
+#extraction,"DP-112: page content stream tokenised, graphics state tracked, paths in page coordinates; no pixels read for the curve"
+#panel,D_death_or_tvi
+#arm,Control
+#arm_colour_in_source,"stroking CMYK (0.65, 0.4, 0.0, 0.02); confirmed against the in-plot Control and Valve replacement labels"
+#axis_calibration,"drawn tick marks of the same page: 11 y ticks (0 to 100 by 10) and 4 x ticks (0, 1, 6, 12 months), piecewise linear between ticks, which is exact at every tick"
+#origin,"leftmost drawn point maps to +0.000 months and -0.001 per cent; time written as 0.000, value floored at 0.0000"
+#reported_end,20.8
+#drawn_end,20.7937
+#deviation_drawn_minus_printed_pp,-0.006
+#n_at_risk_0_1_6_12_months,133 121 109 93
+#published_events_12m,NR (TRISCEND II publishes no event counts for these curves)
+#drawn_steps_to_12m,24
+#events_by_guyot_inversion_of_the_drawn_steps,25
+#truncation,"the drawn path ends at the 12-month tick; the terminal row carries the last value to 12.000"
+#rescaling,"none; no re-anchoring (DP-113)"
+#note,cumulative incidence per cent; one row per drawn step carrying the post-step value; x mapped piecewise at the drawn ticks 0, 1, 6, 12 months
+#guard,"DP-114: the anchor guard reads drawn_end, not reported_end"
+time_months,cuminc_pct,surv_prob
+0.0,0.0,1.0
+0.7021,0.7595,0.99241
+0.8911,1.5559,0.98444
+0.9182,2.3468,0.97653
+0.9452,3.1423,0.96858
+2.6756,3.9649,0.96035
+3.0802,4.791,0.95209
+3.485,5.6216,0.94378
+3.7161,6.4477,0.93552
+5.1904,7.2739,0.92726
+5.7971,8.1135,0.91886
+5.826,8.9477,0.91052
+6.6595,9.7919,0.90208
+6.8096,10.636,0.89364
+7.4395,11.4739,0.88526
+7.4995,12.318,0.87682
+8.1593,14.0054,0.85995
+8.3694,14.8486,0.85151
+8.5194,15.6928,0.84307
+8.6394,16.536,0.83464
+10.1992,17.3883,0.82612
+11.0093,18.2414,0.81759
+11.0393,19.0928,0.80907
+11.1592,19.945,0.80055
+11.699,20.7937,0.79206
+12.0,20.7937,0.79206

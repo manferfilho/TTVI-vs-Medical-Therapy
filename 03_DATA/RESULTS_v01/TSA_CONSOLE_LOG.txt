@@ -1,0 +1,45 @@
+TSA_CONSOLE_LOG | written 2026-12-18 11:28:16 | R version 4.5.2 (2025-10-31 ucrt)
+DP-64: the console is no longer the only place these lines exist.
+Contents: the DP-59 closed-form validation block, one block per trial sequential
+analysis with its closed form and its information, every RTSA error verbatim, and the
+DP-39 efficacy-boundary verdict of each fit that returned an object.
+----------------------------------------------------------------------------------------------------
+
+
+---- DP-59 closed-form validation against the four August analyses that converged ----
+AUG E_TSA_mortality k=4          k=4 tau2=0.00184 I2=  1.7% D2=  3.6% RIS= 4838.0 vs RTSA 4846 (0.16%) minTrials=1
+AUG E_TSA_HFH k=3                k=3 tau2=0.00000 I2=  0.0% D2=  0.0% RIS= 3968.3 vs RTSA 3978 (0.24%) minTrials=1
+AUG E_TSA_mortality_sens_12m k=4 k=4 tau2=0.00116 I2=  0.9% D2=  1.2% RIS= 7262.6 vs RTSA 7271 (0.12%) minTrials=1
+AUG E_TSA_HFH_sens_longest k=3   k=3 tau2=0.00000 I2=  0.0% D2=  0.0% RIS= 2815.3 vs RTSA 2830 (0.52%) minTrials=1
+DP-59 closed-form validation: 4 of 4 reproduce.
+
+[E_TSA_mortality] DP-32 entry order: TRICAVAL -> TRILUMINATE -> TRISCEND II -> Tri.Fr -> TRIC-I-HF -> TRAVEL III -> CLASP II TR
+[E_TSA_mortality] DP-59 closed form: k = 7, tau2 = 0.03996, I2 = 33.3%, D2 = 44.0%, var_mc = 0.0063440, tau2/k = 0.0057086, k*var_mc - tau2 = +0.004447, minimum trials = 7
+[E_TSA_mortality] DP-59 information: accrued 2212 of 3938 unadjusted RIS (56.2%); D2-adjusted RIS 7030, stated separately
+[E_TSA_mortality] futility non-binding COMPLETED; it is the primary per the 2026-08-21 ruling.
+[E_TSA_mortality] DP-39 efficacy boundary not crossed
+
+[E_TSA_HFH] DP-32 entry order: TRILUMINATE -> TRISCEND II -> Tri.Fr -> TRIC-I-HF -> TRAVEL III -> CLASP II TR
+[E_TSA_HFH] DP-59 closed form: k = 6, tau2 = 0.08374, I2 = 62.3%, D2 = 69.0%, var_mc = 0.0063440, tau2/k = 0.0139562, k*var_mc - tau2 = -0.045673, minimum trials = 14
+[E_TSA_HFH] DP-59 information: accrued 2184 of 2548 unadjusted RIS (85.7%); D2-adjusted RIS 8231, stated separately
+[E_TSA_HFH] futility non-binding COMPLETED; it is the primary per the 2026-08-21 ruling.
+[E_TSA_HFH] DP-39 efficacy boundary not crossed
+
+[E_TSA_composite] DP-32 entry order: TRISCEND II -> TRIC-I-HF
+[E_TSA_composite] DP-59 closed form: k = 2, tau2 = 0.11180, I2 = 84.7%, D2 = 86.4%, var_mc = 0.0063440, tau2/k = 0.0559001, k*var_mc - tau2 = -0.099112, minimum trials = 18
+[E_TSA_composite] DP-59 information: accrued 752 of 902 unadjusted RIS (83.4%); D2-adjusted RIS 6616, stated separately
+[E_TSA_composite] futility none ERROR, verbatim: valores f() nas extremidades não têm sinais opostos
+[E_TSA_composite] futility non-binding ERROR, verbatim: valores f() nas extremidades não têm sinais opostos
+[E_TSA_composite] recorded as NOT ESTIMABLE; the render continues (DP-59).
+
+[E_TSA_mortality_sens_12m] DP-32 entry order: TRICAVAL -> TRILUMINATE -> TRISCEND II -> Tri.Fr -> TRIC-I-HF -> CLASP II TR
+[E_TSA_mortality_sens_12m] DP-59 closed form: k = 6, tau2 = 0.03559, I2 = 22.8%, D2 = 27.7%, var_mc = 0.0063440, tau2/k = 0.0059312, k*var_mc - tau2 = +0.002476, minimum trials = 6
+[E_TSA_mortality_sens_12m] DP-59 information: accrued 2094 of 7082 unadjusted RIS (29.6%); D2-adjusted RIS 9798, stated separately
+[E_TSA_mortality_sens_12m] futility non-binding COMPLETED; it is the primary per the 2026-08-21 ruling.
+[E_TSA_mortality_sens_12m] DP-39 efficacy boundary not crossed
+
+[E_TSA_HFH_sens_longest] DP-32 entry order: TRILUMINATE -> TRISCEND II -> Tri.Fr -> TRIC-I-HF -> TRAVEL III -> CLASP II TR
+[E_TSA_HFH_sens_longest] DP-59 closed form: k = 6, tau2 = 0.09421, I2 = 68.5%, D2 = 74.3%, var_mc = 0.0063440, tau2/k = 0.0157011, k*var_mc - tau2 = -0.056143, minimum trials = 15
+[E_TSA_HFH_sens_longest] DP-59 information: accrued 2184 of 2135 unadjusted RIS (102.3%); D2-adjusted RIS 8301, stated separately
+[E_TSA_HFH_sens_longest] futility non-binding COMPLETED; it is the primary per the 2026-08-21 ruling.
+[E_TSA_HFH_sens_longest] DP-39 efficacy boundary not crossed

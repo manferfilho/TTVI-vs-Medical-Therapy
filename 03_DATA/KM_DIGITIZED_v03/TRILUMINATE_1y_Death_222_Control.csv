@@ -1,0 +1,19 @@
+#trial,TRILUMINATE Pivotal
+#source,UID 22 JACC 2025 Suppl Fig 1 (docx image ~150 dpi)
+#panel,Death_222
+#arm,Control
+#reported_end,91.4
+#n_at_risk_0_30_180_365_days,112 112 104 94
+#cleaning,"v02: t0 anchored; changes smaller than max(0.12 pp, 0.4*100/n0) merged into the next step (anti-aliasing jitter)"
+time_days,surv_pct,surv_prob
+0.0,100.0,1.0
+104.3056,99.375,0.99375
+122.3611,98.2812,0.98281
+155.0,97.3438,0.97344
+226.25,96.5625,0.96562
+269.697,95.4688,0.95469
+285.1136,94.5312,0.94531
+315.2462,93.5938,0.93594
+318.75,92.5,0.925
+357.2917,91.5625,0.91563
+365.0,91.5625,0.91563

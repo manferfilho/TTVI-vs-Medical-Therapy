@@ -1,0 +1,8 @@
+"outcome","tau","trial","diff_days","lo","hi"
+"mortality",365,"TRILUMINATE",-1.2,-10.5,8.2
+"mortality",365,"TRISCEND II",-7.8,-24.3,8.8
+"mortality",365,"POOLED (common, exploratory)",-2.8,-10.9,5.4
+"HFH",365,"TRILUMINATE",0.5,-13,13.9
+"HFH",365,"TRISCEND II",5.5,-18.2,29.1
+"HFH",365,"POOLED (common, exploratory)",1.7,-10,13.4
+"mortality",730,"TRILUMINATE",-4.3,-30.8,22.3

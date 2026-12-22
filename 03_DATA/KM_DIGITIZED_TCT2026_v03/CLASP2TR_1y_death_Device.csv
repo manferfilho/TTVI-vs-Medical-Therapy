@@ -1,0 +1,52 @@
+#trial,CLASP II TR
+#source,UID 5002 TCT2026_CLASP_II_TR_Arnold_2026-11-02_slides.pdf page 16 inset panel (raster 740x445 px extracted with pdfimages: CLASP_p16-005.png); Kaplan-Meier; mITT 294 device / 148 control
+#extraction,"Raster digitization on the author's computer, 18 Dec 2026: soft colour weight per arm; per column top edge of the line plus half the line width (3 px) for levels; monotone carry-forward; rises below max(0.12 pp, 0.4x100/n0) merged into the next step (README_KM_DIGITIZED v02 rule); each step timed at the centre of its vertical stroke (weighted x-centroid of the stroke's interior rows)"
+#panel,slide 16 inset (0 to 20 percent axis)
+#outcome,all_cause_death
+#arm,device (PASCAL + OMT)
+#arm_colour_in_source,"blue, about RGB 65 167 200"
+#axis_calibration,"x: least squares on the 0, 30, 180, 365 d ticks (residuals 0.23, -0.29, 0.07, -0.01 px; 1 px = 0.560 d); y: ticks 0 and 20 percent, 12.2 px per pp"
+#occlusion,"device curves only: where no blue pixel is visible in a column and the grey control line there is a plain horizontal stroke (vertical extent <= 4 px), the device level is taken as that grey stroke's centre, because the blue line is hidden under it; a step first seen in such a column is timed where the blue line disappears"
+#reported_30d,0.7
+#reported_180d,5.6
+#reported_end,8.8
+#drawn_30d,0.74
+#drawn_180d,5.25
+#drawn_365d,8.85
+#drawn_end,8.85
+#deviation_drawn_minus_printed_pp,"+0.04 at 30 d, -0.35 at 180 d, +0.05 at 365 d"
+#reported_logrank_p,0.125
+#n_at_risk_0_30_180_365_days,294 289 269 250
+#drawn_steps_to_365d,24
+#verification,"at-risk numbers and printed estimates confirmed by two independent extractions (assessor A and assessor B, 10_VERIFICATION/TCT2026_TRIALS_20261218_v01)"
+#rescaling,"none; levels and times are as drawn (DP-113 principle)"
+#note,"cumulative incidence percentage; one row per drawn step carrying the post-step value; the terminal row carries the value forward to 365 d"
+#landmark_note,"the step drawn at 180.21 d (0.4 px after the 180 d tick, level 5.66) is the one the printed 6-month estimate includes; kept as drawn"
+#fix_v03,"n_at_risk line corrected: v02 carried both arms as a Python dict, read by R as NA"
+time_days,cuminc_pct,surv_prob
+0.000,0.0000,1.00000
+24.203,0.4098,0.99590
+28.107,0.7377,0.99262
+51.802,1.0656,0.98934
+52.851,1.3934,0.98607
+96.086,1.8033,0.98197
+117.355,2.1311,0.97869
+118.939,2.4590,0.97541
+126.269,2.7869,0.97213
+135.177,3.1967,0.96803
+138.035,3.5246,0.96475
+145.269,3.8525,0.96148
+150.992,4.2623,0.95738
+155.016,4.5902,0.95410
+168.992,4.9180,0.95082
+175.148,5.2459,0.94754
+180.211,5.6557,0.94344
+198.990,5.9836,0.94016
+227.099,6.3115,0.93689
+251.382,6.7213,0.93279
+260.202,7.0492,0.92951
+276.110,7.7869,0.92213
+294.296,8.1148,0.91885
+303.995,8.4426,0.91557
+315.141,8.8525,0.91148
+365.000,8.8525,0.91148

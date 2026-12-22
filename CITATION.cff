@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite this repository. The reference of the article will be added on publication."
+type: dataset
+title: "Transcatheter tricuspid valve intervention plus medical therapy versus medical therapy alone in severe tricuspid regurgitation: data and code of a systematic review and meta-analysis of randomized trials"
+abstract: "Extraction workbooks, digitized Kaplan-Meier coordinates, reconstructed event times, analysis code (R, Quarto) and output files of a systematic review and meta-analysis of randomized trials (PROSPERO CRD420261497617)."
+authors:
+  - family-names: "Ferreira Filho"
+    given-names: "Manoel"
+  - family-names: "Bharadiya"
+    given-names: "Vishwesh"
+  - family-names: "Lima da Cruz Júnior"
+    given-names: "Jardeson"
+  - family-names: "Santos"
+    given-names: "Bryan"
+  - family-names: "Otero"
+    given-names: "Ana"
+  - family-names: "Rajith"
+    given-names: "Gokul"
+  - family-names: "De Jesus Perez"
+    given-names: "Vinicio"
+  - family-names: "Dudzinski"
+    given-names: "David Michael"
+repository-code: "https://github.com/manferfilho/TTVI-vs-Medical-Therapy"
+keywords:
+  - "tricuspid regurgitation"
+  - "transcatheter tricuspid valve intervention"
+  - "randomized trials"
+  - "meta-analysis"
+  - "reconstructed time-to-event data"
+identifiers:
+  - type: other
+    value: "PROSPERO CRD420261497617"
+    description: "Registration of the review"
+version: "0.1.0"
+date-released: "2026-12-22"
+license:
+  - MIT
+  - CC-BY-4.0

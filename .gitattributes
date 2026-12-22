@@ -1,0 +1,6 @@
+# Every file is stored and checked out byte for byte, so that the SHA-256 values
+# in MANIFEST.txt hold on every platform (no line-ending conversion).
+* -text
+*.xlsx binary
+*.png  binary
+*.pdf  binary

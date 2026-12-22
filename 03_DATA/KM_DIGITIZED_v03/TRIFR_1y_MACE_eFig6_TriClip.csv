@@ -1,0 +1,23 @@
+#trial,Tri.Fr
+#source,UID 11 JAMA 2025 Supplement 2 (600 dpi scan)
+#panel,MACE_eFig6
+#arm,TriClip
+#reported_end,see figure
+#n_at_risk_0_6_12_months,152 134 108
+#note,MACE as defined by Tri.Fr; log-rank p=0.38
+#cleaning,"v02: t0 anchored; changes smaller than max(0.12 pp, 0.4*100/n0) merged into the next step (anti-aliasing jitter)"
+time_months,surv_pct,surv_prob
+0.0,100.0,1.0
+2.4206,95.3668,0.95367
+3.6525,94.6461,0.94646
+3.9947,94.0026,0.94003
+4.5517,91.9691,0.91969
+4.8223,91.686,0.91686
+4.9655,91.2741,0.91274
+6.3254,90.5792,0.90579
+7.2143,88.5457,0.88546
+8.0635,87.1557,0.87156
+9.8889,85.8945,0.85894
+9.9921,85.0708,0.85071
+10.754,84.4273,0.84427
+12.0,84.3758,0.84376

@@ -1,0 +1,42 @@
+#trial,CLASP II TR
+#source,UID 5002 TCT2026_CLASP_II_TR_Arnold_2026-11-02_slides.pdf page 17 inset panel (raster 749x448 px extracted with pdfimages: CLASP_p17-005.png); Kaplan-Meier; mITT 294 device / 148 control
+#extraction,"Raster digitization on the author's computer, 18 Dec 2026: soft colour weight per arm; per column top edge of the line plus half the line width (3 px) for levels; monotone carry-forward; rises below max(0.12 pp, 0.4x100/n0) merged into the next step (README_KM_DIGITIZED v02 rule); each step timed at the centre of its vertical stroke (weighted x-centroid of the stroke's interior rows)"
+#panel,slide 17 inset (0 to 20 percent axis)
+#outcome,first_HFH
+#arm,control (OMT alone)
+#arm_colour_in_source,"grey, about RGB 132 132 132"
+#axis_calibration,"x: least squares on the 0, 30, 180, 365 d ticks (residuals -0.11, -0.04, 0.29, -0.14 px; 1 px = 0.567 d); y: ticks 0 and 20 percent, 12.2 px per pp"
+#reported_30d,2.1
+#reported_180d,5.8
+#reported_end,12.9
+#drawn_30d,2.13
+#drawn_180d,5.82
+#drawn_365d,12.79
+#drawn_end,12.79
+#deviation_drawn_minus_printed_pp,"+0.03 at 30 d, +0.02 at 180 d, -0.11 at 365 d"
+#reported_logrank_p,0.831
+#n_at_risk_0_30_180_365_days,148 137 122 107
+#drawn_steps_to_365d,16
+#verification,"at-risk numbers and printed estimates confirmed by two independent extractions (assessor A and assessor B, 10_VERIFICATION/TCT2026_TRIALS_20261218_v01)"
+#rescaling,"none; levels and times are as drawn (DP-113 principle)"
+#note,"cumulative incidence percentage; one row per drawn step carrying the post-step value; the terminal row carries the value forward to 365 d"
+#fix_v03,"n_at_risk line corrected: v02 carried both arms as a Python dict, read by R as NA"
+time_days,cuminc_pct,surv_prob
+0.000,0.0000,1.00000
+11.826,0.7377,0.99262
+21.453,2.1311,0.97869
+38.477,2.7869,0.97213
+86.664,3.5246,0.96475
+94.862,4.2623,0.95738
+95.816,5.0820,0.94918
+122.060,5.8197,0.94180
+218.721,6.5574,0.93443
+220.979,7.3770,0.92623
+241.955,8.1148,0.91885
+278.761,8.9344,0.91066
+300.010,9.6721,0.90328
+317.027,10.4918,0.89508
+355.007,11.3115,0.88689
+355.862,12.1311,0.87869
+360.927,12.7869,0.87213
+365.000,12.7869,0.87213

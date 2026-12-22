@@ -1,0 +1,79 @@
+#trial,TRIC-I-HF-DZHK24
+#source,UID 5001 NEJMoa2606934.pdf page 9 Figure 2C (vector drawing commands, not a raster crop)
+#extraction,"DP-112: page content stream tokenised, graphics state (q Q cm K w d) tracked, path returned in page coordinates; no pixels read; built by 11_PROTOCOL/BUILD/mk_km_tricihf_v04.py"
+#panel,Figure 2C
+#outcome,first_HFH
+#arm,repair
+#arm_colour_in_source,"stroking CMYK (0.95, 0.4, 0.17, 0.15)"
+#axis_calibration,"least squares on the axis tick marks read from the same page (five y ticks, four x ticks); maximum tick residual 0.081 pt in x and 0.0030 pt in y"
+#axis_residual_max,"0.51 days in x, 0.0026 percentage points in y"
+#origin,"leftmost drawn point maps to +0.10 d and 99.937 pct; its time is written as 0.000 and its value is the drawn value, capped at 100.0000 only where the drawn value exceeds it (here: not capped), because IPDfromKM::preprocess silently drops any row with surv > 1; no other value is altered (DP-113, no rescaling)"
+#reported_365d,79.6
+#reported_1095d,62.4
+#drawn_365d,80.50
+#drawn_1095d,62.61
+#deviation_drawn_minus_printed_pp,"+0.90 at 365 d, +0.21 at 1095 d"
+#reported_HR,0.35 (0.25-0.51)
+#n_at_risk_0_365_730_1095_days,237 152 86 23
+#published_events_36m,59
+#drawn_steps_to_1095d,54
+#truncation,"truncated at 1095 d (DP-113); the drawn path continues to 1159.1 d with 0 further step(s), excluded because no published denominator covers them"
+#rescaling,"none (DP-113); the DP-105 proportional re-anchoring is superseded for these curves"
+#note,event-free percentage; one row per drawn step carrying the post-step value; the terminal row carries the value forward to the 1095-day truncation
+time_days,surv_pct,surv_prob
+0.0,99.9373,0.99937
+8.096,99.5125,0.99513
+12.095,98.6629,0.98663
+13.103,97.8168,0.97817
+15.1,97.3919,0.97392
+19.1,96.9636,0.96964
+24.101,96.5388,0.96539
+25.096,96.114,0.96114
+27.093,95.6847,0.95685
+29.09,95.2599,0.9526
+30.098,94.8316,0.94832
+33.108,94.4068,0.94407
+36.094,93.9819,0.93982
+38.091,93.5527,0.93553
+40.094,93.1279,0.93128
+42.11,92.2747,0.92275
+50.103,91.8499,0.9185
+68.111,91.4136,0.91414
+69.1,90.9809,0.90981
+70.108,90.5481,0.90548
+72.105,90.1118,0.90112
+77.112,89.6791,0.89679
+79.109,89.2428,0.89243
+83.109,88.3729,0.88373
+84.098,87.941,0.87941
+100.103,87.5083,0.87508
+105.111,87.0711,0.87071
+141.121,86.6269,0.86627
+154.122,86.1827,0.86183
+210.119,85.727,0.85727
+212.116,85.2705,0.8527
+219.12,84.8148,0.84815
+252.126,84.3592,0.84359
+270.135,83.8991,0.83899
+276.125,83.4425,0.83443
+295.141,82.9833,0.82983
+297.138,82.5233,0.82523
+338.137,82.0394,0.82039
+353.154,81.537,0.81537
+360.139,81.0223,0.81022
+364.158,80.4961,0.80496
+365.147,79.9664,0.79966
+386.16,79.3345,0.79334
+449.161,78.5827,0.78583
+506.165,77.8185,0.77819
+540.179,77.0473,0.77047
+638.183,76.2559,0.76256
+642.202,75.4688,0.75469
+716.201,74.6386,0.74639
+797.211,72.8529,0.72853
+809.216,71.0717,0.71072
+829.221,69.197,0.69197
+889.237,67.213,0.67213
+925.229,65.2291,0.65229
+1087.261,62.6105,0.62611
+1095.0,62.6105,0.62611

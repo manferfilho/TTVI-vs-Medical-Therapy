@@ -1,0 +1,408 @@
+---
+title: "01 IPD reconstruction v18 – v17 reading the corrected TCT 2026 curve files (KM_DIGITIZED_TCT2026_v03; DP-271, DP-272); KM curves to pseudo-IPD (Guyot, DP-20, DP-20b, DP-112 vector curves, DP-114 anchor target, DP-115 scale-aware tolerance)"
+format: html
+editor: visual
+---
+
+```{r setup}
+# ---- v18 (2026-12-18): = v17 reading 03_DATA/KM_DIGITIZED_TCT2026_v03. v17 stopped in run_20261218_014356 inside
+#  IPDfromKM::preprocess (locate_interval: missing value where TRUE/FALSE needed) because the four CLASP II TR files of v02 carried both arms'
+#  numbers at risk as a Python dict, which read_km_csv turned into NA and preprocess padded trisk with NA; the TRAVEL III files also had fewer
+#  than the 5 read-in points preprocess requires. v03 fixes both (README of v03). No code change besides the folder; the 38 files the v17 run
+#  reconstructed before stopping were byte-identical to IPD_RECONSTRUCTED_v07 (that partial folder is in 03_DATA/_SUPERSEDED).
+# ---- v17 (2026-12-18; DP-271 and its addendum, DP-272): = v16 plus six curves read from 03_DATA/KM_DIGITIZED_TCT2026_v02
+#  (CLASP II TR all-cause death and first HF hospitalization to 365 d, UID 5002 slides 16 and 17; TRAVEL III first HF rehospitalization to
+#  6 months, UID 5003 slide 13). (1) Read guard 38 -> 44 curve CSVs. (2) TOT_EVENTS gains the two TRAVEL III arms (3 and 3, the 'Total event'
+#  row of slide 13); CLASP II TR prints no event totals, so its four stubs stay NULL. (3) The anchor guard compares the reported_<N>d and
+#  drawn_<N>d anchors of a cumulative-incidence file on the event-free scale (100 minus the anchor), as the end guard already did; no earlier
+#  file is affected, because every earlier file that carries such anchors stores event-free percentages. (4) IPD written to
+#  IPD_RECONSTRUCTED_v08; v07 stays on disk untouched, and QMD 02 v54 and 03 v36 keep reading it until their successors are written.
+#  (5) F01 gains F01_ipd_check_CLASP2TR and F01_ipd_check_TRAVEL3. The 38 earlier curves are read and reconstructed exactly as in v16.
+# ---- v16 (2026-12-13; DP-269, independent audit of kit v10, findings C1 and C2): = v15 with display changes only.
+#  (1) F01 draws its y axis with axis(2) at the default tick positions (axTicks) and gap.axis = 0.25: the default gap dropped the label
+#  100 of the short TRILUMINATE (n = 222) first-HF-hospitalization panel. (2) The two panels digitized from Figure S5 of the TRILUMINATE
+#  report are titled 'published Fig. S5' (labels that begin with S refer to this review's supplement). No reconstruction, IPD file,
+#  estimate or guard target changes.
+# ---- v15 (2026-12-13; DP-269): = v14 with the F01 key drawn only in the first image of a trial. In v14 the key of the
+#  second TRILUMINATE image lay on the curves of its first panel (n = 350, first HF hospitalization); the figure legend defines the
+#  symbols. Display only.
+# ---- v14 (2026-12-13; DP-269): = v13 with F01 display changes only: at most four panels (2 x 2) per image, so that
+#  every F01 image prints at 9 in on the landscape supplement page. v13 drew the ten TRILUMINATE panels in one 9 x 11.7 in image,
+#  printed at 4.92 in (about 6-point text); v14 draws them in three images (F01_ipd_check_TRILUMINATE, _p2 and _p3). The other trials
+#  keep one image each, drawn as in v13. No IPD file, estimate or guard changes.
+# ---- v13 (2026-12-13; DP-266): = v12 with F01 display changes only. (1) Each reconstructed curve is drawn from time 0 at
+#  100 percent: v12 passed lines() the survfit times only, so a curve began at its first event or censoring time (for example near day 45 in
+#  the TRILUMINATE n = 222 death panel). (2) Strokes of the author's choice of 13 Dec 2026 18:16 BRT (QMD 02 v52): TTVI #FF2A2A, control
+#  #4682B4. (3) Panel titles name the digitized figure without the word source (author, 13 Dec 2026 17:46 BRT). No IPD file, estimate or
+#  guard changes.
+# ---- v12 (2026-12-12; DP-257): = v11 with the house Kaplan-Meier colours in F01 (display only). Reconstructed TTVI curves in
+#  the TTVI stroke #993E08 (solid), control curves in the control stroke #089599 (dashed), digitized published points in neutral gray #7A7A7A;
+#  legend Reconstructed, TTVI. The strokes follow the QMD 02 v48 rule km_dark(KM_HEX) for the author's colours #FAD9C5 and #D7F9FA. No IPD file,
+#  estimate, guard or layout changes.
+PROJECT_DIR <- "C:/Users/manoe/OneDrive/Área de Trabalho/TTVI vs OMT"
+source(file.path(PROJECT_DIR, "01_TEMPLATES", "EXPORT_BLOCK.R"))
+# set.seed(20260816) is declared inside EXPORT_BLOCK.R (DP-04); no randomness is used here.
+library(IPDfromKM); library(survival)
+KM_DIR  <- file.path(PROJECT_DIR, "03_DATA", "KM_DIGITIZED_v03")
+# v09 (DP-112, DP-113): the curves now come from THREE directories. The six TRIC-I-HF curves and
+# the twelve TRISCEND II and TRILUMINATE S5 curves were read from the PDF drawing commands and are
+# not re-anchored; the twelve carry the SAME STUBS as the raster files they replace, so the twelve
+# raster originals are excluded by name from KM_DIGITIZED_v03 and stay on disk untouched.
+KM_DIR_TRICIHF <- file.path(PROJECT_DIR, "03_DATA", "KM_DIGITIZED_TRICIHF_v04")
+KM_DIR_VECTOR  <- file.path(PROJECT_DIR, "03_DATA", "KM_DIGITIZED_VECTOR_v01")
+KM_DIR_TCT2026 <- file.path(PROJECT_DIR, "03_DATA", "KM_DIGITIZED_TCT2026_v03")   # v17 (DP-271, DP-272): CLASP II TR and TRAVEL III, raster
+REPLACED_BY_VECTOR <- c(
+  "TRISCEND2_A_death_Control", "TRISCEND2_A_death_TTVR",
+  "TRISCEND2_B_hfh_Control", "TRISCEND2_B_hfh_TTVR",
+  "TRISCEND2_C_death_or_hfh_Control", "TRISCEND2_C_death_or_hfh_TTVR",
+  "TRISCEND2_D_death_or_tvi_Control", "TRISCEND2_D_death_or_tvi_TTVR",
+  "TRILUMINATE_1y_S5_HFH_350_Control", "TRILUMINATE_1y_S5_HFH_350_Device",
+  "TRILUMINATE_1y_S5_death_or_TVS_350_Control", "TRILUMINATE_1y_S5_death_or_TVS_350_Device")
+OUT_DIR <- file.path(PROJECT_DIR, "03_DATA", "IPD_RECONSTRUCTED_v08")   # v17: v07 (38 curves) stays untouched
+dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
+```
+
+```{r read-guard}
+# Read guard (project rules §2, guard a): 20 raster + 12 vector + 6 TRIC-I-HF + 6 TCT 2026 (v17) = 44 curve CSVs.
+csvs_main <- setdiff(list.files(KM_DIR, pattern = "\\.csv$", full.names = TRUE),
+                     file.path(KM_DIR, "KM_DIGITIZED_INDEX.csv"))
+stopifnot(length(csvs_main) == 32)
+main_stub <- sub("\\.csv$", "", basename(csvs_main))
+stopifnot(all(REPLACED_BY_VECTOR %in% main_stub))          # the twelve exist where we say they do
+csvs_main <- csvs_main[!main_stub %in% REPLACED_BY_VECTOR]  # and are dropped in favour of the vector read
+csvs_vec  <- list.files(KM_DIR_VECTOR, pattern = "\\.csv$", full.names = TRUE)
+csvs_tri  <- list.files(KM_DIR_TRICIHF, pattern = "\\.csv$", full.names = TRUE)
+csvs_tct  <- list.files(KM_DIR_TCT2026, pattern = "\\.csv$", full.names = TRUE)   # v17
+stopifnot(length(csvs_main) == 20, length(csvs_vec) == 12, length(csvs_tri) == 6, length(csvs_tct) == 6)
+csvs <- c(csvs_main, csvs_vec, csvs_tri, csvs_tct)
+stopifnot(length(csvs) == 44, !any(duplicated(sub("\\.csv$", "", basename(csvs)))))
+# stub -> path map, because the figure block reads the source CSV back by stub and the
+# curves now live in two directories.
+CSV_PATH <- setNames(csvs, sub("\\.csv$", "", basename(csvs)))
+# v05 = v04 + DP-20b (deterministic promotion of the latest interior censorings within
+# the last published risk-table interval when DP-20 leaves the reconstructed number at
+# risk at t_end below the published value; events never moved; caps: promotions <= 5% of
+# arm N and never censorings before the last interval). Input unchanged (KM_DIGITIZED_v03).
+read_km_csv <- function(path) {
+  ln <- readLines(path, warn = FALSE)
+  meta_ln <- grep("^#", ln, value = TRUE)
+  meta <- list()
+  for (m in meta_ln) {
+    kv <- sub("^#", "", m); k <- sub(",.*$", "", kv); v <- sub("^[^,]*,", "", kv)
+    meta[[trimws(k)]] <- gsub('^"|"$', "", trimws(v))
+  }
+  dat <- utils::read.csv(text = ln[!grepl("^#", ln)], stringsAsFactors = FALSE)
+  list(meta = meta, dat = dat, stub = sub("\\.csv$", "", basename(path)))
+}
+# Exact reported event totals (tier 1 tables/figure counts); every other stub is NULL.
+# Sources: Death/HFH 572 12m and 2y outcomes = UID 22 Table 2 (p.8) / UID 18 Table (p.6);
+# S5 death-or-TVS 350 = UID 2 NEJM text (p.6); S5 HFH 350 = Fig S5 cumulative-events row;
+# Tri.Fr MACE = UID 11 Table 2 (p.5): TTVI (TriClip) 23, Control 28, arm orientation
+# verified in Outcomes_TTE of Extracao_TTVI_v08 before writing;
+# TRISCEND II 12-month death/HFH Events_n re-checked in Outcomes_TTE: all NR, so NULL.
+TOT_EVENTS <- list(
+  TRILUMINATE_1y_Death_572_Device = 24, TRILUMINATE_1y_Death_572_Control = 22,
+  TRILUMINATE_1y_HFH_572_Device = 33,   TRILUMINATE_1y_HFH_572_Control = 36,
+  TRILUMINATE_1y_S5_death_or_TVS_350_Device = 16,
+  TRILUMINATE_1y_S5_death_or_TVS_350_Control = 18,
+  TRILUMINATE_1y_S5_HFH_350_Device = 25, TRILUMINATE_1y_S5_HFH_350_Control = 20,
+  TRILUMINATE_2y_Death_2y_572_Device = 49, TRILUMINATE_2y_Death_2y_572_Control = 45,
+  TRILUMINATE_2y_TVsurgery_2y_572_Device = 6, TRILUMINATE_2y_TVsurgery_2y_572_Control = 11,
+  TRIFR_1y_MACE_eFig6_TriClip = 23, TRIFR_1y_MACE_eFig6_Control = 28,
+  # v17 (DP-272): TRAVEL III 'Total event' row under the slide 13 curve (UID 5003 p.13): 3 by month 1 (TTVR+OMT), 3 by month 4 (OMT);
+  # confirmed by both independent extractions (10_VERIFICATION/TCT2026_TRIALS_20261218_v01). CLASP II TR prints no event totals.
+  TRAVEL3_6m_HFH_TTVR = 3, TRAVEL3_6m_HFH_Control = 3)
+# The six TRIC-I-HF stubs are deliberately ABSENT from TOT_EVENTS, so tot.events is NULL
+# for them (DP-105 and the PART 2 instruction). The trial reports composite and all-cause
+# death counts at 36 months, but first-HFH counts at 36 months are not extracted, and
+# passing tot.events for four of six arms would apply an unequal constraint across the
+# three outcomes of one trial.
+# v08: a header key that a file does not carry yields NULL from x$meta[[key]], and
+# as.numeric(NULL) is numeric(0), so `if (!is.na(rep_end))` stopped with "argument is
+# of length zero" on the first TRIC-I-HF curve: those six headers carry reported_365d
+# and reported_1095d and no reported_end, while all 32 older headers carry reported_end
+# (four of them as "see figure", which as.numeric() turns into a length-one NA that
+# the if() accepts). An absent key is now that same length-one NA.
+readnum <- function(x) {
+  if (is.null(x) || length(x) == 0) return(NA_real_)
+  suppressWarnings(as.numeric(x))
+}
+```
+
+```{r analysis}
+# Guard b (reproduction): refit survfit on reconstructed IPD; compare S(t) at every
+# reported anchor with the value stored in the CSV header (reported_end and, where
+# present, tabulated anchors). stop() if |difference| > 1.5 pp. Reconstructed events
+# vs exact reported counts: stop() if |difference| > 2. Never adjust the data.
+summary_rows <- list(); ipd_all <- list()
+for (path in csvs) {
+  x <- read_km_csv(path); stub <- x$stub
+  dat <- x$dat
+  tcol <- grep("^time_", names(dat), value = TRUE)
+  is_cuminc <- "cuminc_pct" %in% names(dat)
+  S_pct <- if (is_cuminc) 100 - dat$cuminc_pct else dat[[2]]
+  prep_dat <- data.frame(time = dat[[tcol]], surv = S_pct)
+  nr_key <- grep("^n_at_risk", names(x$meta), value = TRUE)
+  stopifnot(length(nr_key) == 1)
+  nrisk <- as.numeric(strsplit(x$meta[[nr_key]], "\\s+")[[1]])
+  trisk <- as.numeric(strsplit(gsub("^n_at_risk_|_months$|_days$", "", nr_key), "_")[[1]])
+  # v06: the TRIC-I-HF arms are labelled medical and repair, not Control and Device.
+  arm_id <- if (grepl("Control|_medical", stub)) 0 else 1   # v09: unchanged; the vector stubs keep the raster names
+  tot_ev <- TOT_EVENTS[[stub]]; if (is.null(tot_ev)) tot_ev <- NULL
+  prep <- IPDfromKM::preprocess(dat = prep_dat, trisk = trisk, nrisk = nrisk, maxy = 100)
+  ipd  <- IPDfromKM::getIPD(prep, armID = arm_id, tot.events = tot_ev)
+  ipd_df <- ipd$IPD
+  # DP-20 flat-tail correction: administrative censoring massed at the last step time
+  # t_last of a flat-tailed curve is re-censored to the published end of follow-up.
+  # Events are never moved. Spread is deterministic equal spacing (reproducible; the
+  # spec says "uniformly" and this is the simplest reproducible reading).
+  t_end_pub <- max(trisk); n_pub_end <- nrisk[length(nrisk)]
+  t_last <- max(ipd_df$time)
+  if (t_last < t_end_pub - 1e-9) {
+    cens_idx <- which(ipd_df$status == 0 & abs(ipd_df$time - t_last) < 1e-9)
+    m <- length(cens_idx)
+    if (m > 0) {
+      if (m <= n_pub_end) {
+        ipd_df$time[cens_idx] <- t_end_pub
+      } else {
+        keep <- cens_idx[seq_len(n_pub_end)]
+        rest <- setdiff(cens_idx, keep)
+        ipd_df$time[keep] <- t_end_pub
+        ipd_df$time[rest] <- t_last + seq_along(rest) * (t_end_pub - t_last) / (length(rest) + 1)
+      }
+    }
+  }
+  # DP-20b: promote the latest interior censorings of the LAST published interval to
+  # t_end, one by one from the latest, until the published number is matched.
+  n_promoted <- 0
+  nar_now <- sum(ipd_df$time >= t_end_pub - 1e-9)
+  if (nar_now < n_pub_end) {
+    t_prev_tick <- trisk[length(trisk) - 1]
+    cand <- which(ipd_df$status == 0 & ipd_df$time > t_prev_tick + 1e-9 &
+                  ipd_df$time < t_end_pub - 1e-9)
+    cand <- cand[order(ipd_df$time[cand], decreasing = TRUE)]
+    need <- n_pub_end - nar_now
+    cap  <- floor(0.05 * nrow(ipd_df))
+    if (need > cap)
+      stop("DP-20b GUARD: ", stub, " would need ", need, " promotions; cap is ", cap,
+           " (5% of arm N)")
+    if (need > length(cand))
+      stop("DP-20b GUARD: ", stub, " would need ", need, " promotions but only ",
+           length(cand), " interior censorings exist in the last published interval")
+    ipd_df$time[cand[seq_len(need)]] <- t_end_pub
+    n_promoted <- need
+  }
+  # Reproduction guard: published number at risk at t_end within 3 (unchanged).
+  nar_end_rec <- sum(ipd_df$time >= t_end_pub - 1e-9)
+  if (abs(nar_end_rec - n_pub_end) > 3)
+    stop("REPRODUCTION GUARD: ", stub, " n at risk at t_end ", nar_end_rec,
+         " vs published ", n_pub_end)
+  fit <- survival::survfit(survival::Surv(ipd_df$time, ipd_df$status) ~ 1)
+  S_end_rec <- 100 * summary(fit, times = max(prep_dat$time), extend = TRUE)$surv  # unchanged by DP-20 (censoring only)
+  # v06 anchor guard (DP-105). The TRIC-I-HF headers carry reported_365d and
+  # reported_1095d rather than reported_end, so the S(t_end) guard below would silently
+  # skip them. Every reported_<N>d anchor present in a header is checked here at the
+  # same 1.5 pp tolerance; the anchored curves are expected to reproduce exactly.
+  # v09 (DP-114): the guard tests whether the reconstruction reproduces THE CURVE IT WAS GIVEN, so
+  # where the header carries a drawn_<N>d value (a vector-extracted curve) that is the target; the
+  # printed reported_<N>d is kept in the file and reported, never used as a halting condition.
+  anchor_keys <- grep("^reported_[0-9]+d$", names(x$meta), value = TRUE)
+  target_for <- function(key) {
+    dk <- sub("^reported_", "drawn_", key)
+    if (!is.null(x$meta[[dk]])) readnum(x$meta[[dk]]) else readnum(x$meta[[key]])
+  }
+  # v10 (DP-115): THE TOLERANCE IS SCALE-AWARE. A Kaplan-Meier curve cannot be reproduced more
+  # finely than one event: at an anchor time t with n at risk, a single event moves S(t) by S(t)/n,
+  # which at 1095 d in the TRIC-I-HF medical arm (5 at risk) is about 6 pp. A fixed 1.5 pp threshold
+  # there is a standard no correct reconstruction can meet, so the tolerance is
+  # max(1.5, S(t)/n(t)), with n(t) the PUBLISHED number at risk at the nearest risk-table time at or
+  # before t, and both the deviation and the tolerance actually applied are printed.
+  n_at_anchor <- function(t_a) {
+    k <- max(which(trisk <= t_a + 1e-9))
+    nrisk[k]
+  }
+  for (ak in anchor_keys) {
+    # v07: sub() replaces only the FIRST match of the alternation, so "reported_365d" became
+    # "365d" and as.numeric() returned NA, which summary.survfit rejected as a missing time.
+    # gsub() removes both ends; the stopifnot refuses to continue on any non-finite anchor.
+    t_a <- as.numeric(gsub("^reported_|d$", "", ak))
+    stopifnot(is.finite(t_a), t_a > 0)
+    S_a <- 100 * summary(fit, times = t_a, extend = TRUE)$surv
+    rep_a <- target_for(ak)
+    # v17 (DP-272): the anchors of a cumulative-incidence file are event percentages; compare on the event-free scale, as the end guard does.
+    if (is_cuminc) rep_a <- 100 - rep_a
+    d_a <- abs(S_a - rep_a)
+    n_a <- n_at_anchor(t_a)
+    tol_a <- max(1.5, if (is.finite(n_a) && n_a > 0) rep_a / n_a else 1.5)
+    cat(sprintf("%-46s anchor %5.0f d: rec %6.2f vs %s %6.2f | delta %5.2f pp | tol %5.2f pp (n at risk %4.0f, printed %s)\n",
+                stub, t_a, S_a, if (is.null(x$meta[[sub("^reported_", "drawn_", ak)]])) "printed" else "drawn",
+                rep_a, d_a, tol_a, n_a, x$meta[[ak]]))
+    if (d_a > tol_a)
+      stop("ANCHOR GUARD (DP-114 target, DP-115 tolerance): ", stub, " at ", t_a, " d off by ",
+           round(d_a, 2), " pp against a tolerance of ", round(tol_a, 2), " pp (n at risk ", n_a, ")")
+  }
+  # v09 (DP-114): drawn_end is the target where the curve was read from drawing commands.
+  rep_end <- if (!is.null(x$meta[["drawn_end"]])) readnum(x$meta[["drawn_end"]]) else readnum(x$meta[["reported_end"]])
+  stopifnot(length(rep_end) == 1L)   # v08: absent key is NA, never numeric(0)
+  if (!is.na(rep_end)) {
+    rep_end_S <- if (is_cuminc) 100 - rep_end else rep_end
+    # header may store freedom or event value; compare against the closer convention
+    delta <- min(abs(S_end_rec - rep_end_S), abs((100 - S_end_rec) - rep_end_S))
+    # v10 (DP-115): the same scale-aware tolerance at t_end, where n is the published number at risk there.
+    tol_end <- max(1.5, if (n_pub_end > 0) rep_end_S / n_pub_end else 1.5)
+    cat(sprintf("%-46s S(end) rec %6.2f vs %s %6.2f | delta %5.2f pp | tol %5.2f pp (n at risk %4.0f)\n",
+                stub, S_end_rec, if (is.null(x$meta[["drawn_end"]])) "reported" else "drawn", rep_end_S,
+                delta, tol_end, n_pub_end))
+    if (delta > tol_end) stop("REPRODUCTION GUARD (DP-115 tolerance): ", stub, " S(t_end) off by ",
+                              round(delta, 2), " pp against a tolerance of ", round(tol_end, 2), " pp")
+  }
+  ev_rec <- sum(ipd_df$status)
+  if (!is.null(tot_ev) && abs(ev_rec - tot_ev) > 2)
+    stop("REPRODUCTION GUARD: ", stub, " events ", ev_rec, " vs reported ", tot_ev)
+  lab <- strsplit(stub, "_")[[1]]
+  to_days <- if (grepl("_days$", tcol)) 1 else 30.4375
+  out <- data.frame(trial = lab[1], label = stub,
+                    arm = if (arm_id == 1) "TTVI" else "Control",
+                    time = ipd_df$time, event = ipd_df$status,
+                    time_days = round(ipd_df$time * to_days, 4))
+  utils::write.csv(out, file.path(OUT_DIR, paste0(stub, ".csv")), row.names = FALSE)
+  ipd_all[[stub]] <- out
+  summary_rows[[stub]] <- data.frame(label = stub, n = nrow(ipd_df), events = ev_rec,
+    S_end_reported = if (is.na(rep_end)) NA else rep_end,
+    S_end_reconstructed = round(S_end_rec, 2),
+    n_at_risk_end_published = n_pub_end,
+    n_at_risk_end_reconstructed = nar_end_rec,
+    n_promoted = n_promoted)
+}
+summary_df <- do.call(rbind, summary_rows)
+utils::write.csv(summary_df, file.path(OUT_DIR, "SUMMARY.csv"), row.names = FALSE)
+print(summary_df)
+```
+
+```{r figure}
+#| fig-width: 10
+#| fig-height: 6
+# F01: per trial, digitized curve (points) vs reconstructed KM (line), per arm.
+# v11 (2026-12-12; DP-251): public panel titles and axis labels. v10 printed the internal curve stubs (for example
+# TRILUMINATE_1y_S5_death_or_TVS_350) as panel titles and the CSV column name (time_days) as the x label. The titles now name the
+# trial with its cohort or source figure (line 1, bold) and the outcome with its horizon (line 2), each drawn by mtext at a fixed
+# margin line; the x label names the unit. A panel
+# without an entry in F01_LABEL prints F01 LABEL MISSING and falls back to its stub. Canvas 9 in wide and 2.3 in per row of panels,
+# so that the five-row TRILUMINATE figure is no longer squeezed into 6 in; one key in the first panel of each figure. The export
+# is dry-run on a null device first: on failure the figure is not exported, the previous files stay, and the stub goes to
+# F01_FAILED, so that a display problem cannot stop the reconstruction outputs or the render of QMD 02 and 03.
+F01_LABEL <- c(
+  TRISCEND2_A_death                   = "TRISCEND II\nDeath, 12 mo",
+  TRISCEND2_B_hfh                     = "TRISCEND II\nFirst HF hospitalization, 12 mo",
+  TRISCEND2_C_death_or_hfh            = "TRISCEND II\nDeath or HF hospitalization, 12 mo",
+  TRISCEND2_D_death_or_tvi            = "TRISCEND II\nDeath or tricuspid intervention, 12 mo",
+  TRILUMINATE_1y_Death_222            = "TRILUMINATE (n = 222)\nDeath, 12 mo",
+  TRILUMINATE_1y_Death_350            = "TRILUMINATE (n = 350)\nDeath, 12 mo",
+  TRILUMINATE_1y_Death_572            = "TRILUMINATE (n = 572)\nDeath, 12 mo",
+  TRILUMINATE_1y_HFH_222              = "TRILUMINATE (n = 222)\nFirst HF hospitalization, 12 mo",
+  TRILUMINATE_1y_HFH_350              = "TRILUMINATE (n = 350)\nFirst HF hospitalization, 12 mo",
+  TRILUMINATE_1y_HFH_572              = "TRILUMINATE (n = 572)\nFirst HF hospitalization, 12 mo",
+  TRILUMINATE_1y_S5_HFH_350           = "TRILUMINATE (n = 350), published Fig. S5\nFirst HF hospitalization, 12 mo",
+  TRILUMINATE_1y_S5_death_or_TVS_350  = "TRILUMINATE (n = 350), published Fig. S5\nDeath or tricuspid surgery, 12 mo",
+  TRILUMINATE_2y_Death_2y_572         = "TRILUMINATE (n = 572)\nDeath, 24 mo",
+  TRILUMINATE_2y_TVsurgery_2y_572     = "TRILUMINATE (n = 572)\nTricuspid valve surgery, 24 mo",
+  TRIFR_1y_CVdeath_eFig7              = "Tri.Fr, eFigure 7\nCardiovascular death, 12 mo",
+  TRIFR_1y_MACE_eFig6                 = "Tri.Fr, eFigure 6\nMACE, 12 mo",
+  TRICIHF_all_cause_death             = "TRIC-I-HF\nDeath, 36 mo",
+  TRICIHF_first_HFH                   = "TRIC-I-HF\nFirst HF hospitalization, 36 mo",
+  TRICIHF_composite_death_or_HFH      = "TRIC-I-HF\nDeath or HF hospitalization, 36 mo",
+  CLASP2TR_1y_death                   = "CLASP II TR\nDeath, 12 mo",   # v17 (DP-272)
+  CLASP2TR_1y_HFH                     = "CLASP II TR\nFirst HF hospitalization, 12 mo",
+  TRAVEL3_6m_HFH                      = "TRAVEL III\nFirst HF hospitalization, 6 mo")
+f01_title <- function(pn) {
+  lab <- unname(F01_LABEL[pn])
+  if (is.na(lab)) { cat("F01 LABEL MISSING:", pn, "\n"); lab <- pn }
+  lab
+}
+f01_xlab <- function(nm) {
+  if (grepl("month", nm, ignore.case = TRUE)) "Months since randomization"
+  else if (grepl("day", nm, ignore.case = TRUE)) "Days since randomization"
+  else "Time since randomization"
+}
+# v12 (DP-257): house Kaplan-Meier colours (strokes of QMD 02 v48: km_dark(KM_HEX)); published points neutral gray.
+F01_TTVI_COL <- "#FF2A2A"; F01_CTRL_COL <- "#4682B4"; F01_PT_COL <- "#7A7A7A"   # v13 (DP-266): author's strokes; v12 #993E08 and #089599
+F01_FAILED <- character(0); F01_DONE <- character(0)   # v14 (DP-269): stubs exported
+# v14 (DP-269): plot_panels() draws and exports one image of at most four panels (2 x 2); plot_trial() below splits the panels of a
+#  trial into such groups (v13 drew all the panels of a trial in one image).
+plot_panels <- function(stubs, panels, stub, key = TRUE) {   # v15: key = FALSE draws no key
+  np <- length(panels); nr <- ceiling(np / 2); nc <- min(np, 2)
+  W <- 9; H <- max(3.0, 2.3 * nr + 0.2)
+  draw <- function() {
+    op <- par(mfrow = c(nr, nc), mar = c(3.4, 4.0, 2.9, 0.8), mgp = c(2.2, 0.7, 0), oma = c(0.2, 0, 0, 0), cex = 0.9)
+    on.exit(par(op))
+    first_panel <- TRUE
+    for (pn in panels) {
+      arms <- stubs[startsWith(stubs, pn)]
+      first <- TRUE
+      for (st in arms) {
+        raw <- read_km_csv(CSV_PATH[[st]])
+        S_pct <- if ("cuminc_pct" %in% names(raw$dat)) 100 - raw$dat$cuminc_pct else raw$dat[[2]]
+        ip <- ipd_all[[st]]
+        fit <- survival::survfit(survival::Surv(ip$time, ip$event) ~ 1)
+        # v08: the TRIC-I-HF medical arm is dashed like Control; the v06 arm test was
+        # applied to the arm coding in the analysis chunk but not to the line type here.
+        lty <- if (grepl("Control|_medical", st)) 2 else 1
+        if (first) {
+          plot(raw$dat[[1]], S_pct, type = "p", pch = HOUSE$pch, cex = 0.45, col = F01_PT_COL,
+               xlab = f01_xlab(names(raw$dat)[1]), ylab = "Event-free (%)",
+               main = "", ylim = c(min(S_pct) - 5, 100), cex.axis = HOUSE$cex, cex.lab = HOUSE$cex, yaxt = "n")
+          axis(2, at = axTicks(2), cex.axis = HOUSE$cex, gap.axis = 0.25)   # v16 (DP-269): every tick labelled (C1)
+          # two title lines placed explicitly (mtext cex is absolute): trial and cohort in bold, outcome and horizon below
+          tl <- strsplit(f01_title(pn), "\n", fixed = TRUE)[[1]]
+          mtext(tl[1], side = 3, line = if (length(tl) > 1) 1.35 else 0.5, font = 2, cex = 0.9)
+          if (length(tl) > 1) mtext(tl[2], side = 3, line = 0.35, cex = 0.88)
+          first <- FALSE
+        } else points(raw$dat[[1]], S_pct, pch = HOUSE$pch, cex = 0.45, col = F01_PT_COL)
+        lines(c(0, fit$time), 100 * c(1, fit$surv), type = "s", lty = lty, lwd = 1.8,   # v13 (DP-266): from (0, 100 percent)
+              col = if (lty == 2) F01_CTRL_COL else F01_TTVI_COL)
+      }
+      if (first_panel && key) {
+        legend("bottomleft", c("Published curve (digitized)", "Reconstructed, TTVI", "Reconstructed, control"),
+               pch = c(HOUSE$pch, NA, NA), lty = c(NA, 1, 2), col = c(F01_PT_COL, F01_TTVI_COL, F01_CTRL_COL),
+               pt.cex = 0.6, lwd = 1.8, bty = "n", cex = 0.75)
+        first_panel <- FALSE
+      }
+    }
+  }
+  err <- local({
+    grDevices::pdf(NULL, width = W, height = H)
+    on.exit(grDevices::dev.off(), add = TRUE)
+    tryCatch({ draw(); NULL }, error = function(e) conditionMessage(e))
+  })
+  if (is.null(err)) {
+    export_all(draw, stub = stub, width = W, height = H)
+    F01_DONE <<- c(F01_DONE, stub)
+  } else {
+    cat("\n*** F01 DRY RUN FAILED [", stub, "]: ", err, "\n*** ", stub, " was NOT exported; the previous files stay.\n", sep = "")
+    F01_FAILED <<- c(F01_FAILED, stub)
+    warning("F01 display failed for ", stub, ": ", err)
+  }
+}
+plot_trial <- function(trial_prefix, stub_title) {
+  stubs <- names(ipd_all)[startsWith(names(ipd_all), trial_prefix)]
+  # v09: the TRIC-I-HF stubs are now _v04, so the panel collapse matches any _v0N suffix.
+  panels_all <- unique(sub("_(Device|Control|TTVR|TriClip)$|_(medical|repair)_v0[0-9]$", "", stubs))
+  for (k in seq_len(ceiling(length(panels_all) / 4)))   # v14 (DP-269): images of at most four panels; the second and third take _p2, _p3
+    plot_panels(stubs, panels_all[(4 * k - 3):min(4 * k, length(panels_all))],
+                paste0("F01_ipd_check_", stub_title, if (k > 1) paste0("_p", k) else ""), key = k == 1)   # v15: key in the first image only
+}
+plot_trial("TRISCEND2", "TRISCEND2")
+plot_trial("TRILUMINATE", "TRILUMINATE")
+plot_trial("TRIFR", "TRIFR")
+plot_trial("TRICIHF", "TRICIHF")
+plot_trial("CLASP2TR", "CLASP2TR")   # v17
+plot_trial("TRAVEL3", "TRAVEL3")     # v17
+if (length(F01_FAILED)) cat("F01 SUMMARY: NOT exported:", paste(F01_FAILED, collapse = ", "), "\n") else
+  cat(sprintf("F01 SUMMARY: %d images exported (%s), at most four panels each, with public panel titles and the house Kaplan-Meier colours\n",
+              length(F01_DONE), paste(F01_DONE, collapse = ", ")))
+```
+
+```{r session-info}
+writeLines(capture.output(sessionInfo()),
+           file.path(ANALYSIS_DIR, "SESSION_INFO_ipd.txt"))
+```

@@ -1,0 +1,32 @@
+#trial,CLASP II TR
+#source,UID 5002 TCT2026_CLASP_II_TR_Arnold_2026-11-02_slides.pdf page 16 inset panel (raster 740x445 px extracted with pdfimages: CLASP_p16-005.png); Kaplan-Meier; mITT 294 device / 148 control
+#extraction,"Raster digitization on the author's computer, 18 Dec 2026: soft colour weight per arm; per column top edge of the line plus half the line width (3 px) for levels; monotone carry-forward; rises below max(0.12 pp, 0.4x100/n0) merged into the next step (README_KM_DIGITIZED v02 rule); each step timed at the centre of its vertical stroke (weighted x-centroid of the stroke's interior rows)"
+#panel,slide 16 inset (0 to 20 percent axis)
+#outcome,all_cause_death
+#arm,control (OMT alone)
+#arm_colour_in_source,"grey, about RGB 132 132 132"
+#axis_calibration,"x: least squares on the 0, 30, 180, 365 d ticks (residuals 0.23, -0.29, 0.07, -0.01 px; 1 px = 0.560 d); y: ticks 0 and 20 percent, 12.2 px per pp"
+#reported_30d,0.0
+#reported_180d,2.3
+#reported_end,4.6
+#drawn_30d,0.0
+#drawn_180d,2.3
+#drawn_365d,4.67
+#drawn_end,4.67
+#deviation_drawn_minus_printed_pp,"+0.00 at 30 d, -0.00 at 180 d, +0.07 at 365 d"
+#reported_logrank_p,0.125
+#n_at_risk_0_30_180_365_days,148 140 127 116
+#drawn_steps_to_365d,6
+#verification,"at-risk numbers and printed estimates confirmed by two independent extractions (assessor A and assessor B, 10_VERIFICATION/TCT2026_TRIALS_20261218_v01)"
+#rescaling,"none; levels and times are as drawn (DP-113 principle)"
+#note,"cumulative incidence percentage; one row per drawn step carrying the post-step value; the terminal row carries the value forward to 365 d"
+#fix_v03,"n_at_risk line corrected: v02 carried both arms as a Python dict, read by R as NA"
+time_days,cuminc_pct,surv_prob
+0.000,0.0000,1.00000
+108.895,0.8197,0.99180
+139.135,1.5574,0.98443
+172.170,2.2951,0.97705
+230.035,3.1148,0.96885
+302.216,3.8525,0.96148
+318.173,4.6721,0.95328
+365.000,4.6721,0.95328

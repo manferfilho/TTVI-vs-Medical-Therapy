@@ -1,0 +1,29 @@
+#trial,TRISCEND II
+#source,UID 1 NEJM 2025 Fig 2 (mITT safety population; 600 dpi)
+#panel,A_death
+#arm,Control
+#reported_end,15.2
+#n_at_risk_0_1_6_12_months,133 123 112 96
+#note,"x-axis mapped piecewise at ticks 0, 1, 6, 12 months; values are cumulative incidence %"
+#cleaning,"v02: t0 anchored; changes smaller than max(0.12 pp, 0.4*100/n0) merged into the next step (anti-aliasing jitter)"
+time_months,cuminc_pct,surv_prob
+0.0,0.0,1.0
+0.8627,0.7568,0.99243
+0.8824,1.5135,0.98486
+2.6456,2.3784,0.97622
+3.0464,3.2432,0.96757
+3.4578,4.0,0.96
+3.6899,4.8649,0.95135
+5.7996,5.7297,0.9427
+6.6327,6.5946,0.93405
+7.4182,7.4595,0.92541
+7.4727,8.2162,0.91784
+8.1382,9.0811,0.90919
+8.3455,9.9459,0.90054
+8.4982,10.8108,0.89189
+10.1673,11.6757,0.88324
+10.9855,12.5405,0.8746
+11.0073,13.4054,0.86595
+11.1273,14.2703,0.8573
+11.6727,15.1351,0.84865
+12.0,15.1351,0.84865

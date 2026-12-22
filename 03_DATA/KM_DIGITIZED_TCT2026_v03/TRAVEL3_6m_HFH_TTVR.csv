@@ -1,0 +1,29 @@
+#trial,TRAVEL III
+#source,UID 5003 TCT2026_TRAVEL_III_Ge_2026-11-01_slides.pdf page 13 right panel (raster 819x575 px extracted with pdfimages: TRAVEL_p13-005.png); Kaplan-Meier; FAS 76 TTVR+OMT / 42 OMT
+#extraction,"Raster digitization on the author's computer, 18 Dec 2026: soft colour weight per arm; per column top edge of the line plus half the line width (3 px) for levels; monotone carry-forward; rises below max(0.12 pp, 0.4x100/n0) merged into the next step (README_KM_DIGITIZED v02 rule); each step timed at the centre of its vertical stroke (weighted x-centroid of the stroke's interior rows); plateau levels as the median over columns of the weighted row centroid, zero row 391.27 (the drawn 0 percent line); censoring ticks excluded by the median"
+#panel,slide 13 Heart Failure Rehospitalization (0 to 100 percent axis)
+#outcome,first_HFH
+#arm,TTVR+OMT (LuX-Valve Plus)
+#arm_colour_in_source,"red, RGB 255 38 38"
+#axis_calibration,"x: least squares on the 0 to 6 month ticks (residuals within 0.23 px; 1 px = 0.012 months); y: ticks 0 to 100 percent every 20, 3.29 px per pp"
+#reported_end,4.0
+#reported_end_ci,"95% CI 0.0 to 8.3"
+#drawn_6m,3.87
+#drawn_end,3.87
+#deviation_drawn_minus_printed_pp,-0.13 at 6 months
+#table_implied_km_calculado,"3.95 = 1 - 73/76 (assumes the tabulated events fall at the drawn step times)"
+#n_at_risk_0_1_2_3_4_5_6_months,76 76 72 72 72 72 69
+#total_events_0_1_2_3_4_5_6_months,0 3 3 3 3 3 3
+#drawn_steps_to_6m,1
+#verification,"at-risk numbers and printed estimates confirmed by two independent extractions (assessor A and assessor B, 10_VERIFICATION/TCT2026_TRIALS_20261218_v01)"
+#rescaling,"none; levels and times are as drawn (DP-113 principle)"
+#note,"cumulative incidence percentage; one row per drawn step carrying the post-step value; the terminal row carries the value forward to 6 months"
+#fix_v03,"step times set from the drawn 0.9994, 1.9993 and 3.9999 months (0.05 px or less before the month ticks) to the ticks, because the printed table counts these events in the risk set at the tick (76 at risk with 3 events at month 1; 40 with 2 at month 2; 36 with 1 at month 4); plateau points added at the risk-table months without a step (value carried forward, as drawn), because IPDfromKM::preprocess needs at least 5 read-in points"
+time_months,cuminc_pct,surv_prob
+0.0000,0.0000,1.00000
+1.0000,3.8717,0.96128
+2.0000,3.8717,0.96128
+3.0000,3.8717,0.96128
+4.0000,3.8717,0.96128
+5.0000,3.8717,0.96128
+6.0000,3.8717,0.96128

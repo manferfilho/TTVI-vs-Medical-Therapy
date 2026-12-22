@@ -1,0 +1,21 @@
+# KM_DIGITIZED_TCT2026_v03: Kaplan-Meier curves of CLASP II TR and TRAVEL III (TCT 2026 slides)
+
+Created 18 Dec 2026. Tier 3 derived data; the tier 1 sources are the CLASP II TR and TRAVEL III slide decks presented at TCT 2026 (references 6 and 7 of the manuscript).
+
+Format: identical to KM_DIGITIZED_v03 and KM_DIGITIZED_TRICIHF_v04 ('#key,value' metadata lines, then time_<unit>,cuminc_pct,surv_prob; one row per drawn step carrying the post-step value; first row t0 at 0 percent; last row the end of follow-up).
+
+Files (6): CLASP2TR_1y_death_Device (24 steps, end 8.85 vs printed 8.8); CLASP2TR_1y_death_Control (6 steps, end 4.67 vs printed 4.6); CLASP2TR_1y_HFH_Device (35 steps, end 13.2 vs printed 13.2); CLASP2TR_1y_HFH_Control (16 steps, end 12.79 vs printed 12.9); TRAVEL3_6m_HFH_TTVR (1 steps, end 3.87 vs printed 4.0); TRAVEL3_6m_HFH_Control (2 steps, end 7.55 vs printed 7.6).
+
+Method: raster digitization on the author's computer, 18 Dec 2026: soft colour weight per arm; per column top edge of the line plus half the line width (3 px) for levels; monotone carry-forward; rises below max(0.12 pp, 0.4x100/n0) merged into the next step (README_KM_DIGITIZED v02 rule); each step timed at the centre of its vertical stroke (weighted x-centroid of the stroke's interior rows). Device curves of CLASP II TR also use the occlusion rule stated in each file. TRAVEL III levels are weighted row centroids of the plateaus.
+
+Validation: every end value is within 0.11 pp of the printed estimate (README_KM_DIGITIZED tolerance 0.17 pp). Intermediate landmarks: within 0.07 pp except CLASP II TR device death at 180 d (drawn 5.25 vs printed 5.6), where the step that the printed 6-month estimate includes is drawn 0.4 px after the 180 d tick (180.21 d) and is kept as drawn. TRAVEL III plateaus agree within 0.09 pp with the Kaplan-Meier values implied by the printed numbers at risk and total events (calculated).
+Visual QC: each trace was overlaid on its source raster; the overlays are kept by the authors.
+Metadata check: at-risk numbers and printed estimates in the files match both independent extractions (assessor A and assessor B).
+Superseded digitization drafts: a first draft (top-edge step times, fixed thickness offset, grey axis pixels counted in TRAVEL III) and a second (before the occlusion rule).
+Populations: CLASP II TR mITT 294/148 (8 randomized device patients without an attempted procedure excluded by the trial); TRAVEL III FAS 76/42 (8 randomized device patients without TTVR excluded by the trial). Neither is ITT; see RoB 2.
+
+## v02 (18 Dec 2026)
+Same curves (data rows byte-identical to v01). Changes for the QMD 01 guards only: (1) TRAVEL3_6m_HFH_OMT.csv renamed TRAVEL3_6m_HFH_Control.csv, because QMD 01 codes an arm as control only when its stub contains Control or _medical (the arm line still reads OMT); (2) TRAVEL III reported_end now carries the printed number alone (4.0, 7.6) and its interval moved to reported_end_ci, because the guard reads reported_end as a number; (3) a drawn_end key (equal to drawn_365d or drawn_6m) added to every file, so that the end guard and the anchor guards both test the reconstruction against the curve it was given. v01 moved to 03_DATA/_SUPERSEDED.
+
+## v03 (18 Dec 2026)
+Render 1 (QMD 01 v17) stopped in IPDfromKM::preprocess with 'missing value where TRUE/FALSE needed' in locate_interval. Cause, found on disk: the four CLASP II TR files of v01 and v02 carried the numbers at risk of both arms as a Python dict on the n_at_risk line; R read NA tokens, so trisk was padded with NA. Fixed to the arm's own numbers (device 294 289 269 250 and 294 284 251 230; control 148 140 127 116 and 148 137 122 107, as checked against both extractions). Also fixed: the TRAVEL III files had 3 and 4 read-in points (preprocess needs at least 5); plateau points added at the risk-table months without a step, carrying the drawn value; and the three steps, read 0.05 px or less before the month ticks, are set to the ticks (1, 2 and 4 months), because the printed table counts those events in the risk set at the tick. Levels unchanged. v02 moved to 03_DATA/_SUPERSEDED. Checked before release by a Python replica of the QMD 01 reader and of the preprocess preconditions on all 44 files.

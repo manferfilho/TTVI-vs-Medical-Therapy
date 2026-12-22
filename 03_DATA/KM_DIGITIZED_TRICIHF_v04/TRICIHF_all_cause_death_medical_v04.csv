@@ -1,0 +1,58 @@
+#trial,TRIC-I-HF-DZHK24
+#source,UID 5001 NEJMoa2606934.pdf page 9 Figure 2B (vector drawing commands, not a raster crop)
+#extraction,"DP-112: page content stream tokenised, graphics state (q Q cm K w d) tracked, path returned in page coordinates; no pixels read; built by 11_PROTOCOL/BUILD/mk_km_tricihf_v04.py"
+#panel,Figure 2B
+#outcome,all_cause_death
+#arm,medical
+#arm_colour_in_source,"stroking CMYK (0.0, 0.0, 0.0, 0.443)"
+#axis_calibration,"least squares on the axis tick marks read from the same page (five y ticks, four x ticks); maximum tick residual 0.099 pt in x and 0.0030 pt in y"
+#axis_residual_max,"0.63 days in x, 0.0026 percentage points in y"
+#origin,"leftmost drawn point maps to -0.63 d and 100.051 pct; its time is written as 0.000 and its value is the drawn value, capped at 100.0000 only where the drawn value exceeds it (here: capped from 100.0505), because IPDfromKM::preprocess silently drops any row with surv > 1; no other value is altered (DP-113, no rescaling)"
+#reported_365d,82.5
+#reported_1095d,53.9
+#drawn_365d,82.49
+#drawn_1095d,53.87
+#deviation_drawn_minus_printed_pp,"-0.01 at 365 d, -0.03 at 1095 d"
+#reported_HR,0.62 (0.40-0.96)
+#n_at_risk_0_365_730_1095_days,123 85 47 12
+#published_events_36m,34
+#drawn_steps_to_1095d,33
+#truncation,"truncated at 1095 d (DP-113); the drawn path continues to 1159.0 d with 2 further step(s), excluded because no published denominator covers them"
+#rescaling,"none (DP-113); the DP-105 proportional re-anchoring is superseded for these curves"
+#note,event-free percentage; one row per drawn step carrying the post-step value; the terminal row carries the value forward to the 1095-day truncation
+time_days,surv_pct,surv_prob
+0.0,100.0,1.0
+3.37,99.2158,0.99216
+29.377,98.3662,0.98366
+35.391,97.5086,0.97509
+64.414,96.6396,0.9664
+82.431,95.7582,0.95758
+87.437,94.8769,0.94877
+90.441,93.9999,0.94
+104.445,93.1185,0.93119
+110.459,92.2381,0.92238
+130.459,91.3567,0.91357
+133.469,90.4797,0.9048
+163.494,89.5984,0.89598
+184.501,88.717,0.88717
+187.511,87.84,0.8784
+196.529,86.9587,0.86959
+274.582,86.0782,0.86078
+282.592,85.2012,0.85201
+299.607,84.3198,0.8432
+310.608,83.4385,0.83438
+353.649,82.491,0.82491
+454.73,81.2359,0.81236
+467.728,79.9844,0.79984
+600.83,78.6941,0.78694
+611.851,77.3993,0.77399
+613.847,76.109,0.76109
+617.864,74.8152,0.74815
+754.966,72.8427,0.72843
+758.958,70.8693,0.70869
+822.018,68.3318,0.68332
+959.126,62.8541,0.62854
+971.128,60.1131,0.60113
+1011.165,57.2442,0.57244
+1062.204,53.8677,0.53868
+1095.0,53.8677,0.53868

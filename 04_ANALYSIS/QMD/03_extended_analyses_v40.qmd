@@ -1,0 +1,1859 @@
+---
+title: "03 Extended analyses v40 – v39 reading Extracao_TTVI_v22 (DP-294, DP-295, path only)"
+format: html
+editor: visual
+---
+
+```{r setup}
+# ---- v37 (2026-12-18; DP-272, DP-273): = v36 reading the outputs of QMD 02 v55, where CLASP II TR (UID 5002) and
+#  TRAVEL III (UID 5003), presented at TCT 2026, enter the co-primary analyses (k = 7 mortality, k = 6 first HFH). Changes:
+#  (1) inputs: Extracao_TTVI_v18 (the four sheets read here keep their minima; no win-ratio row is added) and IPD_RECONSTRUCTED_v08
+#      (44 curve files); (2) the DP-74 read-back target is re-armed for k = 7 with the value fixed by indep_targets_v55.py;
+#  (3) section H: the Bayesian syntheses run on the k = 7 and k = 6 inputs; the registered sensitivity excluding conference-only data
+#      is added at the primary prior scale for both outcomes and must reproduce the v36 primary posterior exactly (same inputs, same
+#      prior); (4) section K: CLASP II TR (12-month curves for death and first HFH) joins the pooled Kaplan-Meier risk differences
+#      (k = 4); TRAVEL III does not (first-HFH curve to 6 months only, no death curve); (5) section O: O_C1 (HOLD) stays on the five
+#      trials it was specified on; (6) section Q (DP-54): run on the k = 7 mortality set, both new trials "not enriched".
+#  Nothing else differs from v36.
+# ---- v36 (2026-12-13; DP-269): = v35 with display changes only. F13 (pooled control arms) draws first heart-failure
+#  hospitalization in the control blue #4682B4 with a dashed line on the control band #CFEBF7, like death, which stays solid (author,
+#  13 Dec 2026 21:26 BRT: both curves blue, told apart by line type; v33 to v35 drew it green and dotted). The second band stays lighter
+#  (alpha 0.55 against 0.75), so the overlap of the two bands is darker. QMD_SELF names this file. No estimate, count, guard target or
+#  output table changes.
+# ---- v35 (2026-12-13; DP-269): = v34 with display changes only. F09 draws its four model rows (Bayesian and frequentist
+#  random effects) in plain type, so that only the outcome headings are bold (author, 13 Dec 2026 20:42 BRT: every label of F09 was
+#  bold). It uses forest engine v02 (10_VERIFICATION/QMD_DP269_20261213_v01/fr_engine_v02.R), where a pooled row with plain = TRUE is
+#  measured and drawn in plain type; no other figure uses it. No estimate, weight, count or output table changes.
+# ---- v34 (2026-12-13; DP-267): = v33 with the study rows of F10 panel A showing the published win ratios and 95%
+#  CIs of wr, as the v32 drawing did. v33 printed the interval recomputed from the log-scale standard error, which for TRILUMINATE
+#  reads 1.39 to 2.43 against the published 1.40 to 2.45 (C-084). Weights, the Total row and the footers stay those of mwr.
+#  Display only: no estimate, weight, count or output table changes.
+# ---- v33 (2026-12-13; DP-266): = v32 with DISPLAY changes (1 to 3) and one added output-table row (4), after the author's messages of 13 Dec 2026 17:46 and
+#  18:16 BRT. (1) The forest plots F09, F10 panel A, F11 and F15 are drawn by the reference engine of QMD 02 v52 (same code, inserted
+#  after safe_export in section H) in the layout of Guides n Examples/QMD Example.qmd, 6.5 in wide, with panel letters instead of titles;
+#  F09's reference line now starts at the axis, and its prior, posterior and REML notes, like the notes of F10, F11 and F15, leave the
+#  figures for the legends (printed to the console as ... LEGEND TEXT). F11 is drawn as risk differences in percentage points on a
+#  difference axis (v32: RD + 1 on a log axis). Each figure falls back to its v32 drawing (console FOREST REF ... FAILED). (2) F10
+#  panel B, F12, F13 and F14: panel letters instead of titles, notes to the legends; F12 y label in words. (3) F13: death keeps the
+#  control colours of the house Kaplan-Meier style (QMD 02 v52: #4682B4 on #CFEBF7) and first HF hospitalization gets its own colour
+#  (#089921 on #9CFFAD), so the two curves differ in colour as well as line type. (4) Section I: the win-ratio component table
+#  (I_winratio_components.csv) gains the TRISCEND II annualized heart-failure-hospitalization layer, 9.7% vs 10.0% of pairs (UID 1
+#  p.119), which v32 omitted (C-083). No estimate, pooled count, guard or input changes.
+# ---- v32 (2026-12-13; DP-265): = v31 with the arcsine meta-regression note citing the PubMed-verified sources (Sharp,
+#  Thompson and Altman, BMJ 1996; Arends et al., Stat Med 2000) instead of 'Sharp and Thompson 1998'. Note text only.
+# ---- v31 (2026-12-13; DP-264): = v30 with the Section K note corrected: the TRIC-I-HF curves read are the vector
+#  extraction v04, not the raster v03 with its early-gap artefact (independent audit of kit v05). Note text only: no estimate, count,
+#  guard or figure changes.
+# ---- v30 (2026-12-12; DP-260): = v29 (F13 house style, never rendered) with the heterogeneity footer of the house example QMD
+#  (Guides n Examples/QMD Example.qmd) under F10 panel A (Tau2, Chi2, df, P, I2, prediction interval; test for overall effect) and the Tau2
+#  and I2 of the two REML HKSJ rows of F09. F10 is dry-run first and falls back to its v29 drawing. QMD_SELF names this file. Display only.
+# ---- v29 (2026-12-12; DP-259): = v28 with F13 in the house Kaplan-Meier style of F04 and F16 (display only). The author's
+#  control colour #D7F9FA fills the pointwise 95% bands of both pooled control-arm curves and the legend keys; the curves keep the stroke
+#  of the same hue (#089599); the vertical crossover line is black (author, 12 Dec 2026 21:50 BRT). QMD_SELF names this file. No estimate,
+#  count or guard change.
+# ---- v28 (2026-12-12; DP-257): = v27 with the house Kaplan-Meier colours in F13 (display only). Both curves are pooled
+#  control arms, so both use the control stroke #089599 of QMD 02 v48 (death solid, first HF hospitalization dotted). QMD_SELF names this file.
+#  No estimate, count, guard or layout changes.
+# ---- v27 (2026-12-12; DP-251): = v26 with public figure labels only. F12: x label Months since randomization (American
+#  spelling), right panel title First HF hospitalization (was First HFH); F13: x label as F12, legend entries Death and First HF
+#  hospitalization (pooled control arms). QMD_SELF names this file (set and asserted by the builder). No estimate, count, guard or
+#  other figure changes.
+# ---- v26 (2026-12-12; DP-244): = v25 with ONE provenance correction, no analytical change. The header of BAYES_CONSOLE_LOG.txt named
+#  03_extended_analyses_v23.qmd as its writer in every render since v23, because the file name was typed into the string and not updated in v24 and v25.
+#  The name now comes from QMD_SELF, defined once below; the builder script sets it and asserts that it equals the file name. No estimate, count, label,
+#  guard or figure changes; MASTER_RESULTS_EXT.csv must stay byte-identical.
+# ---- v25 (2026-12-08; DP-235): = v24 with figure TEXT changes only, no analytical change. Internal
+#  decision and conflict codes, report identifiers and the Portuguese word calculado are removed from text printed
+#  inside exported figures (F09, F11, F12, F13, F14, F15); the registration-revision label printed in figure footers
+#  reads "Analysis added by protocol amendment" (FIG_REV). Stored labels in the result files are unchanged.
+# QMD 03 v23 (2026-10-10): LAYOUT ONLY, F10 panel A (Q-022). The win-ratio axis ticks are filtered so that WR = 1, where the dashed null line sits, is always labelled (v22 render showed ticks 1.5, 2, 3 only). No number changed. BAYES log label names v23.
+# QMD 03 v22 (2026-10-10): LAYOUT ONLY, F10 panel B (Q-020). No model, estimate, count, guard or read changed.
+# (a) barplot gets ylim c(0, 132) and axes = FALSE with axis(2) at 0, 25, 50, 75, 100, so the legend sits in headroom above the 100 % bars
+# instead of on them; (b) legend moves from "topright" to "top"; (c) left margin of panel B 3.6 -> 4.4 lines so the rotated axis label is not clipped.
+# BAYES log writer label now names v22.
+# QMD 03 v21 (2026-10-10): TWO DOCUMENTARY CHANGES. (1) WB path to Extracao_TTVI_v16.xlsx, which changes
+# only the sheet C058_TRISCEND2_Table2 (read by QMD 02 v37); the four sheets read here are unchanged. (2) The first line of
+# BAYES_CONSOLE_LOG.txt names this version (it named v12 since v12). Nothing else differs.
+# QMD 03 v20 (2026-10-09, DP-161): TWO CHANGES. (1) C-056: the P_C19_pacemaker_class note
+# gives TRISCEND II new pacemaker in all patients 45/259 (17.4%) vs 3/133 (2.3%) and in patients without a
+# pre-existing pacemaker 45/162 (27.8%) vs 3/80 (3.8%) (UID 1 PDF p.9 Table 2, re-read 2026-10-09).
+# (2) WB path to Extracao_TTVI_v15.xlsx, which adds only the sheet C058_TRISCEND2_Table2 (read by QMD 02 v35);
+# every cell of the 17 existing sheets is unchanged (Python check 2026-10-09). Nothing else differs.
+# QMD 03 v19 (2026-09-23): F15 keeps calculated responder NNT 3.6/3.3 off the figure
+# while restoring UID35 published 74.8% vs 45.9% beside its distinct published NNT 3.5.
+# The initial cohort, evaluable denominators and C-054 qualification remain explicit.
+# QMD 03 v18 (2026-09-23): F15 footer presentation only. Calculated responder NNTs remain
+# in their historical EXT rows, while the figure retains the distinct published UID35 NNT
+# with C-054 qualification. Analytical code, guards and other figure calls are unchanged.
+# QMD 03 v14 (DP-111, 2026-09-05): Sections K and L fit on months from time_days, not on the
+# native-unit column time; Section K labels k = 3 with the three trials named; tgrid unchanged
+# with the reason stated; nothing else differs from v13. The v11 history below is kept as written.
+# QMD 03 v11. Written 2026-09-04. THE DP-72 HARDENING VERSION. Guards and geometry
+# only: no model, prior, estimate, read guard, row, label or count changes from v10.
+#  1. The overlap registrars are PORTED FROM QMD 02 v22: mtx_g now registers margin lines, seg_g and
+#     polyline_g register drawn segments, and overlap_stop gains the margin-line and segment-crosses-
+#     text checks. QMD 02's DP-53 margin WIDTH stop is deliberately NOT ported, because DP-73 rules
+#     that this file wraps rather than stops and every margin string here already passes through
+#     wrap_measured.
+#  2. reg_reset and overlap_stop move INSIDE each panel of F10 and F12, so each panel is checked in
+#     its own coordinate system. F12 loses mfrow and oma for explicit fig regions, which is what
+#     makes that possible and also fixes item 5.
+#  3. The unread extra_rows formal is gone from house_forest, with its three call sites swept.
+#  4. The house_forest label gutter is MEASURED from the widest row label and the widest estimate
+#     string instead of a fixed 3.4 log units. F11's forest band goes from 13 percent of the plot
+#     region to about half of it, and all five of its tick labels can now be drawn.
+#  5. band_note sets xaxs and yaxs to "i" and PRINTS the achieved fig, plt, usr and grconvert of the
+#     anchor, so the 0.33 in offset the v10 render measured is diagnosed by the next render rather
+#     than guessed at. The BAYES_CONSOLE_LOG provenance string now names this version.
+#  6. DP-74: the reproduction target for B_mortality_longest is ARMED as a numeric assertion here,
+#     replacing the structural assertion and the PENDING banner. The same target is armed on the
+#     computing side in 02_meta_analysis v23.
+# QMD 03 v10 header follows.
+# QMD 03 v10. Written 2026-09-04. ONE THING, AND IT IS STATISTICAL.
+# DP-70: the composite Bayesian synthesis runs ALL THREE prior scales, HN(0.50) primary with
+# HN(1.00) and HN(0.25) as sensitivities, exactly as the two co-primary outcomes do. Section H
+# therefore writes 9 rows instead of 7 and BAYES_CONSOLE_LOG.txt carries 9 posterior summaries
+# instead of 7. Nothing else in the file changes: no figure, no geometry, no guard, no read, no
+# other section. The primary composite row keeps its analysis_id and its numbers.
+# QMD 03 v09 header follows.
+# QMD 03 v09. Written 2026-09-02. TWO THINGS AND NOTHING ELSE.
+# (1) DP-64 EXTENDED TO THIS QMD. The 18:25 render of v08 completed the whole of section H, all
+#     three priors on both co-primaries and the composite, and then died in the F09 figure; because
+#     MASTER_RESULTS_EXT was written only in the final chunk, 03_DATA/RESULTS_EXT_v01 was left
+#     EMPTY and the Bayesian analysis was lost to a figure. Sections H, I, J, K, L, M, N, O, P and Q
+#     now each call flush_ext() on completion, BEFORE drawing anything, printing how many rows they
+#     wrote; the last chunk reconciles on (analysis_id, model). Section H also writes
+#     BAYES_CONSOLE_LOG.txt, so the posterior summaries exist in a file the first time they exist.
+# (2) FIGURE GEOMETRY, MEASURED (DP-51). F09 failed the edge-ink guard on two edges at once and
+#     F11, F12, F14 and F15 carried the same defects unrendered. Every footer and note is now
+#     WRAPPED at a measured available width instead of running off the canvas or being truncated,
+#     and every bottom margin, outer margin and canvas height is derived from what the wrap
+#     produces and from the measured length of the rotated axis labels. NO STATISTICAL ELEMENT IS
+#     TOUCHED: no model, prior, estimate, read guard, row or label changes from v08.
+# QMD 03 v06 header follows.
+# QMD 03 v06. Written 2026-09-02. DP-57 (c) is DISCHARGED here: the composite
+# Bayesian inputs are read from B_coprimary_inputs.csv, which QMD 02 v16 now writes with three
+# outcome blocks, instead of the hardcoded copies v04 and v05 carried. Nothing else changes.
+# QMD 03 v05 header follows.
+# v05 fixes ONE defect of my own v04, found by the post-TRIC-I-HF figure sweep: F10 was written
+# for three trials and stayed that way when section I went to k = 4. Panel A looped over 1:3, so
+# TRIC-I-HF would have been dropped from the plot while the pooled diamond below it already
+# included it, and panel B carried a hardcoded three-column contribution matrix. A reader would
+# have seen a k = 4 pooled estimate resting on three visible trials. Everything in F10 is now
+# taken from wr and comp, so it cannot fall out of step with the pool again.
+# The v05 header noted that DP-57 (c) could not be discharged because B_coprimary_inputs.csv
+# carried only the two co-primary outcomes. The coordinator resolved that sequence on 2026-09-02
+# by ruling QMD 02 v16, which appends the composite block; v06 reads it.
+# QMD 03 v04 header follows.
+# v04 changes, all driven by TRIC-I-HF (UID 5001) entering the review:
+#  (a) DP-56: the Bayesian syntheses are reported with EQUAL PROMINENCE, not as a sensitivity.
+#      With five trials and one heavily enriched population, between-trial heterogeneity in
+#      mortality is expected to become non-zero for the first time; the Hartung-Knapp interval
+#      will widen and the half-normal(0.5) prior on tau is the more informative summary.
+#      k = 5 mortality, k = 4 first HFH, k = 2 composite.
+#  (b) Section I: the win-ratio pooling becomes k = 4 with the TRIC-I-HF layer counts.
+#  (c) NEW section Q: DP-54, baseline risk as an effect modifier (enrichment subgroup contrast
+#      and meta-regression of the log hazard ratio on the control-arm event rate), post hoc.
+#  (d) Read guards updated to the v14 MASTER_RESULTS and to ANALYSIS_INPUT_v03.
+# WARNING carried to the coordinator: the v03 reproduction target for B_mortality_longest
+# (0.9966 at k = 4) is INVALID by design once TRIC-I-HF joins. It is replaced by a structural
+# guard; the numeric target must be re-armed from the first v14 render (project rules section 2 b).
+# v03: PROJECT_DIR derivation fix only (see the setup lines below); v02 was never rendered, the
+# 2026-08-22 13:30 Source ran v01 from the pre-fix pipeline and stopped at the file.exists() guard.
+# v02: five read-guard corrections found by the no-R disk sweep of 2026-08-22, before any render of v01:
+# (1) the curve inventory holds 32 curve files plus SUMMARY.csv, so the guard expects 32 after the
+# setdiff, not 33; (2) B_coprimary_inputs.csv spells the outcome "HFH_longest"; (3) MASTER_RESULTS
+# spells the id "B_HFH_longest"; (4) MASTER carries TWO rows per k > 2 pooled id (random REML HK and
+# common), so single-row reads filter model == "random REML HK"; (5) section O matches trials by the
+# exact B_coprimary trial strings instead of a 4-character prefix that breaks on "Tri.Fr 12m".
+# DP-43: every result row carries a label. DP-37: no HKSJ pooling at k = 2. DP-46 note on 24-month reads.
+# set.seed: REAL randomness is used in this QMD (section K bootstrap). Seed fixed per project rules section 2.
+set.seed(20260816)
+QMD_SELF <- "03_extended_analyses_v37.qmd"   # v26 (DP-244): this file's own name, for log headers; set and asserted by the builder script
+
+suppressPackageStartupMessages({
+  library(readxl); library(meta); library(metafor); library(survival)
+})
+# bayesmeta is loaded inside section H behind its own guard, so sections before H can run if it is absent.
+
+# v03: getwd() at render time is 04_ANALYSIS/QMD (RUN_PIPELINE setwd()s there and Quarto executes
+# chunks in the file's own directory), NOT the project root that the v01/v02 comment assumed; that
+# assumption stopped the 2026-08-22 13:30 render at the file.exists() guard below. The root is now
+# derived from the QMD's own location; the hardcoded literal remains only as a fallback.
+PROJECT_DIR <- normalizePath(file.path(getwd(), "..", ".."), winslash = "/", mustWork = TRUE)
+if (!dir.exists(file.path(PROJECT_DIR, "01_TEMPLATES")))
+  PROJECT_DIR <- "C:/Users/manoe/OneDrive/Área de Trabalho/TTVI vs OMT"  # fallback literal
+cat("PROJECT_DIR derived:", normalizePath(file.path(getwd(), "..", ".."), winslash = "/", mustWork = FALSE),
+    "| in use:", PROJECT_DIR, "\n")
+stopifnot(file.exists(file.path(PROJECT_DIR, "01_TEMPLATES", "EXPORT_BLOCK.R")))
+source(file.path(PROJECT_DIR, "01_TEMPLATES", "EXPORT_BLOCK.R"))  # byte-identical shared export block
+
+RES_IN  <- file.path(PROJECT_DIR, "03_DATA", "RESULTS_v01")
+RES_OUT <- file.path(PROJECT_DIR, "03_DATA", "RESULTS_EXT_v01")
+dir.create(RES_OUT, showWarnings = FALSE, recursive = TRUE)
+FIG_DIR <- file.path(PROJECT_DIR, "05_FIGURES")
+
+LBL_REV  <- "added by registration revision"
+LBL_POST <- "post hoc exploratory"
+LBL_DESC <- "descriptive"
+FIG_REV  <- "Analysis added by protocol amendment"   # v25: figure-footer wording of LBL_REV
+
+# ---- read guards -------------------------------------------------------------
+MR <- read.csv(file.path(RES_IN, "MASTER_RESULTS.csv"), stringsAsFactors = FALSE)
+stopifnot(ncol(MR) == 20, "analysis_id" %in% names(MR))
+stopifnot("B_mortality_longest" %in% MR$analysis_id)
+hk_mort <- MR[MR$analysis_id == "B_mortality_longest" & MR$model == "random REML HK", ]
+# v11 (DP-74): THE REPRODUCTION TARGET IS ARMED. Ratified 2026-09-04 after three consecutive
+# renders printed the same four numbers. The structural assertion and the PENDING banner are gone.
+# The comparison is on the value ROUNDED TO FOUR DECIMALS against the ratified four-decimal target,
+# so there is no tolerance to argue about. If any of these moves, the render stops here and names
+# the quantity; the target is NEVER adjusted to match a new value (project rules section 2 b).
+stopifnot(nrow(hk_mort) == 1)
+# v24 (DP-232, C-061): re-armed with QMD 02 v39 for the Tri.Fr 31-month input; values fixed before the render by the
+#  independent Python check that reproduces the v23 target exactly on the v38 inputs.
+# v37 (DP-272): re-armed with QMD 02 v55 for k = 7 (CLASP II TR and TRAVEL III); value fixed before the render by
+#  indep_targets_v55.py, which reproduces the v24 target 0.9138 / 0.5885 / 1.4191 / 0.0246 / 0.3726 exactly on the v54 inputs.
+dp74 <- list(k = 7, hr = 0.9854, lo = 0.6662, hi = 1.4576, tau2 = 0.0496, i2 = 0.3618)
+dp74_chk <- function(what, got, want) {
+  if (!isTRUE(abs(round(got, 4) - want) < 1e-9))
+    stop("DP-74 REPRODUCTION TARGET FAILED on ", what, ": got ", sprintf("%.6f", got),
+         ", ratified target ", sprintf("%.4f", want),
+         ". B_mortality_longest random REML HK no longer reproduces the ratified value. ",
+         "Do not adjust the target; report the change to the coordinator (project rules section 2 b).")
+  invisible(TRUE)
+}
+stopifnot(hk_mort$k == dp74$k)
+dp74_chk("hazard ratio", hk_mort$estimate, dp74$hr)
+dp74_chk("lower 95% CI", hk_mort$ci_low,   dp74$lo)
+dp74_chk("upper 95% CI", hk_mort$ci_high,  dp74$hi)
+dp74_chk("tau squared",  hk_mort$tau2,     dp74$tau2)
+dp74_chk("I squared",    hk_mort$I2,       dp74$i2)
+cat(sprintf("\nDP-74 reproduction target ARMED and MET: B_mortality_longest random REML HK %.4f (%.4f-%.4f), tau2 = %.4f, I2 = %.1f%%, k = %d\n",
+            hk_mort$estimate, hk_mort$ci_low, hk_mort$ci_high, hk_mort$tau2, 100 * hk_mort$I2, hk_mort$k))
+
+BC <- read.csv(file.path(RES_IN, "B_coprimary_inputs.csv"), stringsAsFactors = FALSE)
+need_cols <- c("outcome","trial","logHR","SE","e1","e0","n1","n0","device")
+if (!all(need_cols %in% names(BC))) {
+  stop("B_coprimary_inputs.csv columns changed. Found: ", paste(names(BC), collapse = ", "))
+}
+cat("B_coprimary_inputs outcomes available:", paste(unique(BC$outcome), collapse = " | "), "\n")
+
+# v07: the extraction workbook is v12 since the TRIC-I-HF insertion of 2026-09-02; v11 was moved to
+# 03_DATA/_SUPERSEDED/ in that session and QMD 03 was never re-rendered, so this stopifnot was the
+# first thing the 2026-09-02 11:53 run met after the setup guards. Minimal change, v11 -> v12.
+# v12 (2026-09-04): the workbook is v13 since the L4 RoB 2 session, which added the TRIC-I-HF
+# subjective row and filled the Tri.Fr D1 and D5 evidence from 11_supp1.pdf. NONE of the four sheets
+# read below changed: Outcomes_binary 39, Subgroups 40, Medication 20 and Outcomes_continuous 56 rows
+# excluding headers in BOTH v12 and v13, all still above their minima. Only the RoB2 and
+# Extraction_log sheets differ, and this file reads neither. Path string only, as in v06 -> v07.
+WB <- file.path(PROJECT_DIR, "03_DATA", "Extracao_TTVI_v22.xlsx")  # v40 (DP-294, DP-295): project rules section 4 bump with QMD 02 v62; v22 changes the UID 22 6MWD difference in Outcomes_continuous (read here only for its row count) and appends Safety and Extraction_log rows;  # v39 (DP-282 to DP-288): project rules section 4 bump with QMD 02 v59; v21 appends rows to Outcomes_binary, Outcomes_continuous, Safety, Recurrent_events and Extraction_log, so the four sheets read here only grow past their minima;  # v38 (DP-277): project rules section 4 bump with QMD 02 v58; v19 baseline rows and the TRAVEL III NYHA control N only, no sheet read here changes its minima;  # v37: v17 + UID 5002/5003/5004 rows (project rules section 4 bump with QMD 02 v55); v24: v16 + sheet C061_TRIFR_EXT read by QMD 02 v39 (project rules section 4 bump); v21
+stopifnot(file.exists(WB))
+sh_bin <- read_excel(WB, sheet = "Outcomes_binary");  stopifnot(nrow(sh_bin) >= 25)
+sh_sub <- read_excel(WB, sheet = "Subgroups");        stopifnot(nrow(sh_sub) >= 39)
+sh_med <- read_excel(WB, sheet = "Medication");       stopifnot(nrow(sh_med) >= 16)
+sh_con <- read_excel(WB, sheet = "Outcomes_continuous"); stopifnot(nrow(sh_con) >= 50)
+
+IPD_DIR <- file.path(PROJECT_DIR, "03_DATA", "IPD_RECONSTRUCTED_v08")   # v37 (DP-272): v07 + six TCT 2026 curves
+ipd_files <- setdiff(list.files(IPD_DIR, pattern = "\\.csv$"), "SUMMARY.csv")
+stopifnot(length(ipd_files) == 44)  # v37: 38 + 6 TCT 2026 curves  # v13: 32 + 6 TRIC-I-HF curve files; SUMMARY.csv is removed by the setdiff above
+
+EXT <- data.frame()  # accumulator for MASTER_RESULTS_EXT
+add_ext <- function(analysis_id, outcome, timepoint, model, k, estimate, ci_low, ci_high,
+                    p = NA, tau_median = NA, PI_low = NA, PI_hi = NA,
+                    extra_name = NA, extra_value = NA, label, note) {
+  EXT <<- rbind(EXT, data.frame(analysis_id = analysis_id, outcome = outcome, timepoint = timepoint,
+    model = model, k = k, estimate = estimate, ci_low = ci_low, ci_high = ci_high, p = p,
+    tau_median = tau_median, PI_low = PI_low, PI_hi = PI_hi,
+    extra_name = extra_name, extra_value = extra_value, label = label, note = note,
+    stringsAsFactors = FALSE))
+}
+
+# ---- DP-64 extended to QMD 03 (v09) -----------------------------------------
+# The 2026-09-02 18:25 render of v08 computed every Bayesian posterior in section H and then died
+# in the F09 figure, and because MASTER_RESULTS_EXT was written only in the last chunk,
+# 03_DATA/RESULTS_EXT_v01 was left EMPTY: the whole Bayesian analysis existed only in memory and
+# was lost. DP-64 is the ruling that a result is written to disk as soon as it exists. Every
+# section below calls flush_ext() on completion, BEFORE it draws anything, and the last chunk
+# writes a reconciled file. A figure can still fail; it can no longer take the numbers with it.
+EXT_PATH <- file.path(RES_OUT, "MASTER_RESULTS_EXT.csv")
+.ext_flushed <- 0L
+flush_ext <- function(section) {
+  n_now <- nrow(EXT)
+  added <- n_now - .ext_flushed
+  write.csv(EXT, EXT_PATH, row.names = FALSE)
+  .ext_flushed <<- n_now
+  cat(sprintf("[FLUSH %s] +%d rows written; %d rows now on disk in %s\n",
+              section, added, n_now, basename(EXT_PATH)))
+  invisible(n_now)
+}
+.bay_log <- character(0)
+blog <- function(...) { z <- paste0(...); cat(z, "\n", sep = ""); .bay_log <<- c(.bay_log, z) }
+
+# ---- measured text engine (v09; DP-51) ---------------------------------------
+# Every width here is MEASURED on a scratch cairo PNG device of the same type, resolution and
+# pointsize as the export devices, with plot.new() called so that strwidth is valid under every R
+# version. Nothing counts characters. The available width for mtext(side = 1, adj = 0) is the plot
+# region width plus the right margin, par("pin")[1] + par("mai")[4]: the string starts at the plot
+# region's left edge and runs to the figure region's right edge. That expression was confirmed
+# against the v08 F09 render, where mar[2] = 0.5 lines = 0.100 in and the first footer's ink began
+# at 0.110 in on the 300 dpi PNG.
+with_scratch <- function(expr) {
+  old <- grDevices::dev.cur()
+  tf <- tempfile(fileext = ".png")
+  grDevices::png(tf, width = 10, height = 6, units = "in", res = 300, type = "cairo")
+  on.exit({ grDevices::dev.off(); if (old > 1) grDevices::dev.set(old); unlink(tf) }, add = TRUE)
+  graphics::plot.new()
+  force(expr)
+}
+str_in <- function(s, cex) with_scratch(strwidth(s, units = "inches", cex = cex))
+wrap_measured <- function(txt, cex, avail_in) {
+  with_scratch({
+    out <- character(0)
+    for (s in txt) {
+      words <- strsplit(s, " ", fixed = TRUE)[[1]]
+      wide <- words[strwidth(words, units = "inches", cex = cex) > avail_in]
+      if (length(wide))
+        stop("wrap_measured: a single word is wider than the ", sprintf("%.3f", avail_in),
+             " in available: ", paste(wide, collapse = " | "),
+             ". Shorten the text or widen the canvas; it is not silently truncated.")
+      cur <- ""
+      for (w in words) {
+        cand <- if (nzchar(cur)) paste(cur, w) else w
+        if (strwidth(cand, units = "inches", cex = cex) <= avail_in) cur <- cand
+        else { out <- c(out, cur); cur <- w }
+      }
+      out <- c(out, cur)
+    }
+    out
+  })
+}
+
+# ---- measured vertical geometry of a side-1 mtext (v09; DP-51) ---------------
+# Measured on the v08 F09 render (300 dpi PNG, 2550 x 1416 px). The plot region's bottom edge is
+# the axis rule at row 1138, so the bottom margin is 1416 - 1138 = 278 px over mar[1] = 4.6 lines:
+# one margin line is 60.4 px = 0.2014 in, i.e. par("csi") = 0.2 to within 0.4 px. A string drawn at
+# margin line L has its ink centred (L + 0.5) lines below the plot region: the axis label at
+# L = 2.35 was predicted at row 1310.2 and measured at 1312. One footer line at cex 0.88 measured
+# 41 px = 0.137 in of ink, which is 0.68 line, so half of it is 0.34 line. v08 placed F09's second
+# footer at L = 4.15, whose ink therefore reaches 4.15 + 0.5 + 0.34 = 4.99 lines against a 4.60
+# line margin, and the pixels agree: its band starts at row 1405 and is cut by the canvas at 1415.
+CSI_L     <- 0.2    # one margin line, inches
+FOOT_L0   <- 2.35   # margin line of the axis label in house_forest
+FOOT_STEP <- 0.90   # step between footer lines
+FOOT_BASE <- 0.50   # ink centre offset below the nominal line, in lines (measured)
+FOOT_HALF <- 0.34   # half the ink height of one cex 0.88 line, in lines (measured)
+FOOT_CLR  <- 0.25   # white required below the last line's ink, in lines
+foot_bot_lines <- function(nf)
+  FOOT_L0 + FOOT_STEP * nf + FOOT_BASE + FOOT_HALF + FOOT_CLR
+note_plan <- function(txt, cex, avail, l0 = 3.4, mar_bot = 4.6) {
+  ln <- wrap_measured(txt, cex, avail)
+  list(lines = ln,
+       bot = max(mar_bot, l0 + FOOT_STEP * (length(ln) - 1) + FOOT_BASE + FOOT_HALF + FOOT_CLR),
+       l0 = l0)
+}
+# v09: a note drawn in its OWN full-width figure region, not in a margin. This is deliberate and
+# the reason is worth recording. Under mfrow, mtext(side = 1, adj = 0) anchors to whichever panel
+# is current, which is what broke F12; the obvious repair is mtext(outer = TRUE), but the exact
+# meaning of at and adj under outer = TRUE rests on one sentence of the manual that I could not
+# verify against the installed R from here, and a geometry fix resting on an unverified reading is
+# how the next edge-ink failure gets written. par(fig = ) is unambiguous in every version: it sets
+# the figure region in device fractions. The note is then ordinary text() in a coordinate system
+# this function defines, so its position cannot be a matter of interpretation.
+band_note <- function(lines_txt, band_frac, cex = 0.88, inset = 0.011, stub = "") {
+  if (!length(lines_txt)) return(invisible(TRUE))
+  avail <- par("din")[1] * (1 - inset)
+  w <- strwidth(lines_txt, units = "inches", cex = cex)
+  if (any(w > avail))
+    stop("GEOMETRY PRE-CHECK ", stub, ": note line ", which.max(w), " measures ",
+         sprintf("%.3f", max(w)), " in against ", sprintf("%.3f", avail), " in available.")
+  slot <- par("din")[2] * band_frac / length(lines_txt)
+  h <- max(strheight(lines_txt, units = "inches", cex = cex))
+  if (h > slot)
+    stop("GEOMETRY PRE-CHECK ", stub, ": a note line is ", sprintf("%.3f", h),
+         " in tall against a ", sprintf("%.3f", slot), " in slot.")
+  # v11 (DP-72 item 5). Two changes, and the second exists because the first is a MODEL and models
+  # are what DP-71 says must be measured. (a) xaxs and yaxs are "i". Without them plot.window
+  # extends each range by 4 percent per side, so user 0.011 landed at (0.011 + 0.04)/1.08 = 0.0472
+  # of the region rather than 0.011 of it: on the v10 F12 that put the note's left edge at 0.449 in
+  # against 0.105 in computed, and the pixels measured 0.46. (b) THE ACHIEVED GEOMETRY IS PRINTED,
+  # not assumed: par("fig"), par("plt"), par("usr") and the grconvert of the anchor actually drawn.
+  # If any of them disagrees with what this function computes, the number is on the console and the
+  # next version fixes the model rather than guessing at it again.
+  par(fig = c(0, 1, 0, band_frac), mar = c(0, 0, 0, 0), new = TRUE)
+  plot.new(); plot.window(xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i")
+  y_anchor <- 1 - 0.5 / length(lines_txt)
+  cat(sprintf("[BAND_NOTE %s] asked band_frac %.5f of a %.2f x %.2f in device | fig %s | plt %s | usr %s | anchor user (%.4f, %.4f) -> inches (%.4f, %.4f) | computed left edge %.4f in, computed first-line centre %.4f in above the canvas bottom\n",
+              stub, band_frac, par("din")[1], par("din")[2],
+              paste(sprintf("%.4f", par("fig")), collapse = " "),
+              paste(sprintf("%.4f", par("plt")), collapse = " "),
+              paste(sprintf("%.4f", par("usr")), collapse = " "),
+              inset, y_anchor,
+              grconvertX(inset, "user", "inches"), grconvertY(y_anchor, "user", "inches"),
+              inset * par("din")[1], band_frac * par("din")[2] * y_anchor))
+  for (f in seq_along(lines_txt))
+    text(inset, 1 - (f - 0.5) / length(lines_txt), lines_txt[f], adj = c(0, 0.5), cex = cex)
+  invisible(TRUE)
+}
+# v09: a geometry PRE-CHECK that reproduces the drawing code's own placement expression against the
+# live device (DP-52) and stops with a readable message, so a defect is named before the ink lands
+# rather than found afterwards by png_edge_ink_check as an anonymous edge violation.
+geom_side1 <- function(lines_txt, cex, stub, l0) {
+  if (!length(lines_txt)) return(invisible(TRUE))
+  avail <- par("pin")[1] + par("mai")[4]
+  w <- strwidth(lines_txt, units = "inches", cex = cex)
+  if (any(w > avail))
+    stop("GEOMETRY PRE-CHECK ", stub, ": line ", which.max(w), " measures ",
+         sprintf("%.3f", max(w)), " in against ", sprintf("%.3f", avail), " in available.")
+  budget <- par("mai")[1]
+  low <- (l0 + FOOT_STEP * (length(lines_txt) - 1) + FOOT_BASE) * par("csi") +
+         max(strheight(lines_txt, units = "inches", cex = cex)) / 2
+  if (low > budget)
+    stop("GEOMETRY PRE-CHECK ", stub, ": the last line's ink reaches ", sprintf("%.3f", low),
+         " in below the plot region against a ", sprintf("%.3f", budget), " in margin.")
+  invisible(TRUE)
+}
+
+# ---- overlap guard, PORTED FROM QMD 02 v22 (v11, DP-72 item 1) --------------
+# WHY: in v10 only txt_g registered a box. mtx_g was a bare one-line wrapper, and legend, barplot,
+# axis and segments registered nothing, so F10 panel B, F12, F13 and F14 had NO overlap protection
+# at all: overlap_stop returned at its length < 2 guard with an empty registry. The registrars below
+# are QMD 02's, so margin text and drawn line segments now register and those figures get a verdict.
+# WHAT WAS DELIBERATELY NOT PORTED, AND WHY: QMD 02's mtx_g carries the DP-53 MARGIN WIDTH GUARD,
+# which measures the string and STOPS if it does not fit. DP-73 rules that the two files handle
+# over-wide margin text differently on purpose, QMD 02 stopping and QMD 03 wrapping, and that they
+# are not to be harmonised. Every margin string in this file already passes through wrap_measured,
+# so the width is settled before the string is drawn and a stop would be dead code. The width check
+# is therefore absent here BY RULING, not by oversight. If the coordinator wants it back as a
+# post-wrap assertion, that is a ruling and a new version.
+.txtreg <- new.env(parent = emptyenv())
+txt_reset <- function() { assign("boxes", list(), envir = .txtreg); assign("mlines", list(), envir = .txtreg)
+                          assign("segs", list(), envir = .txtreg) }
+txt_g <- function(x, y, labels, adj = NULL, cex = 1, font = 1, pos = NULL, offset = 0.5, xpd = NA, guard = TRUE) {
+  text(x, y, labels, adj = adj, cex = cex, font = font, pos = pos, offset = offset, xpd = xpd)
+  if (!guard) return(invisible())
+  labs <- as.character(labels)
+  n <- max(length(x), length(y), length(labs))
+  x <- rep_len(x, n); y <- rep_len(y, n); labs <- rep_len(labs, n)
+  bx <- get("boxes", envir = .txtreg)
+  for (i in seq_len(n)) {
+    if (!nzchar(labs[i]) || is.na(x[i]) || is.na(y[i])) next
+    w <- strwidth(labs[i], cex = cex, font = font); h <- strheight(labs[i], cex = cex, font = font)
+    ax <- if (!is.null(pos) && pos == 4) 0 else if (!is.null(pos) && pos == 2) 1 else if (is.null(adj)) 0.5 else adj[1]
+    xo <- if (!is.null(pos) && pos == 4) x[i] + offset * strwidth("M", cex = cex) else if (!is.null(pos) && pos == 2) x[i] - offset * strwidth("M", cex = cex) else x[i]
+    x0 <- xo - ax * w; y0 <- y[i] - 0.5 * h
+    sh <- 0.05
+    bx[[length(bx) + 1]] <- list(x0 = x0 + sh * w, x1 = x0 + (1 - sh) * w,
+                                 y0 = y0 + sh * h, y1 = y0 + (1 - sh) * h, lab = labs[i])
+  }
+  assign("boxes", bx, envir = .txtreg)
+  invisible()
+}
+# v11: font is a formal here, which it is not in QMD 02, because this file's panel titles are drawn
+# with mtx_g(..., font = 2) rather than through a title_g helper. It is passed to mtext.
+mtx_g <- function(text_, side, line, adj = NA, cex = 1, font = 1) {
+  mtext(text_, side = side, line = line, adj = adj, cex = cex, font = font)
+  ml <- get("mlines", envir = .txtreg)
+  ml[[length(ml) + 1]] <- list(side = side, line = line, lab = substr(text_, 1, 40))
+  assign("mlines", ml, envir = .txtreg)
+  invisible()
+}
+seg_g <- function(x0, y0, x1, y1, ...) {
+  segments(x0, y0, x1, y1, ...)
+  n <- max(length(x0), length(y0), length(x1), length(y1))
+  x0 <- rep_len(x0, n); y0 <- rep_len(y0, n); x1 <- rep_len(x1, n); y1 <- rep_len(y1, n)
+  sg <- get("segs", envir = .txtreg)
+  for (i in seq_len(n)) sg[[length(sg) + 1]] <- c(x0[i], y0[i], x1[i], y1[i])
+  assign("segs", sg, envir = .txtreg)
+  invisible()
+}
+polyline_g <- function(x, y, ...) {
+  lines(x, y, ...)
+  ok <- is.finite(x) & is.finite(y); x <- x[ok]; y <- y[ok]
+  if (length(x) > 1) {
+    sg <- get("segs", envir = .txtreg)
+    for (i in seq_len(length(x) - 1)) sg[[length(sg) + 1]] <- c(x[i], y[i], x[i + 1], y[i + 1])
+    assign("segs", sg, envir = .txtreg)
+  }
+  invisible()
+}
+overlap_stop <- function(stub) {
+  bx <- get("boxes", envir = .txtreg)
+  if (length(bx) > 1) for (i in seq_len(length(bx) - 1)) for (j in seq((i + 1), length(bx))) {
+    a <- bx[[i]]; b <- bx[[j]]
+    if (a$x0 < b$x1 && b$x0 < a$x1 && a$y0 < b$y1 && b$y0 < a$y1)
+      stop("OVERLAP GUARD [", stub, "]: '", a$lab, "' intersects '", b$lab, "'")
+  }
+  ml <- get("mlines", envir = .txtreg)
+  if (length(ml) > 1) for (i in seq_len(length(ml) - 1)) for (j in seq((i + 1), length(ml))) {
+    a <- ml[[i]]; b <- ml[[j]]
+    if (a$side == b$side && abs(a$line - b$line) < 0.85)
+      stop("OVERLAP GUARD [", stub, "]: margin lines collide on side ", a$side, ": '", a$lab, "' / '", b$lab, "'")
+  }
+  sg <- get("segs", envir = .txtreg)
+  if (length(bx) && length(sg)) for (i in seq_along(bx)) {
+    a <- bx[[i]]
+    for (j in seq_along(sg)) {
+      s <- sg[[j]]
+      if (max(s[1], s[3]) < a$x0 || min(s[1], s[3]) > a$x1 ||
+          max(s[2], s[4]) < a$y0 || min(s[2], s[4]) > a$y1) next
+      hit <- (s[1] >= a$x0 && s[1] <= a$x1 && s[2] >= a$y0 && s[2] <= a$y1) ||
+             (s[3] >= a$x0 && s[3] <= a$x1 && s[4] >= a$y0 && s[4] <= a$y1)
+      if (!hit) {
+        dx <- s[3] - s[1]; dy <- s[4] - s[2]
+        for (edg in list(c(a$x0, a$y0, a$x1, a$y0), c(a$x0, a$y1, a$x1, a$y1),
+                         c(a$x0, a$y0, a$x0, a$y1), c(a$x1, a$y0, a$x1, a$y1))) {
+          d1 <- dx * (edg[2] - s[2]) - dy * (edg[1] - s[1])
+          d2 <- dx * (edg[4] - s[2]) - dy * (edg[3] - s[1])
+          ex <- edg[3] - edg[1]; ey <- edg[4] - edg[2]
+          d3 <- ex * (s[2] - edg[2]) - ey * (s[1] - edg[1])
+          d4 <- ex * (s[4] - edg[2]) - ey * (s[3] - edg[1])
+          if (d1 * d2 < 0 && d3 * d4 < 0) { hit <- TRUE; break }
+        }
+      }
+      if (hit)
+        stop("OVERLAP GUARD [", stub, "]: segment (", signif(s[1], 4), ",", signif(s[2], 4),
+             ")-(", signif(s[3], 4), ",", signif(s[4], 4), ") crosses text '", a$lab, "'")
+    }
+  }
+  invisible(TRUE)
+}
+
+# ---- compact house forest ----------------------------------------------------
+house_forest <- function(stub, labels, est, lo, hi, diamond_row = NULL,
+                         xlab = "Hazard ratio", footer = character(0), ref = 1,
+                         xticks = c(0.25, 0.5, 1, 2, 4), title = "", width = 8.5) {
+  # v11 (DP-72 item 3): the extra_rows formal is GONE. It sat seventh in the signature and nothing
+  # in the body ever read it. All three call sites, F09, F11 and F15, pass every argument after hi
+  # by keyword, which is why nothing misbound while it was there and why removing it is safe; the
+  # call sites were swept in this same version, as deleting a formal shifts the position of every
+  # later one.
+  n <- length(labels)
+  mar2 <- 0.5; mar4 <- 0.5
+  avail  <- width - mar2 * CSI_L
+  flines <- if (length(footer)) wrap_measured(footer, HOUSE$cex_foot, avail) else character(0)
+  nf  <- length(flines)
+  bot <- if (nf) max(4.6, foot_bot_lines(nf)) else 4.6
+  hgt <- 2.2 + 0.42 * (n + nf)
+  # v11 (DP-72 item 4, DP-51). THE LABEL GUTTER IS MEASURED, NOT FIXED. Until v10 xlim was
+  # c(lg[1] - 3.4, lg[2] + 0.6): a fixed 3.4 log units of gutter whatever the data spanned. On F09,
+  # spanning 0.25 to 4, that left the forest 41 percent of the plot width. On F11, a risk difference
+  # displayed as RD+1 spanning only 0.7 to 1.3, it left 13 percent, the axis rule measured 1.04 in
+  # of an 8.50 in canvas, and R's axis() suppressed two of the five tick labels because five could
+  # not fit in that width. The gutters now come from strwidth: the left one is the widest row label,
+  # the right one the widest estimate string, each plus one pad, and the forest band takes the rest.
+  est_str <- sprintf("%.2f (%.2f-%.2f)", est, lo, hi)
+  w_lab <- max(str_in(labels,  0.92))
+  w_est <- max(str_in(est_str, 0.85))
+  PAD   <- 0.12
+  W_pin <- width - (mar2 + mar4) * CSI_L
+  g_in  <- w_lab + PAD; r_in <- w_est + PAD; f_in <- W_pin - g_in - r_in
+  if (f_in < 0.25 * W_pin)
+    stop("GEOMETRY PRE-CHECK ", stub, ": measured gutters of ", sprintf("%.2f", g_in), " in and ",
+         sprintf("%.2f", r_in), " in leave only ", sprintf("%.2f", f_in), " in of a ",
+         sprintf("%.2f", W_pin), " in plot region for the forest band. Shorten the row labels or ",
+         "widen the canvas; the gutter is not silently squeezed.")
+  lg   <- log(c(min(c(lo, xticks), na.rm = TRUE), max(c(hi, xticks), na.rm = TRUE)))
+  upi  <- (lg[2] - lg[1]) / f_in          # user units per inch inside the forest band
+  xlm  <- c(lg[1] - g_in * upi, lg[2] + r_in * upi)
+  cat(sprintf("%s measured plan: %d rows, %d footer strings -> %d wrapped lines at %.2f in avail; mar[1] %.2f lines; canvas %.2f x %.2f in; gutters %.2f and %.2f in, forest band %.2f in = %.1f%% of the %.2f in plot region\n",
+              stub, n, length(footer), nf, avail, bot, width, hgt, g_in, r_in, f_in,
+              100 * f_in / W_pin, W_pin))
+  export_all(stub, width = width, height = hgt, draw = function() {
+    txt_reset()
+    par(mar = c(bot, mar2, if (nzchar(title)) 2.2 else 0.8, mar4), family = "sans")
+    plot(NA, xlim = xlm, ylim = c(-0.8, n + 1.6), axes = FALSE, xlab = "", ylab = "")
+    if (nzchar(title)) mtx_g(title, 3, 0.6, cex = 1.05, font = 2)
+    seg_g(log(ref), -0.35, log(ref), n + 0.8, col = "red", lty = 2, lwd = 1.5)
+    for (i in seq_len(n)) {
+      y <- n + 1 - i
+      is_d <- !is.null(diamond_row) && i %in% diamond_row
+      if (is_d) {
+        polygon(log(c(lo[i], est[i], hi[i], est[i])), y + c(0, 0.28, 0, -0.28),
+                col = "#87CEEB", border = "#4682B4")
+      } else {
+        seg_g(log(lo[i]), y, log(hi[i]), y)
+        points(log(est[i]), y, pch = 15, cex = 1.2)
+      }
+      txt_g(xlm[1], y, labels[i],  cex = 0.92, adj = 0)
+      txt_g(xlm[2], y, est_str[i], cex = 0.85, adj = 1)
+    }
+    axis(1, at = log(xticks), labels = xticks, cex.axis = 0.92)
+    mtx_g(xlab, 1, FOOT_L0, cex = 0.92)
+    geom_side1(flines, HOUSE$cex_foot, stub, l0 = FOOT_L0 + FOOT_STEP)
+    for (f in seq_len(nf)) mtx_g(flines[f], 1, FOOT_L0 + FOOT_STEP * f, cex = HOUSE$cex_foot, adj = 0)
+    overlap_stop(stub)
+  })
+}
+cat("Setup complete. Outputs:", RES_OUT, "\n")
+```
+
+## Section H. C9 Bayesian meta-analysis of the co-primaries (label: added by registration revision)
+
+```{r section_H}
+# DP-47: half-normal(0.5) prior on tau (log scale); effect prior normal(0, 4) on log scale
+# (mu.prior.sd = 4 follows DP-47 and the bayesmeta JSS reference; the spec's section-H sketch
+#  printed mu.prior.sd = 2 and was overruled by DP-47 - relayed to the coordinator).
+if (!requireNamespace("bayesmeta", quietly = TRUE)) {
+  stop("bayesmeta is not installed in the renv library. Manual act: source 04_ANALYSIS/SETUP_ENV.R, ",
+       "then 04_ANALYSIS/SNAPSHOT_ENV.R (both already list bayesmeta), then re-Source RUN_PIPELINE.R.")
+}
+library(bayesmeta)
+# SIGNATURE GUARDS. v07 stopped here and the cause was the guard, not the call. bayesmeta is an S3
+# GENERIC: its own formals are y and dots and nothing else, so testing six argument names against
+# formals(bayesmeta::bayesmeta) can only fail. The six names are formals of the DEFAULT METHOD, which
+# is what a numeric y dispatches to, so the call below was correct all along. Verified against the
+# CRAN reference manual for bayesmeta 3.5, the version in renv.lock, whose Usage block reads
+#   bayesmeta(y, ...)
+#   ## Default S3 method:
+#   bayesmeta(y, sigma, labels = names(y), tau.prior = "uniform", mu.prior = c("mean"=NA,"sd"=NA),
+#             mu.prior.mean = mu.prior[1], mu.prior.sd = mu.prior[2], ...)
+# getS3method is used rather than bayesmeta:::bayesmeta.default: it is the documented way to reach a
+# method and it does not reach into another package's namespace.
+bm_default <- getS3method("bayesmeta", "default")
+stopifnot(all(c("y", "sigma", "labels", "tau.prior", "mu.prior.mean", "mu.prior.sd")
+              %in% names(formals(bm_default))))
+# dhalfnormal is a plain function, dhalfnormal(x, scale = 1, log = FALSE), so this guard was right.
+stopifnot("scale" %in% names(formals(bayesmeta::dhalfnormal)))
+
+bay_one <- function(dat, outcome_label, scale_tau) {
+  fit <- bayesmeta(y = dat$logHR, sigma = dat$SE, labels = dat$trial,
+                   tau.prior = function(t) dhalfnormal(t, scale = scale_tau),
+                   mu.prior.mean = 0, mu.prior.sd = 4)
+  s <- fit$summary
+  # v08. Every Bayesian number below is indexed out of this matrix BY NAME, so its orientation is
+  # asserted once rather than assumed. It is asserted and not merely documented because two readings
+  # of the same reference page disagreed about which dimension holds the parameters, and the manual
+  # shows no printed example. If the matrix is not what this code indexes, the render stops and
+  # prints the dimnames it actually found.
+  if (!exists(".bm_summary_checked", envir = .GlobalEnv)) {
+    dn <- dimnames(s)
+    if (!(all(c("median", "95% lower", "95% upper") %in% dn[[1]]) &&
+          all(c("tau", "mu", "theta") %in% dn[[2]])))
+      stop("bayesmeta fit$summary is not oriented as this code indexes it. Rows found: ",
+           paste(dn[[1]], collapse = ", "), " | columns found: ", paste(dn[[2]], collapse = ", "),
+           ". This code expects the statistics in the ROWS and tau, mu and theta in the COLUMNS.")
+    assign(".bm_summary_checked", TRUE, envir = .GlobalEnv)
+  }
+  list(fit = fit,
+       hr_median = exp(s["median", "mu"]), hr_mean = exp(s["mean", "mu"]),
+       ci = exp(c(s["95% lower", "mu"], s["95% upper", "mu"])),
+       tau_median = s["median", "tau"],
+       pi = exp(c(s["95% lower", "theta"], s["95% upper", "theta"])),
+       p1 = fit$pposterior(mu = log(1.00)), p09 = fit$pposterior(mu = log(0.90)),
+       p08 = fit$pposterior(mu = log(0.80)))
+}
+
+run_bayes <- function(key, outcome_label, expect_k, mr_id) {
+  dat <- BC[BC$outcome == key, ]
+  if (nrow(dat) != expect_k)
+    stop("Section H: outcome '", key, "' has k = ", nrow(dat), ", expected ", expect_k,
+         ". Available outcomes: ", paste(unique(BC$outcome), collapse = ", "))
+  for (sc in c(0.5, 1.0, 0.25)) {
+    r <- bay_one(dat, outcome_label, sc)
+    tag <- if (sc == 0.5) "primary_HN0.5" else paste0("sens_HN", sc)
+    add_ext(paste0("H_bayes_", key, "_", tag), outcome_label, "longest",
+            sprintf("bayesmeta HN(%.2f) tau, N(0,4) mu", sc), nrow(dat),
+            r$hr_median, r$ci[1], r$ci[2], tau_median = r$tau_median,
+            PI_low = r$pi[1], PI_hi = r$pi[2],
+            extra_name = "P(HR<1);P(HR<0.9);P(HR<0.8)",
+            extra_value = sprintf("%.3f;%.3f;%.3f", r$p1, r$p09, r$p08),
+            label = LBL_REV,
+            note = sprintf("posterior mean HR %.4f; DP-47", r$hr_mean))
+    blog(sprintf("[BAYES %-26s] HN(%.2f) k=%d | HR median %.4f (%.4f-%.4f) | tau median %.4f | PI %.4f-%.4f | P(HR<1)=%.3f P(HR<0.9)=%.3f P(HR<0.8)=%.3f | HR mean %.4f",
+                 outcome_label, sc, nrow(dat), r$hr_median, r$ci[1], r$ci[2], r$tau_median,
+                 r$pi[1], r$pi[2], r$p1, r$p09, r$p08, r$hr_mean))
+    if (sc == 0.5) {
+      hk <- MR[MR$analysis_id == mr_id & MR$model == "random REML HK", ]  # v02: MASTER has random + common rows
+      if (nrow(hk) == 1 && abs(log(r$hr_median) - log(hk$estimate)) > 0.15)
+        cat("\n*** COORDINATOR FLAG (section H): posterior median for ", outcome_label,
+            " diverges from HKSJ by >0.15 on the log scale: ",
+            sprintf("bayes %.4f vs HKSJ %.4f", r$hr_median, hk$estimate), " ***\n", sep = "")
+      assign(paste0("bay_", key), r, envir = .GlobalEnv)
+    }
+  }
+}
+# v04 (DP-56): k rises with TRIC-I-HF. The Bayesian row is reported with equal prominence.
+run_bayes("mortality_longest", "all-cause mortality", 7, "B_mortality_longest")   # v37: k = 7 (DP-272)
+run_bayes("HFH_longest", "first HF hospitalisation", 6, "B_HFH_longest")             # v37: k = 6 (DP-272)
+# v37 (DP-272 item 5): registered sensitivity excluding the conference-only trials, primary prior scale. The inputs are the v36
+#  inputs, so the posterior must reproduce the v36 primary rows exactly (four decimals); nothing is adjusted if it does not.
+V37_CONF <- c("CLASP II TR 12m", "TRAVEL III 6m")
+for (cfg in list(list("mortality_longest", "all-cause mortality", 5, c(0.9251, 0.6365, 1.4039)),
+                 list("HFH_longest", "first HF hospitalisation", 4, c(0.6107, 0.3618, 1.0593)))) {
+  dat <- BC[BC$outcome == cfg[[1]] & !BC$trial %in% V37_CONF, ]
+  stopifnot(nrow(dat) == cfg[[3]], sum(BC$outcome == cfg[[1]] & BC$trial %in% V37_CONF) == 2)
+  r <- bay_one(dat, cfg[[2]], 0.5)
+  got <- round(c(r$hr_median, r$ci), 4)
+  if (!isTRUE(all(abs(got - cfg[[4]]) < 1e-9)))
+    stop("v37 BAYES CHECK: ", cfg[[1]], " without the conference-only trials gives ", paste(got, collapse = " "),
+         "; the v36 primary posterior is ", paste(cfg[[4]], collapse = " "), ". Do not adjust; report this console output.")
+  add_ext(paste0("H_bayes_", cfg[[1]], "_sens_no_conference_only_HN0.5"), cfg[[2]], "longest",
+          "bayesmeta HN(0.50) tau, N(0,4) mu", nrow(dat), r$hr_median, r$ci[1], r$ci[2], tau_median = r$tau_median,
+          PI_low = r$pi[1], PI_hi = r$pi[2], extra_name = "P(HR<1);P(HR<0.9);P(HR<0.8)",
+          extra_value = sprintf("%.3f;%.3f;%.3f", r$p1, r$p09, r$p08), label = LBL_REV,
+          note = "v37 registered sensitivity (protocol 9.8, DP-272): CLASP II TR and TRAVEL III (TCT 2026 slides only) excluded; = the v36 primary posterior")
+  blog(sprintf("[BAYES %-26s] HN(0.50) k=%d, conference-only trials excluded | HR median %.4f (%.4f-%.4f) = v36 primary",
+               cfg[[2]], nrow(dat), r$hr_median, r$ci[1], r$ci[2]))
+}
+# v04: the composite is pooled from v14 onwards, so it gets its own Bayesian synthesis at k = 2.
+# BC carries only the two co-primary outcomes, so the composite inputs are read from MASTER.
+# v06 (DP-57 c): the composite inputs come from the file, like every other Bayesian input here.
+bc_comp <- BC[BC$outcome == "composite_longest", ]
+comp_rows <- MR[MR$analysis_id == "F_composite_death_HFH" & MR$model == "common effect, k = 2", ]
+if (nrow(bc_comp) == 0)
+  stop("Section H: B_coprimary_inputs.csv carries no composite_longest block. QMD 02 v16 or later ",
+       "must render before this QMD (DP-57 c). Outcomes present: ",
+       paste(unique(BC$outcome), collapse = ", "))
+if (nrow(bc_comp) > 0 && nrow(comp_rows) == 1) {
+  stopifnot(nrow(bc_comp) == 2, all(c("logHR", "SE") %in% names(bc_comp)))
+  cat("\nSection H composite inputs read from B_coprimary_inputs.csv:",
+      paste(bc_comp$trial, collapse = ", "), "\n")
+  # v10 (DP-70). The composite now carries ALL THREE prior scales, exactly as the two co-primary
+  # outcomes do, and it uses the SAME tag expression as run_bayes so the two naming schemes cannot
+  # drift apart. The reason is the opposite of the one that had kept it at a single scale: with
+  # k = 2 the data carry almost no information about the between-trial standard deviation, so the
+  # posterior for tau, and through it the interval on the effect, is MORE sensitive to the
+  # half-normal scale than it is at k = 4 or k = 5, not less. Reporting one scale here and three
+  # everywhere else would have left the single unreported sensitivity exactly where it bites
+  # hardest. The primary row keeps its v09 analysis_id, H_bayes_composite_primary_HN0.5, unchanged,
+  # and its numbers are unchanged with it: the same inputs, the same prior, the same call.
+  for (sc in c(0.5, 1.0, 0.25)) {
+    r <- bay_one(bc_comp, "composite death or HFH", sc)
+    tag <- if (sc == 0.5) "primary_HN0.5" else paste0("sens_HN", sc)
+    blog(sprintf("[BAYES %-26s] HN(%.2f) k=%d | HR median %.4f (%.4f-%.4f) | tau median %.4f | PI %.4f-%.4f | P(HR<1)=%.3f P(HR<0.9)=%.3f P(HR<0.8)=%.3f | HR mean %.4f",
+                 "composite death or HFH", sc, nrow(bc_comp), r$hr_median, r$ci[1], r$ci[2],
+                 r$tau_median, r$pi[1], r$pi[2], r$p1, r$p09, r$p08, r$hr_mean))
+    add_ext(paste0("H_bayes_composite_", tag), "composite death or HFH", "longest",
+            sprintf("bayesmeta HN(%.2f) tau, N(0,4) mu", sc), nrow(bc_comp),
+            r$hr_median, r$ci[1], r$ci[2],
+            tau_median = r$tau_median, PI_low = r$pi[1], PI_hi = r$pi[2],
+            extra_name = "P(HR<1);P(HR<0.9);P(HR<0.8)",
+            extra_value = sprintf("%.3f;%.3f;%.3f", r$p1, r$p09, r$p08),
+            label = LBL_REV,
+            note = paste0("DP-56: reported with equal prominence to the frequentist common-effect row; ",
+                          "k = 2; inputs read from B_coprimary_inputs.csv (DP-57 c discharged in v06). ",
+                          "DP-70: ", if (sc == 0.5) "primary prior scale" else "prior sensitivity scale",
+                          "; the composite carries all three scales because at k = 2 the posterior is ",
+                          "more sensitive to the prior on tau, not less."))
+  }
+} else {
+  cat("\nSection H: F_composite_death_HFH common-effect row not found in MASTER_RESULTS; the",
+      "composite Bayesian synthesis is skipped (QMD 02 v16 must render first).\n")
+}
+
+# v09 (DP-64): section H is complete here. Everything it computed goes to disk BEFORE the figure.
+flush_ext("H")
+writeLines(c(
+  paste("BAYES_CONSOLE_LOG.txt written", format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
+        "by", QMD_SELF),
+  "DP-47 specification: half-normal prior on tau on the log scale, scale 0.5 primary with 1.0 and",
+  "0.25 as sensitivities; effect prior normal(0, 4) on the log scale, effectively flat.",
+  "",
+  "COVERAGE: all three prior scales on all three outcomes, nine posterior summaries in nine rows.",
+  "DP-70 (2026-09-04) extended the composite from HN(0.50) alone to all three scales. The reason is",
+  "the opposite of the one that had kept it at one: with k = 2 the data carry almost no information",
+  "about the between-trial standard deviation, so the posterior is MORE sensitive to the half-normal",
+  "scale there than at k = 4 or k = 5, and the single unreported sensitivity would have sat exactly",
+  "where it bites hardest. v09 and every earlier version reported one scale for the composite.",
+  "",
+  .bay_log), file.path(RES_OUT, "BAYES_CONSOLE_LOG.txt"))
+cat("BAYES_CONSOLE_LOG.txt written:", length(.bay_log), "posterior summary lines\n")
+
+# v30 (DP-260): P formats of the house example QMD and a dry-run export with the earlier drawing as fallback
+p_het_ex <- function(p) if (!is.finite(p)) "P not estimable" else if (p < 0.0001) "P < 0.0001" else sprintf("P = %.4f", p)
+p_all_ex <- function(p) if (!is.finite(p)) "P not estimable" else if (p < 0.0001) "P < 0.0001" else sprintf("P = %.*f", if (p < 0.01) 3L else 2L, p)
+safe_export <- function(stub, draw_new, w_new, h_new, draw_old, w_old, h_old) {
+  err <- local({
+    f_tmp <- tempfile(fileext = ".pdf")
+    grDevices::cairo_pdf(f_tmp, width = w_new, height = h_new)
+    on.exit({ grDevices::dev.off(); unlink(f_tmp) }, add = TRUE)
+    tryCatch({ draw_new(); NULL }, error = function(e) conditionMessage(e))
+  })
+  if (is.null(err)) {
+    export_all(draw_new, stub = stub, width = w_new, height = h_new)
+    cat("HETEROGENEITY FOOTER [", stub, "]: exported in the v30 layout (", w_new, " x ", round(h_new, 2), " in)\n", sep = "")
+  } else {
+    cat("\n*** HETEROGENEITY FOOTER [", stub, "] DRY RUN FAILED: ", err, "\n*** ", stub, " exported in the v29 layout instead.\n", sep = "")
+    export_all(draw_old, stub = stub, width = w_old, height = h_old)
+  }
+}
+# ---- v52 (DP-266): reference forest engine ---------------------------------------------------------------------------------------------
+# v02 (DP-269, 13 Dec 2026): a pooled row (type "sum") with the logical column plain = TRUE is measured and drawn in plain
+# type (F09); every other row is measured and drawn as in v01 (sha256-16 1fc7e610464b5aca).
+# Every forest plot of the project is drawn here in the layout of the house example, Guides n Examples/QMD Example.qmd (author, 13 Dec
+# 2026 17:46 BRT: no Source column, every forest in the house standard, notes moved from the figures to the legends). Columns, left to
+# right: Study | TTVI Events, Total | Control Events, Total | Weight | estimate [95% CI] | forest band. Squares pch 15 sized 0.93 to 1.86 by
+# the square root of the weight and drawn at cex 0.92 x psize, as metafor::forest draws them; the house diamond (#87CEEB, border #4682B4)
+# on the bold "Total (95% CI)" row with the summed events and totals and "100.0%"; under it the heterogeneity line and the test for the
+# overall effect at cex 0.88; an axis of five symmetric ticks (snap system of the example) with every tick labelled and the axis line from
+# the first to the last tick; the red dashed reference line (lty 2, lwd 1.5) drawn up from the axis line to just above the first row; the
+# two-line direction labels ("Favors" over the arm) at cex 0.85 flanking the reference line under the axis. No axis title and no notes:
+# sources, horizons, cohorts, prediction intervals and priors are in the figure legends. Journal adaptations (AHA): no headings on the
+# figure, so panels carry letters; text of 10 point or more at print size, so the canvas is the printed width (6.5 in unless stated) and
+# the columns are placed from measured string widths; if the band cannot hold the five tick labels at the example's cex 0.92, the body
+# text drops to cex 0.85 (10.2 point). DISPLAY ONLY: every number drawn is taken from the object passed in; the engine computes only
+# percent weights, square sizes, the axis and positions. fr_export() dry-runs each figure on a cairo PDF device and, if anything stops,
+# exports the previous drawing instead (QMD 02 v51, QMD 03 v32) and records the stub in FR_FAILED (summary at the end of the document).
+FR <- list(W = 6.5, mai_l = 0.06, mai_r = 0.06, pitch = 0.26, d_hdr = 0.38, d_grp = 0.24, d_sum = 0.40, d_sumsum = 0.30,
+           d_foot1 = 0.27, d_foot = 0.20, d_head = 0.40, d_after_head = 0.27, d_axis = 0.22, pad_top = 0.10, mar_t = 0.06,
+           d_letter = 0.26, tick = 0.06, dh = 0.085, cex_letter = 1.3, gap_band = 0.16, dir_gap_frac = 0.07)
+FR_DIR_LOWER  <- c("Favors", "TTVI", "Favors", "control")   # values below the null favour TTVI (death, hospitalization, harms)
+FR_DIR_HIGHER <- c("Favors", "control", "Favors", "TTVI")   # values above the null favour TTVI (TR reduction, responders, win ratio)
+FR_FAILED <- character(0)
+# measuring device: cairo PDF, as in the dry run and the PDF export. A vector surface does not hint glyph advances, so strwidth() in
+# inches is what the PDF prints; a raster surface may round each advance to a whole pixel (0.01 in at 100 dpi, 1/300 in at 300 dpi)
+fr_scratch <- function(expr) {
+  old <- grDevices::dev.cur()
+  tf <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(tf, width = 8, height = 8)
+  on.exit({ grDevices::dev.off(); if (old > 1) grDevices::dev.set(old); unlink(tf) }, add = TRUE)
+  graphics::plot.new()
+  force(expr)
+}
+# public trial name: drops the internal horizon, cohort or definition suffix ("TRILUMINATE 24m", "Tri.Fr <2+", "TRILUMINATE (572)")
+fr_lab <- function(x) sub("^(TRILUMINATE|TRISCEND II|Tri\\.Fr|TRICAVAL|TRIC-I-HF)([^A-Za-z].*)?$", "\\1", x, perl = TRUE)
+# numbers as printed: sprintf as in the example, with a negative zero printed as zero
+fr_n <- function(x, digits) { s <- sprintf(paste0("%.", digits, "f"), x); sub("^-(0\\.?0*)$", "\\1", s) }
+fr_fmt <- function(est, lo, hi, digits = 2) paste0(fr_n(est, digits), " [", fr_n(lo, digits), "; ", fr_n(hi, digits), "]")
+# tick labels: exact to three decimals where the tick is (0.125, 12.5), otherwise two significant digits (example: signif(at, 2))
+fr_tick_lab <- function(at) {
+  ex <- abs(at * 1000 - round(at * 1000)) < 1e-6
+  val <- ifelse(ex, round(at, 3), signif(at, 2))
+  sub("\\.?0+$", "", formatC(val, format = "f", digits = 6))
+}
+# axis of the example QMD: symmetric factor around 1 snapped to a mantissa, nice midpoints, five ticks
+fr_axis_log <- function(v) {
+  v <- v[is.finite(v) & v > 0]
+  if (!length(v)) stop("FOREST REF: no finite positive value for a ratio axis")
+  req <- max(max(v), 1 / min(v), 1) * 1.05
+  snap <- function(x) {
+    if (!is.finite(x) || x <= 1) return(1)
+    mant <- c(1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12.5, 15, 20)
+    k <- floor(log10(x)); base <- 10^k
+    cands <- sort(unique(c(base * mant, (10^(k + 1)) * mant)))
+    min(cands[cands >= x])
+  }
+  rext <- snap(req); lext <- 1 / rext
+  nice <- c(0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1,
+            1.1, 1.2, 1.3, 1.4, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500, 700, 1000)
+  pick <- function(cand, target) if (length(cand) == 0) NA_real_ else cand[which.min(abs(log(cand) - log(target)))]
+  lmid <- pick(nice[nice > lext & nice < 1], sqrt(lext))
+  rmid <- pick(nice[nice > 1 & nice < rext], sqrt(rext))
+  if (!is.finite(lmid)) lmid <- exp(log(lext) / 2)
+  if (!is.finite(rmid)) rmid <- exp(log(rext) / 2)
+  at <- sort(unique(c(lext, lmid, 1, rmid, rext)))
+  list(at = at, lab = fr_tick_lab(at), ref = 1, u = function(x) (log(x) - log(lext)) / (log(rext) - log(lext)))
+}
+# the same idea on a difference scale: symmetric around the null, extent snapped to a mantissa, ticks at -1, -1/2, 0, 1/2, 1 of it
+fr_axis_lin <- function(v, ref = 0) {
+  v <- v[is.finite(v)]
+  d <- if (length(v)) max(abs(v - ref)) * 1.05 else 1
+  if (!is.finite(d) || d <= 0) d <- 1
+  k <- floor(log10(d)); cand <- 10^k * c(1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10)
+  ext <- min(cand[cand >= d - 1e-12])
+  at <- ref + c(-1, -0.5, 0, 0.5, 1) * ext
+  list(at = at, lab = fr_tick_lab(at), ref = ref, u = function(x) (x - (ref - ext)) / (2 * ext))
+}
+# one line of a forest: type "study" (square and whisker), "sum" (diamond, bold), "head" (bold block heading) or "foot" (footer text)
+fr_lines <- function(type, lab, est = NA_real_, lo = NA_real_, hi = NA_real_, e1 = "", n1 = "", e0 = "", n0 = "", w = "", psz = 1.395)
+  data.frame(type = type, lab = lab, est = est, lo = lo, hi = hi, e1 = e1, n1 = n1, e0 = e0, n0 = n0, w = w, psz = psz,
+             stringsAsFactors = FALSE)
+# heterogeneity and overall-effect lines in the format of the example (k = 2: common effect, DP-37, so no Tau-squared; k > 2: Hartung-Knapp t)
+fr_het_test <- function(m) {
+  if (m$k == 2)
+    c(sprintf("Heterogeneity: Chi² = %.2f, df = %d (%s); I² = %.1f%%", m$Q, as.integer(m$df.Q), p_het_ex(m$pval.Q), 100 * m$I2),
+      sprintf("Test for overall effect: Z = %.2f (%s)", m$statistic.common, p_all_ex(m$pval.common)))
+  else
+    c(sprintf("Heterogeneity: Tau² = %.4f; Chi² = %.2f, df = %d (%s); I² = %.1f%%", m$tau2, m$Q, as.integer(m$df.Q),
+              p_het_ex(m$pval.Q), 100 * m$I2),
+      sprintf("Test for overall effect: t = %.2f, df = %d (%s)", m$statistic.random, as.integer(m$k - 1L), p_all_ex(m$pval.random)))
+}
+# study rows, the Total row and the two footer lines of a meta object; the weights are those of the reported pooled model
+# (random effects, REML with Hartung-Knapp; common effect at k = 2, DP-37); partial count sums print "+NR" (DP-38)
+fr_meta_lines <- function(m, labels, e1 = NULL, n1 = NULL, e0 = NULL, n0 = NULL, tf = exp, tot = "Total (95% CI)", foot = TRUE) {
+  k <- m$k
+  if (length(labels) != k || length(m$TE) != k) stop("FOREST REF: ", length(labels), " labels for k = ", k)
+  if (anyDuplicated(labels)) stop("FOREST REF: duplicated row labels: ", paste(labels, collapse = ", "))
+  com <- k == 2
+  w <- if (com) m$w.common else m$w.random
+  if (length(w) != k || any(!is.finite(w)) || sum(w) <= 0) stop("FOREST REF: no usable weights for '", labels[1], "'")
+  wp <- 100 * w / sum(w)
+  sw <- sqrt(wp); rg <- max(sw) - min(sw)
+  psz <- if (rg > 0) 0.93 + (1.86 - 0.93) * (sw - min(sw)) / rg else rep(1.395, k)
+  cnt <- !is.null(e1)
+  num <- function(x) ifelse(is.na(x), "NR", as.character(x))
+  tot_n <- function(x) if (any(is.na(x))) paste0(sum(x, na.rm = TRUE), "+NR") else as.character(sum(x))
+  st_l <- fr_lines("study", labels, tf(m$TE), tf(m$lower), tf(m$upper),
+                   if (cnt) num(e1) else "", if (cnt) num(n1) else "", if (cnt) num(e0) else "", if (cnt) num(n0) else "",
+                   sprintf("%.1f%%", wp), psz)
+  pe <- if (com) c(m$TE.common, m$lower.common, m$upper.common) else c(m$TE.random, m$lower.random, m$upper.random)
+  sm_l <- fr_lines("sum", tot, tf(pe[1]), tf(pe[2]), tf(pe[3]),
+                   if (cnt) tot_n(e1) else "", if (cnt) tot_n(n1) else "", if (cnt) tot_n(e0) else "", if (cnt) tot_n(n0) else "",
+                   "100.0%", NA_real_)
+  out <- rbind(st_l, sm_l)
+  if (foot) out <- rbind(out, fr_lines("foot", fr_het_test(m)))
+  out
+}
+fr_panel <- function(L, letter = "", scale = "log", ref = NULL, digits = 2, eff = "HR [95% CI]", dir = FR_DIR_LOWER, col1 = "Study") {
+  stopifnot(is.data.frame(L), nrow(L) >= 1, all(L$type %in% c("study", "sum", "head", "foot")), length(dir) == 4L,
+            any(L$type %in% c("study", "sum")))
+  list(L = L, letter = letter, scale = scale, ref = if (is.null(ref)) (if (scale == "log") 1 else 0) else ref,
+       digits = digits, eff = eff, dir = dir, col1 = col1,
+       counts = any(nzchar(c(L$e1, L$n1, L$e0, L$n0))), weights = any(nzchar(L$w)))
+}
+fr_wrap1 <- function(s, maxw, cex) {   # splits a footer at "; " only, never inside an item
+  if (strwidth(s, units = "inches", cex = cex) <= maxw) return(s)
+  parts <- strsplit(s, "; ", fixed = TRUE)[[1]]
+  out <- character(0); cur <- ""
+  for (p in parts) {
+    cand <- if (nzchar(cur)) paste0(cur, "; ", p) else p
+    if (!nzchar(cur) || strwidth(cand, units = "inches", cex = cex) <= maxw) cur <- cand
+    else { out <- c(out, paste0(cur, ";")); cur <- p }
+  }
+  c(out, cur)
+}
+fr_dy <- function(a, b) {   # vertical distance, inches, from a line of type a to the next line of type b
+  if (b == "head") return(FR$d_head)
+  if (a == "head") return(FR$d_after_head)
+  if (b == "foot") return(if (a == "foot") FR$d_foot else FR$d_foot1)
+  if (b == "sum") return(if (a == "sum") FR$d_sumsum else FR$d_sum)
+  if (b == "study") return(if (a == "study") FR$pitch else FR$d_head)
+  FR$pitch
+}
+# layout of all panels of one figure at body cex cx; called on the measuring device. Columns are shared by the panels of a figure.
+fr_plan_at <- function(panels, W, cx) {
+  wmax <- function(s, cex, font = 1) {
+    s <- s[!is.na(s) & nzchar(s)]
+    if (length(s)) max(strwidth(s, units = "inches", cex = cex, font = font)) else 0
+  }
+  cxh <- HOUSE$cex_events; cxf <- HOUSE$cex_foot
+  counts <- isTRUE(panels[[1]]$counts); weights <- isTRUE(panels[[1]]$weights)
+  if (any(vapply(panels, function(p) isTRUE(p$counts) != counts || isTRUE(p$weights) != weights, TRUE)))
+    stop("FOREST REF: the panels of one figure must share their columns")
+  gap <- 0.9 * wmax("M", cx, 2)
+  pin_w <- W - FR$mai_l - FR$mai_r
+  for (j in seq_along(panels)) {
+    L <- panels[[j]]$L
+    e <- L$type %in% c("study", "sum")
+    L$est_s <- ""
+    if (any(e)) L$est_s[e] <- ifelse(is.finite(L$est[e]), fr_fmt(L$est[e], L$lo[e], L$hi[e], panels[[j]]$digits), "Not estimable")
+    panels[[j]]$L <- L
+  }
+  allL <- do.call(rbind, lapply(panels, function(p) p$L))
+  pl <- if (is.null(allL$plain)) rep(FALSE, nrow(allL)) else allL$plain %in% TRUE   # v02: pooled rows in plain type are measured plain
+  st <- allL$type == "study" | (allL$type == "sum" & pl); sm <- allL$type == "sum" & !pl
+  w_study <- max(wmax(allL$lab[st], cx), wmax(allL$lab[sm], cx, 2), wmax(vapply(panels, function(p) p$col1, ""), cx, 2))
+  place <- function(w_study) {
+    cols <- list(); x <- w_study + gap
+    if (counts) {
+      for (nm in c("e1", "n1", "e0", "n0")) {
+        hdr <- if (nm %in% c("e1", "e0")) "Events" else "Total"
+        w <- max(wmax(hdr, cxh, 2), wmax(allL[[nm]][st], cx), wmax(allL[[nm]][sm], cx, 2))
+        cols[[nm]] <- x + w / 2; x <- x + w + gap
+      }
+      d <- (wmax("TTVI", cxh, 2) + wmax("Control", cxh, 2)) / 2 + gap - ((cols$e0 + cols$n0) / 2 - (cols$e1 + cols$n1) / 2)
+      if (d > 0) { cols$e0 <- cols$e0 + d; cols$n0 <- cols$n0 + d; x <- x + d }
+    }
+    if (weights) {
+      w <- max(wmax("Weight", cx, 2), wmax(allL$w[st], cx), wmax(allL$w[sm], cx, 2))
+      cols$w <- x + w / 2; x <- x + w + gap
+    }
+    w_est <- max(wmax(vapply(panels, function(p) p$eff, ""), cx, 2), wmax(allL$est_s[st], cx), wmax(allL$est_s[sm], cx, 2))
+    list(cols = cols, x_est = x, text_w = x + w_est, x_b0 = x + w_est + FR$gap_band)
+  }
+  pc <- place(w_study)
+  for (j in seq_along(panels)) {
+    L <- panels[[j]]$L; e <- L$type %in% c("study", "sum")
+    v <- c(L$est[e], L$lo[e], L$hi[e])
+    panels[[j]]$ax <- if (panels[[j]]$scale == "log") fr_axis_log(v) else fr_axis_lin(v, panels[[j]]$ref)
+  }
+  last_w <- vapply(panels, function(p) wmax(p$ax$lab[length(p$ax$lab)], cx), 0)
+  x_b1 <- pin_w - max(0.10, max(last_w) / 2 + 0.04)
+  # a block heading stays left of the band (it widens the Study column if needed)
+  need <- wmax(allL$lab[allL$type == "head"], cx, 2) + 0.10
+  if (need > pc$x_b0) pc <- place(w_study + (need - pc$x_b0))
+  band <- x_b1 - pc$x_b0
+  if (band < 1.0)
+    return(list(ok = FALSE, why = sprintf("forest band %.2f in (text columns %.2f in of a %.2f in plot width)", band, pc$text_w, pin_w)))
+  # footers stand below the pooled row, where the left half of the band is empty: they may run up to just short of the reference line
+  # (the band centre, the axes being symmetric), and are wrapped at "; " beyond that
+  lim <- pc$x_b0 + band / 2 - 0.10
+  for (j in seq_along(panels)) {
+    L <- panels[[j]]$L; rows <- list()
+    for (i in seq_len(nrow(L))) {
+      if (L$type[i] == "foot") {
+        for (piece in fr_wrap1(L$lab[i], lim, cxf)) { r <- L[i, ]; r$lab <- piece; rows[[length(rows) + 1]] <- r }
+      } else rows[[length(rows) + 1]] <- L[i, ]
+    }
+    panels[[j]]$L <- do.call(rbind, rows)
+  }
+  w_foot <- max(vapply(panels, function(p) wmax(p$L$lab[p$L$type == "foot"], cxf), 0))
+  if (w_foot > lim)
+    return(list(ok = FALSE, why = sprintf("a footer piece of %.2f in passes the reference line at %.2f in", w_foot, lim + 0.10)))
+  for (j in seq_along(panels)) {
+    ax <- panels[[j]]$ax
+    xt <- pc$x_b0 + ax$u(ax$at) * band
+    wl <- strwidth(ax$lab, units = "inches", cex = cx)
+    sep <- diff(xt) - (wl[-1] + wl[-length(wl)]) / 2
+    if (any(sep < 0.05))
+      return(list(ok = FALSE, why = sprintf("tick labels of panel %d only %.3f in apart in a %.2f in band", j, min(sep), band)))
+    if (wmax(panels[[j]]$dir, cxh) + FR$dir_gap_frac * band > band / 2)
+      return(list(ok = FALSE, why = sprintf("direction labels of panel %d wider than half of a %.2f in band", j, band)))
+  }
+  h_tick <- strheight("0", units = "inches", cex = cx)
+  h_dir <- strheight("F", units = "inches", cex = cxh)
+  y_tl <- -(FR$tick + 0.05 + h_tick / 2)
+  y_d1 <- y_tl - h_tick / 2 - 0.10 - h_dir / 2
+  y_d2 <- y_d1 - 1.30 * h_dir
+  mar_b <- -y_d2 + h_dir / 2 + 0.10
+  for (j in seq_along(panels)) {
+    p <- panels[[j]]; L <- p$L; n <- nrow(L)
+    y <- numeric(n)
+    if (n > 1) for (i in 2:n) y[i] <- y[i - 1] - fr_dy(L$type[i - 1], L$type[i])
+    y <- y - (y[n] - (if (L$type[n] == "foot") FR$d_axis else FR$d_axis + 0.06))
+    first <- which(L$type %in% c("study", "sum"))[1]
+    y_hdr <- y[1] + FR$d_hdr
+    y_grp <- if (counts) y_hdr + FR$d_grp else NA_real_
+    y_let <- if (!nzchar(p$letter)) NA_real_ else if (counts) y_grp else y_hdr + FR$d_letter
+    y_top <- max(c(y_hdr, y_grp, y_let), na.rm = TRUE) + FR$pad_top
+    panels[[j]] <- c(p, list(y = y, y_row1 = y[first], y_hdr = y_hdr, y_grp = y_grp, y_let = y_let, y_top = y_top,
+                             mar_t = FR$mar_t, mar_b = mar_b, y_tl = y_tl, y_d1 = y_d1, y_d2 = y_d2,
+                             h = FR$mar_t + y_top + mar_b))
+  }
+  list(ok = TRUE, cx = cx, W = W, pin_w = pin_w, cols = pc$cols, x_est = pc$x_est, text_w = pc$text_w, x_b0 = pc$x_b0,
+       x_b1 = x_b1, band = band, counts = counts, weights = weights, P = panels)
+}
+fr_plan <- function(panels, W = FR$W) {
+  out <- NULL
+  for (cx in c(HOUSE$cex, HOUSE$cex_events)) {
+    out <- fr_scratch(fr_plan_at(panels, W, cx))
+    if (isTRUE(out$ok)) break
+    cat(sprintf("FOREST REF plan at body cex %.2f: %s\n", cx, out$why))
+  }
+  if (!isTRUE(out$ok)) stop("FOREST REF: no layout fits at ", W, " in: ", out$why)
+  out
+}
+# draws one planned panel in the current layout region (1 user unit = 1 inch; the axis line is y = 0)
+fr_draw <- function(P, G, stub) {
+  txt_reset()
+  par(mai = c(P$mar_b, FR$mai_l, P$mar_t, FR$mai_r), xaxs = "i", yaxs = "i", xpd = FALSE, cex = 1)   # cex 1: no layout() reduction
+  plot.new()
+  plot.window(xlim = c(0, G$pin_w), ylim = c(0, P$y_top))
+  cx <- G$cx; cxh <- HOUSE$cex_events; cxf <- HOUSE$cex_foot
+  L <- P$L; y <- P$y
+  if (nzchar(P$letter)) txt_g(0, P$y_let, P$letter, adj = c(0, 0.5), font = 2, cex = FR$cex_letter)
+  txt_g(0, P$y_hdr, P$col1, adj = c(0, 0.5), font = 2, cex = cx)   # "Study" unless the rows are models or strata
+  if (G$counts) {
+    txt_g((G$cols$e1 + G$cols$n1) / 2, P$y_grp, "TTVI", adj = c(0.5, 0.5), font = 2, cex = cxh)
+    txt_g((G$cols$e0 + G$cols$n0) / 2, P$y_grp, "Control", adj = c(0.5, 0.5), font = 2, cex = cxh)
+    for (nm in c("e1", "n1", "e0", "n0"))
+      txt_g(G$cols[[nm]], P$y_hdr, if (nm %in% c("e1", "e0")) "Events" else "Total", adj = c(0.5, 0.5), font = 2, cex = cxh)
+  }
+  if (G$weights) txt_g(G$cols$w, P$y_hdr, "Weight", adj = c(0.5, 0.5), font = 2, cex = cx)
+  txt_g(G$x_est, P$y_hdr, P$eff, adj = c(0, 0.5), font = 2, cex = cx)
+  xm <- function(v) G$x_b0 + P$ax$u(v) * G$band
+  x_ref <- xm(P$ax$ref)
+  # reference line of the example: from the axis line up to just above the first row
+  seg_g(x_ref, 0, x_ref, P$y_row1 + 0.24, col = HOUSE$ref_col, lty = HOUSE$ref_lty, lwd = HOUSE$ref_lwd)
+  for (i in seq_len(nrow(L))) {
+    tp <- L$type[i]; yi <- y[i]
+    if (tp == "head") { txt_g(0, yi, L$lab[i], adj = c(0, 0.5), font = 2, cex = cx); next }
+    if (tp == "foot") { txt_g(0, yi, L$lab[i], adj = c(0, 0.5), cex = cxf); next }
+    fnt <- if (tp == "sum" && !isTRUE(L$plain[i])) 2 else 1   # v02 (DP-269): a pooled row with plain = TRUE in plain type
+    txt_g(0, yi, L$lab[i], adj = c(0, 0.5), font = fnt, cex = cx)
+    if (G$counts) for (nm in c("e1", "n1", "e0", "n0"))
+      if (nzchar(L[[nm]][i])) txt_g(G$cols[[nm]], yi, L[[nm]][i], adj = c(0.5, 0.5), font = fnt, cex = cx)
+    if (G$weights && nzchar(L$w[i])) txt_g(G$cols$w, yi, L$w[i], adj = c(0.5, 0.5), font = fnt, cex = cx)
+    txt_g(G$x_est, yi, L$est_s[i], adj = c(0, 0.5), font = fnt, cex = cx)
+    if (!is.finite(L$est[i])) next
+    ci_ok <- is.finite(L$lo[i]) && is.finite(L$hi[i])   # a row without limits keeps its square and its text, no whisker
+    if (tp == "study") {
+      if (ci_ok) seg_g(xm(L$lo[i]), yi, xm(L$hi[i]), yi, lwd = 1)
+      points(xm(L$est[i]), yi, pch = HOUSE$pch, cex = HOUSE$cex * L$psz[i])
+    } else if (ci_ok) {
+      polygon(xm(c(L$lo[i], L$est[i], L$hi[i], L$est[i])), yi + c(0, FR$dh, 0, -FR$dh),
+              col = HOUSE$diamond_fill, border = HOUSE$diamond_border)
+    }
+  }
+  # axis of the example: every tick labelled, the axis line from the first to the last tick
+  xt <- xm(P$ax$at)
+  segments(min(xt), 0, max(xt), 0, xpd = NA)
+  segments(xt, 0, xt, -FR$tick, xpd = NA)
+  txt_g(xt, P$y_tl, P$ax$lab, adj = c(0.5, 0.5), cex = cx)
+  # two-line direction labels of the example ("Favors" over the arm), flanking the reference line
+  gd <- FR$dir_gap_frac * G$band
+  txt_g(x_ref - gd, P$y_d1, P$dir[1], adj = c(1, 0.5), cex = cxh)
+  txt_g(x_ref - gd, P$y_d2, P$dir[2], adj = c(1, 0.5), cex = cxh)
+  txt_g(x_ref + gd, P$y_d1, P$dir[3], adj = c(0, 0.5), cex = cxh)
+  txt_g(x_ref + gd, P$y_d2, P$dir[4], adj = c(0, 0.5), cex = cxh)
+  overlap_stop(stub)
+  invisible(TRUE)
+}
+# a figure of stacked forest panels, each region exactly as tall as its plan
+fr_figure <- function(panels, W = FR$W, stub = "") {
+  G <- fr_plan(panels, W)
+  hs <- vapply(G$P, function(P) P$h, 0)
+  draw <- function() {
+    layout(matrix(seq_along(hs), ncol = 1), heights = hs)
+    for (j in seq_along(G$P)) fr_draw(G$P[[j]], G, paste0(stub, " panel ", j))
+  }
+  list(draw = draw, W = W, H = sum(hs), G = G)
+}
+# several figures planned together (same columns and band), each drawing the panels listed in its element of parts
+fr_figures_shared <- function(panels, parts, W = FR$W, stub = "") {
+  G <- fr_plan(panels, W)
+  lapply(parts, function(ix) {
+    hs <- vapply(G$P[ix], function(P) P$h, 0)
+    list(draw = function() {
+           layout(matrix(seq_along(ix), ncol = 1), heights = hs)
+           for (j in ix) fr_draw(G$P[[j]], G, paste0(stub, " panel ", j))
+         }, W = W, H = sum(hs), G = G)
+  })
+}
+# dry run on a cairo PDF device, then export_all(); on any error the previous drawing (fallback) is exported and the stub is recorded
+fr_export <- function(stub, build, fallback) {
+  fig <- tryCatch(build(), error = function(e) e)
+  err <- if (inherits(fig, "error")) conditionMessage(fig) else local({
+    f_tmp <- tempfile(fileext = ".pdf")
+    grDevices::cairo_pdf(f_tmp, width = fig$W, height = fig$H)
+    on.exit({ grDevices::dev.off(); unlink(f_tmp) }, add = TRUE)
+    tryCatch({ fig$draw(); NULL }, error = function(e) conditionMessage(e))
+  })
+  if (is.null(err)) {
+    devs0 <- grDevices::dev.list()   # export_all is not exception-safe: a device it opened stays open if a draw fails on it
+    err <- tryCatch({ export_all(fig$draw, stub = stub, width = fig$W, height = fig$H); NULL },
+                    error = function(e) {   # e.g. the edge-ink guard
+                      for (d in setdiff(grDevices::dev.list(), devs0)) grDevices::dev.off(d)   # close it now, before the fallback writes
+                      paste("export_all:", conditionMessage(e)) })
+  }
+  if (is.null(err)) {
+    cat(sprintf("FOREST REF [%s]: exported in the reference layout, %.2f x %.2f in; body text cex %.2f; forest band %.2f in; ticks %s\n",
+                stub, fig$W, fig$H, fig$G$cx, fig$G$band,
+                paste(vapply(fig$G$P, function(P) paste(P$ax$lab, collapse = " "), ""), collapse = " | ")))
+  } else {
+    cat("\n*** FOREST REF [", stub, "] FAILED: ", err, "\n*** ", stub, " exported in its previous layout instead (QMD 02 v51, QMD 03 v32).\n", sep = "")
+    FR_FAILED <<- c(FR_FAILED, stub)
+    fallback()
+  }
+  invisible(is.null(err))
+}
+# F09: bayesian diamond over frequentist line, per outcome
+hkm <- MR[MR$analysis_id == "B_mortality_longest" & MR$model == "random REML HK", ]  # v02
+hkh <- MR[MR$analysis_id == "B_HFH_longest" & MR$model == "random REML HK", ]  # v02
+if (nrow(hkh) != 1) stop("B_HFH_longest (random REML HK) not found in MASTER_RESULTS; ids: ",
+                         paste(grep("^B_", MR$analysis_id, value = TRUE), collapse = ", "))
+f09_old <- function() house_forest("F09_bayesian_forest",   # v33: the v32 drawing, now the fallback
+  labels = c("Mortality: Bayesian (HN 0.5)", "Mortality: REML HKSJ",
+             "First HFH: Bayesian (HN 0.5)", "First HFH: REML HKSJ"),
+  est = c(bay_mortality_longest$hr_median, hkm$estimate, bay_HFH_longest$hr_median, hkh$estimate),
+  lo  = c(bay_mortality_longest$ci[1],   hkm$ci_low,   bay_HFH_longest$ci[1],   hkh$ci_low),
+  hi  = c(bay_mortality_longest$ci[2],   hkm$ci_high,  bay_HFH_longest$ci[2],   hkh$ci_high),
+  diamond_row = c(1, 3),
+  footer = c(sprintf("Prior: tau ~ HN(0.5), mu ~ N(0,4) log scale. Mortality: tau median %.3f; P(HR<1)=%.2f, P(HR<0.9)=%.2f, P(HR<0.8)=%.2f.",
+                     bay_mortality_longest$tau_median, bay_mortality_longest$p1, bay_mortality_longest$p09, bay_mortality_longest$p08),
+             sprintf("First HFH: tau median %.3f; P(HR<1)=%.2f, P(HR<0.9)=%.2f, P(HR<0.8)=%.2f. %s.",
+                     bay_HFH_longest$tau_median, bay_HFH_longest$p1, bay_HFH_longest$p09, bay_HFH_longest$p08, FIG_REV),
+             sprintf("REML HKSJ rows (MASTER): mortality Tau\u00b2 = %.4f, I\u00b2 = %.1f%%; first HFH Tau\u00b2 = %.4f, I\u00b2 = %.1f%%; Chi\u00b2, df and P in Figure 2.",   # v30 (DP-260)
+                     as.numeric(hkm$tau2), 100 * as.numeric(hkm$I2), as.numeric(hkh$tau2), 100 * as.numeric(hkh$I2))),
+  title = "Bayesian and frequentist co-primary syntheses")
+# v33 (DP-266): F09 in the reference layout; both pooled estimates of each outcome are diamonds (Bayesian: posterior median and 95% CrI;
+#  frequentist: REML with Hartung-Knapp, from MASTER_RESULTS). The prior and posterior summaries go to the legend.
+f09_build <- function() {
+  L <- rbind(fr_lines("head", "All-cause mortality"),
+             fr_lines("sum", c("Bayesian random effects", "Frequentist random effects"),
+                      c(bay_mortality_longest$hr_median, as.numeric(hkm$estimate)),
+                      c(bay_mortality_longest$ci[1], as.numeric(hkm$ci_low)),
+                      c(bay_mortality_longest$ci[2], as.numeric(hkm$ci_high))),
+             fr_lines("head", "First heart failure hospitalization"),
+             fr_lines("sum", c("Bayesian random effects", "Frequentist random effects"),
+                      c(bay_HFH_longest$hr_median, as.numeric(hkh$estimate)),
+                      c(bay_HFH_longest$ci[1], as.numeric(hkh$ci_low)),
+                      c(bay_HFH_longest$ci[2], as.numeric(hkh$ci_high))))
+  L$plain <- L$type == "sum"   # v35 (DP-269): the model rows in plain type; only the outcome headings stay bold
+  fr_figure(list(fr_panel(L, eff = "HR [95% CI or CrI]", col1 = "Model")), W = 6.5, stub = "F09")
+}
+fr_export("F09_bayesian_forest", f09_build, f09_old)
+cat(sprintf(paste0("F09 LEGEND TEXT: mortality Bayesian HR %.2f (%.2f-%.2f), tau median %.3f, P(HR<1) %.3f, P(HR<0.9) %.3f, P(HR<0.8) %.3f; ",
+                   "REML HK %.2f (%.2f-%.2f), Tau2 %.4f, I2 %.1f%% | first HFH Bayesian HR %.2f (%.2f-%.2f), tau median %.3f, ",
+                   "P(HR<1) %.3f, P(HR<0.9) %.3f, P(HR<0.8) %.3f; REML HK %.2f (%.2f-%.2f), Tau2 %.4f, I2 %.1f%%\n"),
+            bay_mortality_longest$hr_median, bay_mortality_longest$ci[1], bay_mortality_longest$ci[2], bay_mortality_longest$tau_median,
+            bay_mortality_longest$p1, bay_mortality_longest$p09, bay_mortality_longest$p08,
+            as.numeric(hkm$estimate), as.numeric(hkm$ci_low), as.numeric(hkm$ci_high), as.numeric(hkm$tau2), 100 * as.numeric(hkm$I2),
+            bay_HFH_longest$hr_median, bay_HFH_longest$ci[1], bay_HFH_longest$ci[2], bay_HFH_longest$tau_median,
+            bay_HFH_longest$p1, bay_HFH_longest$p09, bay_HFH_longest$p08,
+            as.numeric(hkh$estimate), as.numeric(hkh$ci_low), as.numeric(hkh$ci_high), as.numeric(hkh$tau2), 100 * as.numeric(hkh$I2)))
+```
+
+## Section I. C7 win ratio pooling and hierarchical components (label: added by registration revision)
+
+```{r section_I}
+# v04: TRIC-I-HF joins the win-ratio pooling (k = 4). Its win ratio is USE = 0 in HR_agg by the
+# ruling of 2026-09-02 precisely because it belongs here and nowhere else.
+wr <- data.frame(trial = c("TRILUMINATE (572)", "Tri.Fr", "TRISCEND II", "TRIC-I-HF"),
+                 est = c(1.84, 2.06, 2.02, 2.42), lo = c(1.40, 1.38, 1.56, 1.76),
+                 hi = c(2.45, 3.08, 2.62, 3.33))
+# guard: the same values must exist in Outcomes_binary win-ratio rows
+wrrows <- sh_bin[grepl("Win ratio", sh_bin$Outcome, ignore.case = TRUE), ]
+stopifnot(nrow(wrrows) >= 3)  # v04: the TRIC-I-HF win ratio comes from UID 5001 Table 2 p.8, not from this sheet
+wr$logTE <- log(wr$est); wr$seTE <- (log(wr$hi) - log(wr$lo)) / (2 * qnorm(0.975))
+mwr <- metagen(TE = wr$logTE, seTE = wr$seTE, studlab = wr$trial, sm = "WR",
+               method.tau = "REML", method.random.ci = "HK")
+add_ext("I_winratio_pooled", "hierarchical win ratio", "12 m", "random REML HK (log WR)", 4,
+        exp(mwr$TE.random), exp(mwr$lower.random), exp(mwr$upper.random), p = mwr$pval.random,
+        tau_median = sqrt(mwr$tau2), PI_low = exp(mwr$lower.predict), PI_hi = exp(mwr$upper.predict),
+        label = LBL_REV,
+        note = paste("Hierarchies are not identical (TRISCEND II includes NYHA and 6MWD; TRIC-I-HF is",
+                     "death, number of HF hospitalisations, KCCQ improvement of at least 15 points):",
+                     "clinical, not statistical, heterogeneity. k = 4 from v04."))
+# components: descriptive, no pooling (no per-component SEs published)
+# v33 (DP-266, C-083): the TRISCEND II annualized heart-failure-hospitalization layer (9.7% vs 10.0% of pairs; UID 1 p.119, also
+#  in the abstract p.115) was missing in v32; TRISCEND II now has six rows in hierarchy order (RVAD or transplantation, with no events,
+#  stays merged with tricuspid intervention as before). Descriptive table only; no estimate reads it.
+comp <- data.frame(
+  trial = c(rep("TRILUMINATE (572)", 4), rep("Tri.Fr", 4), rep("TRISCEND II", 6),
+            rep("TRIC-I-HF", 4)),
+  layer = c("death or TV surgery", "HFH", "KCCQ >=15", "(ties in remainder)",
+            "death", "TV surgery", "HFH", "KCCQ >=15",
+            "death", "RVAD/HTx + TV intervention", "annualized HFH", "KCCQ >=10", "NYHA >=1", "6MWD >=30 m",
+            "death from any cause", "number of HF hospitalisations", "KCCQ >=15", "(ties)"),
+  wins = c("7292 D vs 6938 C", "6096 D vs 5387 C", "18603 D vs 5063 C", "ties: see source",
+           "1192 vs 709", "149 vs 133", "2680 vs 1787", "5264 vs 1875",
+           "14.8% vs 12.5%", "3.2% vs 0.6%", "9.7% vs 10.0%", "23.1% vs 6.0%", "10.2% vs 0.8%", "1.1% vs 0.9%",
+           "4366 D vs 3166 C", "9280 D vs 2871 C", "3263 D vs 929 C", "5276 ties of 29,151 pairs"),
+  source = c(rep("UID 22 | Central Illustration p.239", 4),
+             rep("UID 11 | Table 2 p.128", 4), rep("UID 1 | p.119", 6),
+             rep("UID 5001 | NEJMoa2606934 Fig 1 p.7 + Table S10 p.26", 4)))
+write.csv(comp, file.path(RES_OUT, "I_winratio_components.csv"), row.names = FALSE)
+add_ext("I_winratio_components", "hierarchical components", "12 m", "descriptive table", nrow(wr),
+        NA, NA, NA, label = LBL_DESC,
+        note = "Superiority driven by symptom and QoL layers, not hard-event layers; no per-component SEs published.")
+flush_ext("I")   # v09 (DP-64): before any figure
+# F10 panel A forest + panel B stacked contribution
+# v05: the canvas grows with the number of trials in the pool.
+f10_h <- max(5.2, 2.4 + 0.62 * nrow(wr))
+cat("F10 measured plan: k =", nrow(wr), "trials -> canvas 9.5 x", round(f10_h, 2), "in\n")
+f10_draw <- function(v30 = TRUE) {   # v30 (DP-260): the v29 drawing; with v30 the example-QMD heterogeneity lines in the outer bottom margin
+  txt_reset(); par(mfrow = c(1, 2), family = "sans", oma = if (v30) c(2.6, 0, 0, 0) else c(0, 0, 0, 0))
+  par(mar = c(4.6, 0.5, 2.2, 0.5))
+  # v05: every extent below comes from wr, so panel A cannot lag the pool again.
+  k_wr <- nrow(wr)
+  lgx <- log(range(c(wr$lo, wr$hi, exp(mwr$lower.random), exp(mwr$upper.random))))
+  plot(NA, xlim = c(lgx[1] - 2.6, lgx[2] + 0.5), ylim = c(-0.8, k_wr + 1.4),
+       axes = FALSE, xlab = "", ylab = "")
+  mtx_g(paste0("A. Pooled win ratio (k = ", k_wr, ")"), 3, 0.6, cex = 1.05, font = 2)
+  seg_g(0, -0.3, 0, k_wr + 0.6, col = "red", lty = 2, lwd = 1.5)
+  for (i in seq_len(k_wr)) {
+    y <- k_wr + 1 - i
+    seg_g(log(wr$lo[i]), y, log(wr$hi[i]), y); points(log(wr$est[i]), y, pch = 15, cex = 1.2)
+    txt_g(lgx[1] - 2.5, y, wr$trial[i], cex = 0.92, adj = 0)
+  }
+  polygon(log(c(exp(mwr$lower.random), exp(mwr$TE.random), exp(mwr$upper.random), exp(mwr$TE.random))),
+          0 + c(0, 0.28, 0, -0.28), col = "#87CEEB", border = "#4682B4")
+  txt_g(lgx[1] - 2.5, 0, "Pooled (REML HK)", cex = 0.92, adj = 0)
+  at_wr <- c(0.5, 1, 1.5, 2, 3, 4)
+  at_wr <- at_wr[log(at_wr) >= min(lgx[1], 0) - 0.05 & log(at_wr) <= lgx[2] + 0.05]   # v23: the axis always includes the null (WR = 1) the dashed line marks
+  axis(1, at = log(at_wr), labels = at_wr, cex.axis = 0.92)
+  mtx_g("Win ratio", 1, 2.35, cex = 0.92)
+  overlap_stop("F10 panel A")   # v11 (DP-72 item 2): checked before panel B changes the coordinates
+  txt_reset()
+  par(mar = c(4.6, 4.4, 2.2, 0.5))   # v22: wider left margin so the rotated axis label is not clipped
+  # v05: three comparable layer groups per trial (hard events, hospitalisation, symptoms and
+  # quality of life), one column per trial in wr, in the same order as panel A. The values stay
+  # hardcoded because the published units differ between trials (pair counts in TRILUMINATE,
+  # Tri.Fr and TRIC-I-HF; percentages of pairs in TRISCEND II), which is exactly why the column
+  # is normalised to a share and the axis says share, not count.
+  contrib_list <- list(
+    "TRILUMINATE (572)" = c(7292, 6096, 18603),
+    "Tri.Fr"            = c(1192 + 149, 2680, 5264),
+    "TRISCEND II"       = c(14.8 + 3.2, 9.7, 23.1 + 10.2 + 1.1),
+    "TRIC-I-HF"         = c(4366, 9280, 3263))
+  miss <- setdiff(wr$trial, names(contrib_list))
+  if (length(miss))
+    stop("F10 panel B: no layer contributions for ", paste(miss, collapse = ", "),
+         "; add them before this trial enters the win-ratio pool")
+  contrib <- do.call(cbind, contrib_list[wr$trial])
+  contrib_n <- sweep(contrib, 2, colSums(contrib), "/") * 100
+  nm <- sub(" \\(572\\)", "", wr$trial)
+  bp <- barplot(contrib_n, names.arg = nm,
+                col = c("#4682B4", "#87CEEB", "grey85"), border = "black",
+                cex.names = if (ncol(contrib) > 3) 0.72 else 0.85,
+                ylim = c(0, 132), axes = FALSE,   # v22: headroom above 100 % holds the legend, bars unchanged
+                ylab = "share of device wins (%)", cex.lab = 0.92)
+  axis(2, at = seq(0, 100, 25), cex.axis = 0.92, las = 1)
+  mtx_g("B. Contribution of hierarchical layers", 3, 0.6, cex = 1.05, font = 2)
+  legend("top", inset = c(0, 0), fill = c("#4682B4", "#87CEEB", "grey85"), cex = 0.85, bty = "n",
+         legend = c("hard events (death/surgery/intervention)", "HFH", "symptoms and QoL"))
+  overlap_stop("F10 panel B")
+  if (v30) {
+    pi_wr <- if (is.finite(mwr$lower.predict) && is.finite(mwr$upper.predict))
+      sprintf("; 95%% prediction interval %.2f-%.2f", exp(mwr$lower.predict), exp(mwr$upper.predict)) else ""
+    fl <- c(sprintf("A. Heterogeneity: Tau\u00b2 = %.4f; Chi\u00b2 = %.2f, df = %d (%s); I\u00b2 = %.1f%%%s",
+                    mwr$tau2, mwr$Q, as.integer(mwr$df.Q), p_het_ex(mwr$pval.Q), 100 * mwr$I2, pi_wr),
+            sprintf("A. Test for overall effect: t = %.2f, df = %d (%s)", mwr$statistic.random, as.integer(mwr$k - 1L), p_all_ex(mwr$pval.random)))
+    for (j in seq_along(fl)) mtext(fl[j], side = 1, outer = TRUE, line = 0.4 + 1.0 * (j - 1), adj = 0.01, cex = 0.88)
+  }
+}
+# v33 (DP-266): F10 6.5 in wide, panel A (win ratios by trial and the random-effects pool) in the reference layout above panel B (the
+#  v32 bars of the layer shares, with a panel letter instead of a title and capitalized keys; contribution values copied verbatim from
+#  f10_draw, asserted by the builder script). The v32 drawing is the fallback.
+f10_panel_b <- function() {
+  txt_reset()
+  par(mai = c(0.55, 0.85, 0.40, 0.10), xaxs = "r", yaxs = "r", family = "sans")
+  contrib_list <- list(
+    "TRILUMINATE (572)" = c(7292, 6096, 18603),
+    "Tri.Fr"            = c(1192 + 149, 2680, 5264),
+    "TRISCEND II"       = c(14.8 + 3.2, 9.7, 23.1 + 10.2 + 1.1),
+    "TRIC-I-HF"         = c(4366, 9280, 3263))
+  miss <- setdiff(wr$trial, names(contrib_list))
+  if (length(miss)) stop("F10 panel B: no layer contributions for ", paste(miss, collapse = ", "))
+  contrib <- do.call(cbind, contrib_list[wr$trial])
+  contrib_n <- sweep(contrib, 2, colSums(contrib), "/") * 100
+  barplot(contrib_n, names.arg = fr_lab(wr$trial), col = c("#4682B4", "#87CEEB", "grey85"), border = "black",
+          cex.names = HOUSE$cex_events, ylim = c(0, 132), axes = FALSE, ylab = "Share of device wins (%)", cex.lab = HOUSE$cex)
+  axis(2, at = seq(0, 100, 25), cex.axis = HOUSE$cex, las = 1)
+  legend("top", inset = c(0, 0), fill = c("#4682B4", "#87CEEB", "grey85"), cex = HOUSE$cex_events, bty = "n",
+         legend = c("Hard events (death, surgery or intervention)", "HF hospitalization", "Symptoms and quality of life"))
+  mtext("B", side = 3, line = 0.5, at = grconvertX(FR$mai_l, from = "inches", to = "user"), adj = 0, font = 2, cex = FR$cex_letter)
+  overlap_stop("F10 panel B")
+}
+f10_build <- function() {
+  L <- fr_meta_lines(mwr, fr_lab(wr$trial))
+  st <- which(L$type == "study")   # v34 (DP-267, C-084): the published win ratios and intervals of wr in the study rows
+  stopifnot(identical(L$lab[st], fr_lab(wr$trial)), isTRUE(all.equal(L$est[st], wr$est)))
+  L$lo[st] <- wr$lo; L$hi[st] <- wr$hi
+  G <- fr_plan(list(fr_panel(L, letter = "A", eff = "WR [95% CI]", dir = FR_DIR_HIGHER)), W = 6.5)
+  hA <- G$P[[1]]$h; hB <- 3.6
+  list(draw = function() {
+         layout(matrix(1:2, ncol = 1), heights = c(hA, hB))
+         fr_draw(G$P[[1]], G, "F10 panel A")
+         f10_panel_b()
+       }, W = 6.5, H = hA + hB, G = G)
+}
+fr_export("F10_winratio", f10_build,
+          function() safe_export("F10_winratio", function() f10_draw(TRUE), 9.5, f10_h + 0.52, function() f10_draw(FALSE), 9.5, f10_h))
+cat(sprintf("F10 LEGEND TEXT: random-effects win ratio %.2f (%.2f-%.2f), 95%% prediction interval %.2f-%.2f, k = %d\n",
+            exp(mwr$TE.random), exp(mwr$lower.random), exp(mwr$upper.random), exp(mwr$lower.predict), exp(mwr$upper.predict), mwr$k))
+```
+
+## Section J. C18 baseline TR severity as modifier (label: added by registration revision; k = 1 with strata)
+
+```{r section_J}
+# TRISCEND II 18-month strata (UID 28, Figure 5), verified against Subgroups sheet:
+stopifnot(any(grepl("massive/torrential", sh_sub$Subgroup_level, ignore.case = TRUE)))
+strata <- data.frame(
+  outcome = c("all-cause mortality", "all-cause mortality", "first HFH", "first HFH",
+              "death or HFH", "death or HFH"),
+  stratum = rep(c("severe", "massive/torrential"), 3),
+  rd = c(0.2, -5.8, 9.8, -15.2, 6.0, -14.2),
+  lo = c(-11.6, -17.6, -3.0, -28.9, -9.1, -28.0),
+  hi = c(11.9, 6.0, 22.7, -1.5, 21.0, -0.3))
+strata$se <- (strata$hi - strata$lo) / (2 * qnorm(0.975))
+for (oc in unique(strata$outcome)) {
+  s <- strata[strata$outcome == oc, ]
+  z <- (s$rd[1] - s$rd[2]) / sqrt(s$se[1]^2 + s$se[2]^2)   # Altman-Bland
+  p_int <- 2 * pnorm(-abs(z))
+  add_ext(paste0("J_severity_interaction_", gsub("[^a-z]", "_", tolower(oc))), oc, "18 m",
+          "Altman-Bland interaction on KM risk differences (calculado)", 1,
+          s$rd[2] - s$rd[1], NA, NA, p = p_int, label = LBL_REV,
+          note = sprintf("TRISCEND II strata (UID 28): severe RD %.1f (%.1f to %.1f) vs massive/torrential RD %.1f (%.1f to %.1f); published interaction P NR.",
+                         s$rd[1], s$lo[1], s$hi[1], s$rd[2], s$lo[2], s$hi[2]))
+}
+sev_dist <- data.frame(
+  trial = c("TRILUMINATE (350)", "TRILUMINATE (572)", "Tri.Fr", "TRISCEND II", "TRICAVAL"),
+  severe = c("25.4/29.7", "25.1/28.5", "NR by arm", "47.1/37.6", "14.3 (total)"),
+  massive = c("21.4/18.2", "24.0/18.6", "63 (total)", "23.2/25.6", "14.3 (total)"),
+  torrential = c("50.9/50.9", "48.7/51.5", "28 (total)", "29.7/36.8", "71.4 (total)"),
+  source = c("UID 2 Table S4", "UID 22 Suppl Table 5", "UID 11 p.127", "UID 1 Table 1", "UID 375 p.1508"))
+write.csv(sev_dist, file.path(RES_OUT, "J_baseline_severity_distribution.csv"), row.names = FALSE)
+flush_ext("J")   # v09 (DP-64): before any figure
+mt <- strata[strata$outcome == "first HFH", ]
+f11_old <- function() house_forest("F11_severity",   # v33: the v32 drawing, now the fallback
+  labels = c("HFH 18 m: severe", "HFH 18 m: massive/torrential",
+             "Death or HFH 18 m: severe", "Death or HFH 18 m: massive/torrential"),
+  est = c(9.8, -15.2, 6.0, -14.2) / 100 + 1, lo = c(-3.0, -28.9, -9.1, -28.0) / 100 + 1,
+  hi = c(22.7, -1.5, 21.0, -0.3) / 100 + 1, ref = 1,
+  xticks = c(0.7, 0.85, 1, 1.15, 1.3),
+  xlab = "KM risk difference (TTVR - control) + 1, 18 months",
+  footer = c("Displayed as RD+1 on the house log axis; values are percentage-point differences (source Figure 5).",
+             sprintf("Altman-Bland interaction (calculated): HFH P=%.3f; death or HFH P=%.3f; mortality P=%.3f. %s.",
+                     EXT$p[EXT$analysis_id == "J_severity_interaction_first_hfh"],
+                     EXT$p[EXT$analysis_id == "J_severity_interaction_death_or_hfh"],
+                     EXT$p[EXT$analysis_id == "J_severity_interaction_all_cause_mortality"], FIG_REV)),
+  title = "TRISCEND II by baseline TR severity")
+# v33 (DP-266): F11 in the reference layout on a difference axis (percentage points; v32 drew RD + 1 on a log axis); values from strata.
+#  The risk difference is TTVR minus control in Kaplan-Meier event risk at 18 months (Extracao_TTVI_v17, sheet Subgroups, UID 28 Figure 5),
+#  so values below zero favour TTVI.
+f11_build <- function() {
+  lv <- c("severe" = "Severe", "massive/torrential" = "Massive or torrential")
+  s_h <- strata[strata$outcome == "first HFH", ]; s_c <- strata[strata$outcome == "death or HFH", ]
+  stopifnot(nrow(s_h) == 2, nrow(s_c) == 2, all(s_h$stratum %in% names(lv)), all(s_c$stratum %in% names(lv)))
+  L <- rbind(fr_lines("head", "First HF hospitalization, 18 months"),
+             fr_lines("study", unname(lv[s_h$stratum]), s_h$rd, s_h$lo, s_h$hi),
+             fr_lines("head", "Death or HF hospitalization, 18 months"),
+             fr_lines("study", unname(lv[s_c$stratum]), s_c$rd, s_c$lo, s_c$hi))
+  fr_figure(list(fr_panel(L, scale = "lin", ref = 0, digits = 1, eff = "RD [95% CI]", dir = FR_DIR_LOWER, col1 = "Stratum")),
+            W = 6.5, stub = "F11")
+}
+fr_export("F11_severity", f11_build, f11_old)
+cat(sprintf("F11 LEGEND TEXT: Altman-Bland interaction P (calculated): first HFH %.3f; death or HFH %.3f; mortality %.3f\n",
+            EXT$p[EXT$analysis_id == "J_severity_interaction_first_hfh"], EXT$p[EXT$analysis_id == "J_severity_interaction_death_or_hfh"],
+            EXT$p[EXT$analysis_id == "J_severity_interaction_all_cause_mortality"]))
+```
+
+## Section K. C11 absolute risk difference and NNT over time (label: added by registration revision; k = 3, TRILUMINATE 572 + TRISCEND II + TRIC-I-HF, declared)
+
+```{r section_K}
+# STRUCTURAL DECLARATION (relayed to the coordinator): IPD_RECONSTRUCTED_v07 still has NO death
+# or HFH curves for Tri.Fr (only CV death and MACE) and NO curves for TRICAVAL. The spec
+# anticipated k = 4 (mortality) and k = 3 (HFH). v13 (DP-105): TRIC-I-HF joins with curves
+# anchored to the published estimates at 0, 365 and 1095 days, so THE ACHIEVABLE CURVE-BASED
+# SYNTHESIS RISES FROM k = 2 TO k = 3 for both outcomes: TRILUMINATE (572 cohort) + TRISCEND II
+# + TRIC-I-HF. Declared here, in the figure note and in MASTER_RESULTS_EXT.
+read_curve <- function(f) { d <- read.csv(file.path(IPD_DIR, f), stringsAsFactors = FALSE)
+  stopifnot(all(c("trial","arm","time","event","time_days") %in% names(d))); d }   # v14: time_days required
+sel <- list(
+  mortality = list(TTVI = c("TRILUMINATE_1y_Death_572_Device.csv", "TRISCEND2_A_death_TTVR.csv",
+                            "TRICIHF_all_cause_death_repair_v04.csv", "CLASP2TR_1y_death_Device.csv"),
+                   Control = c("TRILUMINATE_1y_Death_572_Control.csv", "TRISCEND2_A_death_Control.csv",
+                               "TRICIHF_all_cause_death_medical_v04.csv", "CLASP2TR_1y_death_Control.csv")),
+  hfh = list(TTVI = c("TRILUMINATE_1y_HFH_572_Device.csv", "TRISCEND2_B_hfh_TTVR.csv",
+                      "TRICIHF_first_HFH_repair_v04.csv", "CLASP2TR_1y_HFH_Device.csv"),
+             Control = c("TRILUMINATE_1y_HFH_572_Control.csv", "TRISCEND2_B_hfh_Control.csv",
+                         "TRICIHF_first_HFH_medical_v04.csv", "CLASP2TR_1y_HFH_Control.csv")))   # v37 (DP-272): + CLASP II TR
+for (oc in names(sel)) for (a in names(sel[[oc]]))
+  for (f in sel[[oc]][[a]]) if (!f %in% ipd_files)
+    stop("Section K: expected curve file missing: ", f, ". Inventory: ", paste(ipd_files, collapse = ", "))
+
+km_inc <- function(d, tgrid) {
+  # v14 (DP-111): the column time carries each trial's NATIVE unit (days for TRILUMINATE and
+  # TRIC-I-HF, months for TRISCEND II), so v11 to v13 read TRILUMINATE at 1, 6 and 12 DAYS against
+  # TRISCEND II at 1, 6 and 12 months. The fit is on months from time_days, converted here,
+  # immediately before survfit, so that every bootstrap resample goes through the same conversion.
+  d$time <- d$time_days / 30.4375
+  stopifnot(max(d$time) <= 40)
+  fit <- survfit(Surv(time, event) ~ 1, data = d)
+  1 - summary(fit, times = tgrid, extend = TRUE)$surv }
+tgrid <- c(1, 6, 12)   # months. v14: NOT extended. Beyond 12 m only TRIC-I-HF carries data in this
+                       # selection (TRISCEND II curves end at 12 m; the TRILUMINATE 2-year death curves
+                       # are not in sel), so an 18- or 24-month "pooled" RD would be a one-trial
+                       # quantity under a k = 3 label, and 24-month reads are crossover-affected (DP-46).
+boot_rd <- function(oc, B = 1000) {
+  arms <- lapply(sel[[oc]], function(fs) lapply(fs, read_curve))
+  point <- sapply(seq_along(tgrid), function(i) {
+    inc <- sapply(c("TTVI", "Control"), function(a)
+      km_inc(do.call(rbind, arms[[a]]), tgrid[i]))
+    inc["Control"] - inc["TTVI"] })
+  reps <- matrix(NA_real_, B, length(tgrid))
+  for (b in 1:B) {
+    res <- lapply(c("TTVI", "Control"), function(a)
+      do.call(rbind, lapply(arms[[a]], function(d) d[sample(nrow(d), replace = TRUE), ])))
+    names(res) <- c("TTVI", "Control")
+    reps[b, ] <- sapply(seq_along(tgrid), function(i)
+      km_inc(res$Control, tgrid[i]) - km_inc(res$TTVI, tgrid[i]))
+  }
+  list(point = point, lo = apply(reps, 2, quantile, 0.025), hi = apply(reps, 2, quantile, 0.975))
+}
+rd_all <- list()
+for (oc in names(sel)) {
+  r <- boot_rd(oc); rd_all[[oc]] <- r
+  for (i in seq_along(tgrid)) {
+    nnt <- if (r$lo[i] > 0 || r$hi[i] < 0) sprintf("%.0f", 1 / r$point[i]) else "NNT nao estimavel"
+    add_ext(paste0("K_rd_", oc, "_", tgrid[i], "m"), oc, paste0(tgrid[i], " m"),
+            "pooled KM RD, within-trial bootstrap x1000, seed 20260816", 4,   # v37: k = 4
+            r$point[i], r$lo[i], r$hi[i], extra_name = "NNT", extra_value = nnt,
+            label = LBL_REV,
+            note = paste0("k = 4 (TRILUMINATE 572 + TRISCEND II + TRIC-I-HF + CLASP II TR, v37 DP-272; CLASP II TR from TCT 2026 slides, conference-only): Tri.Fr publishes no death/HFH KM at 1 y, TRICAVAL none, TRAVEL III a first-HFH curve to 6 months only; ",
+                          "declared deviation from the spec's k = 4/3. v14 (DP-111): months from time_days; v11 to v13 rows were invalid (native units mixed). ",
+                          "The TRIC-I-HF curves read are the vector extraction KM_DIGITIZED_TRICIHF_v04 (DP-113), which replaced the raster v03 digitisation and its early-gap artefact (CHANGELOG 2026-09-05); reconstruction uncertainty remains."))
+  }
+}
+flush_ext("K")   # v09 (DP-64): before any figure
+# v09 GEOMETRY. The note was drawn with mtext(side = 1, adj = 0) while mfrow was still 1 x 2, so it
+# was anchored to the SECOND panel's plot region and had 3.91 in of canvas to its right against the
+# 8.92 to 9.13 in it measures: an overflow of about 5.2 in, and this figure had never rendered, so
+# nobody had seen it. v11 (DP-72 items 2 and 5, and DP-65 for going past the letter of the ruling):
+# the v10 repair reserved the band with oma and drew into it with par(fig = ), and the render then
+# MEASURED the note 0.33 in away from where the code computed it, with the reserved band left empty.
+# The cause is that par("fig") is in fractions of the DISPLAY region, which is the device minus the
+# outer margins, so a fig band anchored at 0 sits on top of the oma rather than inside it. oma is
+# therefore gone: both panels and the note now get explicit fig regions of the whole device, where
+# fig fractions and device fractions are the same thing and the arithmetic cannot be misread. mfrow
+# goes with it, which also lets each panel reset and check the overlap registry on its own
+# coordinate system, which is DP-72 item 2. The canvas still grows so that the rotated y label,
+# which measures 2.34 in on this device, is never longer than the plot region it is centred on.
+f12_avail <- 9.5 * (1 - 0.011)
+f12_ylab  <- "Risk difference, control minus TTVI (percentage points)"   # v33 (DP-266): in words
+f12_note  <- character(0)   # v33 (DP-266): the note is in the legend of Figure S9 (k = 3 cohorts, months = days / 30.4375, crossover, 12-month end)
+f12_oma   <- 0   # v33 (DP-266): no note band
+f12_h     <- max(4.6, str_in(f12_ylab, 0.92) + 0.2 + (f12_oma + 4.6 + 2.2) * CSI_L)
+cat(sprintf("F12 measured plan: note -> %d wrapped lines at %.2f in; oma[1] %.2f lines; y label %.2f in; canvas 9.50 x %.2f in\n",
+            length(f12_note), f12_avail, f12_oma, str_in(f12_ylab, 0.92), f12_h))
+f12_band <- f12_oma * CSI_L / f12_h        # the note band, as a fraction of the whole device
+export_all("F12_rd_nnt", width = 9.5, height = f12_h, draw = function() {
+  par(family = "sans")
+  panels <- names(sel)
+  for (i in seq_along(panels)) {
+    oc <- panels[i]; r <- rd_all[[oc]]
+    txt_reset()                              # v11: each panel is checked in its OWN coordinates
+    par(fig = c((i - 1) / 2, i / 2, f12_band, 1), mar = c(4.6, 4.2, 2.2, 0.8),
+        new = (i > 1))
+    plot(tgrid, 100 * r$point, type = "b", pch = 15, ylim = 100 * range(c(r$lo, r$hi, 0)),
+         xlab = "Months since randomization", ylab = f12_ylab,
+         cex.axis = 0.92, cex.lab = 0.92, axes = TRUE)
+    polygon(c(tgrid, rev(tgrid)), 100 * c(r$lo, rev(r$hi)), col = adjustcolor("#87CEEB", 0.5), border = NA)
+    polyline_g(tgrid, 100 * r$point, type = "b", pch = 15)
+    abline(h = 0, col = "red", lty = 2, lwd = 1.5)
+    mtx_g(c("A", "B")[i], 3, 0.6, adj = 0, cex = FR$cex_letter, font = 2)   # v33 (DP-266): panel letter (A mortality, B first HFH; legend)
+    overlap_stop(paste0("F12 panel ", i, " (", oc, ")"))
+  }
+  txt_reset()
+  band_note(f12_note, band_frac = f12_band, cex = 0.88, inset = 0.011, stub = "F12_rd_nnt")
+})
+```
+
+## Section L. C15 natural history under medical therapy and crossover (label: descriptive)
+
+```{r section_L}
+ctrl <- lapply(c("TRILUMINATE_1y_Death_572_Control.csv", "TRISCEND2_A_death_Control.csv"), read_curve)
+ctrl_h <- lapply(c("TRILUMINATE_1y_HFH_572_Control.csv", "TRISCEND2_B_hfh_Control.csv"), read_curve)
+cd <- do.call(rbind, ctrl); ch <- do.call(rbind, ctrl_h)
+# v14 (DP-111): months from time_days, converted immediately before each survfit (as in Section K);
+# v11 to v13 read TRILUMINATE at 12 DAYS here, and F13 drew that curve.
+cd$time <- cd$time_days / 30.4375; stopifnot(max(cd$time) <= 40)
+f1 <- survfit(Surv(time, event) ~ 1, data = cd); s1 <- summary(f1, times = 12, extend = TRUE)
+ch$time <- ch$time_days / 30.4375; stopifnot(max(ch$time) <= 40)
+f2 <- survfit(Surv(time, event) ~ 1, data = ch); s2 <- summary(f2, times = 12, extend = TRUE)
+add_ext("L_control_mortality_12m", "all-cause mortality (pooled control arm)", "12 m",
+        "pooled KM (k = 2 with curves; see note)", 2, 1 - s1$surv,
+        1 - min(1, s1$surv + qnorm(0.975) * s1$std.err), 1 - max(0, s1$surv - qnorm(0.975) * s1$std.err),
+        label = LBL_DESC,
+        note = "Curve-based pooled control arm covers TRILUMINATE 572 + TRISCEND II only (declared); Tri.Fr and TRICAVAL control courses summarised from counts in the manuscript text.")
+add_ext("L_control_hfh_12m", "first HFH (pooled control arm)", "12 m",
+        "pooled KM (k = 2 with curves)", 2, 1 - s2$surv,
+        1 - min(1, s2$surv + qnorm(0.975) * s2$std.err), 1 - max(0, s2$surv - qnorm(0.975) * s2$std.err),
+        label = LBL_DESC, note = "Same coverage declaration as mortality row.")
+crossover <- data.frame(
+  item = c("eligible controls", "crossed over by 2 y", "within 6 m of the 1-y visit",
+           "mean gap 1-y visit to procedure", "TR moderate-or-less after crossover",
+           "KCCQ change post-crossover", "diuretic dose pre-crossover", "pure-control diuretic dose",
+           "pure-control TR", "pure-control KCCQ"),
+  value = c("241", "142 (59%)", "92%", "89 +/- 66 days", "81% (41% mild-or-less)",
+            "+12.8 points (1 y to 2 y)", "64.2 +/- 51.7 -> 88.4 +/- 181.0 mg",
+            "66.3 +/- 64.4 -> 66.9 +/- 58.7 mg (no change)",
+            "no significant change; 16/41 (39%) >=1 grade reduction", "+7.0 (1 y); +10.3 (2 y)"),
+  source = "UID 18 pp.1634-1635 + Tables S4-S7; Extracao_TTVI_v11 Medication/Echo/Outcomes_continuous")
+write.csv(crossover, file.path(RES_OUT, "L_crossover_natural_history.csv"), row.names = FALSE)
+flush_ext("L")   # v09 (DP-64): before any figure
+# v09 GEOMETRY. This note is the only one in the file that already fitted: it measures 5.2 to 5.7 in
+# against 7.66 in available, and its line 3.4 leaves 0.11 in of clearance at the bottom. It is
+# routed through the same measured engine anyway, so that it FITS BY MEASUREMENT rather than by
+# luck, and so that a future edit to the wording cannot silently push it off the canvas.
+F13_COL <- "#4682B4"   # v33 (DP-266): death, the control stroke of the house Kaplan-Meier style (QMD 02 v52); v28 #089599
+F13_COL2 <- "#4682B4"; F13_BAND2 <- "#CFEBF7"   # v36 (DP-269): first HF hospitalization in the control blue and band, dashed (v33: #089921 on #9CFFAD)
+# v29 (DP-259; author, 12 Dec 2026 21:50 BRT): the author's control colour fills the pointwise 95% bands (survfit log intervals, the
+#  intervals of the L_control rows) of both curves and the legend keys, as in F04, F16 and his example images; v28 drew the curves alone.
+F13_BAND <- "#CFEBF7"   # v33 (DP-266): control band of QMD 02 v52; v29 #D7F9FA
+f13_band <- function(fit) {   # v29: step polygon of the pointwise 95% band; level i holds from time i to time i + 1
+  t <- c(0, fit$time); s <- c(1, fit$surv); lo <- c(1, fit$lower); up <- c(1, fit$upper)
+  lo[!is.finite(lo)] <- s[!is.finite(lo)]; up[!is.finite(up)] <- s[!is.finite(up)]
+  n <- length(t); x <- as.vector(rbind(t[-n], t[-1]))
+  list(x = c(x, rev(x)), y = c(as.vector(rbind(up[-n], up[-n])), rev(as.vector(rbind(lo[-n], lo[-n])))))
+}
+f13_plan <- list(lines = character(0), bot = 4.0, l0 = 3.4)   # v33 (DP-266): the note is in the legend
+f13_h <- max(4.6, str_in("Survival free of event", 0.92) + 0.2 + (f13_plan$bot + 2.2) * CSI_L)
+cat(sprintf("F13 measured plan: note -> %d wrapped lines at %.2f in; mar[1] %.2f lines; canvas 8.50 x %.2f in\n",
+            length(f13_plan$lines), 8.5 - 4.2 * CSI_L, f13_plan$bot, f13_h))
+export_all("F13_control_arm", width = 8.5, height = f13_h, draw = function() {
+  txt_reset(); par(mar = c(f13_plan$bot, 4.2, 0.8, 0.8), family = "sans")   # v33: no title
+  plot(f1, conf.int = FALSE, xlab = "", ylab = "Survival free of event",   # v15: xlab drawn below, not by plot()
+       xlim = c(0, 13), ylim = c(0.6, 1), cex.axis = 0.92, cex.lab = 0.92, lwd = 2, col = F13_COL)
+  b1 <- f13_band(f1); b2 <- f13_band(f2)   # v36 (DP-269): one colour; band 2 lighter, translucent, so that the overlap is darker
+  polygon(b1$x, b1$y, col = grDevices::adjustcolor(F13_BAND, alpha.f = 0.75), border = NA)
+  polygon(b2$x, b2$y, col = grDevices::adjustcolor(F13_BAND2, alpha.f = 0.55), border = NA)
+  box()                                                                                         # v29: frame over the bands
+  lines(f1, conf.int = FALSE, lty = 1, lwd = 2.2, col = F13_COL)                                # v29: curves over the bands
+  lines(f2, conf.int = FALSE, lty = 2, lwd = 2.2, col = F13_COL2)   # v36 (DP-269): dashed (v33 to v35: dotted, green)
+  mtx_g("Months since randomization", 1, 2.4, cex = 0.92)   # v15: the xlab, registered, above the note band
+  seg_g(12, 0.6, 12, 1, col = "black", lty = 2, lwd = 1.5)   # v29: black (author)
+  # v33 (DP-266): the line at 12 months is explained in the legend (crossover permitted in TRILUMINATE); no text on the figure
+  legend("bottomleft", lty = c(1, 2), lwd = 2.2, col = c(F13_COL, F13_COL2), pch = 22, pt.bg = c(F13_BAND, F13_BAND2), pt.cex = 1.8,
+         seg.len = 2.4, bty = "n", cex = 0.92, legend = c("Death", "First HF hospitalization"))   # v36 (DP-269): one colour, line type per outcome; no title
+  geom_side1(f13_plan$lines, 0.88, "F13_control_arm", l0 = f13_plan$l0)
+  for (f in seq_along(f13_plan$lines))
+    mtx_g(f13_plan$lines[f], 1, f13_plan$l0 + FOOT_STEP * (f - 1), cex = 0.88, adj = 0)
+  overlap_stop("F13_control_arm")
+})
+```
+
+## Section M. C6 loop diuretic dose (label: added by registration revision; k = 2 pooled, DP-48 imputation)
+
+```{r section_M}
+# Arm-level furosemide-equivalent doses; change SD imputed per DP-48 (r = 0.5; sens 0.3/0.7).
+med <- data.frame(
+  trial = c("TRILUMINATE", "TRISCEND II"),
+  m_b1 = c(73.3, 93.1), sd_b1 = c(77.7, NA), n_b1 = c(152, 248),
+  m_f1 = c(63.7, 85.7), sd_f1 = c(51.2, NA), n_f1 = c(139, 202),
+  m_b0 = c(78.8, 83.0), sd_b0 = c(94.7, NA), n_b0 = c(161, 131),
+  m_f0 = c(77.3, 101.8), sd_f0 = c(82.0, NA), n_f0 = c(150, 98))
+# TRISCEND II published 95% CIs, not SDs: SD = sqrt(n) * (hi - lo) / 3.92 (calculado)
+ci2sd <- function(lo, hi, n) sqrt(n) * (hi - lo) / (2 * qnorm(0.975))
+med$sd_b1[2] <- ci2sd(82.1, 104.1, 248); med$sd_f1[2] <- ci2sd(74.1, 97.3, 202)
+med$sd_b0[2] <- ci2sd(72.6, 93.4, 131);  med$sd_f0[2] <- ci2sd(85.1, 118.5, 98)
+pool_dose <- function(r) {
+  sdc <- function(s1, s2) sqrt(s1^2 + s2^2 - 2 * r * s1 * s2)   # DP-48
+  d <- data.frame(trial = med$trial,
+    n1 = pmin(med$n_b1, med$n_f1), m1 = med$m_f1 - med$m_b1, s1 = sdc(med$sd_b1, med$sd_f1),
+    n0 = pmin(med$n_b0, med$n_f0), m0 = med$m_f0 - med$m_b0, s0 = sdc(med$sd_b0, med$sd_f0))
+  metacont(n.e = d$n1, mean.e = d$m1, sd.e = d$s1, n.c = d$n0, mean.c = d$m0, sd.c = d$s0,
+           studlab = d$trial, sm = "MD", method.tau = "REML")
+}
+for (r in c(0.5, 0.3, 0.7)) {
+  mm <- pool_dose(r)
+  add_ext(paste0("M_diuretic_MD_r", r), "furosemide-equivalent change (mg/day)", "12 m",
+          sprintf("common effect (DP-37, k = 2); change SD imputado (r=%.1f) per DP-48", r), 2,
+          mm$TE.common, mm$lower.common, mm$upper.common, p = mm$pval.common,
+          label = LBL_REV,
+          note = paste("TRISCEND II 'diuretics' class includes MRA and thiazide (definition heterogeneity).",
+                       if (r != 0.5) "Sensitivity prior r." else "Primary imputation."))
+}
+prim <- EXT[EXT$analysis_id == "M_diuretic_MD_r0.5", ]
+s3 <- EXT[EXT$analysis_id == "M_diuretic_MD_r0.3", ]; s7 <- EXT[EXT$analysis_id == "M_diuretic_MD_r0.7", ]
+if (sign(prim$estimate) != sign(s3$estimate) || sign(prim$estimate) != sign(s7$estimate) ||
+    (prim$p < 0.05) != (s3$p < 0.05) || (prim$p < 0.05) != (s7$p < 0.05))
+  cat("\n*** COORDINATOR FLAG (section M): DP-48 sensitivity changes direction or significance ***\n")
+flush_ext("M")   # v09 (DP-64): before any figure
+# v09 GEOMETRY, TWO DEFECTS, NEITHER EVER SEEN because this figure has never rendered. (1) The note
+# measures 10.47 to 10.71 in against 7.66 in of available width, so it overflowed the right edge by
+# about 3 in; it is now wrapped and the bottom margin grows with the wrap. (2) The rotated y label
+# measures 3.42 to 3.72 in against a plot region only 2.84 in tall on the old 4.2 in canvas, so the
+# label was longer than the axis it labels; the canvas height is now derived from the measured label.
+f14_txt  <- sprintf("Pooled MD %.1f (%.1f to %.1f) mg/day, common effect k = 2. Tri.Fr reports bands only; TRICAVAL narrative. %s.",
+                    prim$estimate, prim$ci_low, prim$ci_high, FIG_REV)
+f14_ylab <- "Change in furosemide-equivalent dose (mg/day)"
+f14_plan <- list(lines = character(0), bot = 4.0, l0 = 3.4)   # v33 (DP-266): the note is in the legend
+cat("F14 LEGEND TEXT:", f14_txt, "\n")
+f14_h    <- max(4.2, str_in(f14_ylab, 0.92) + 0.2 + (f14_plan$bot + 2.2) * CSI_L)
+cat(sprintf("F14 measured plan: note -> %d wrapped lines at %.2f in; mar[1] %.2f lines; y label %.2f in; canvas 8.50 x %.2f in\n",
+            length(f14_plan$lines), 8.5 - 4.2 * CSI_L, f14_plan$bot, str_in(f14_ylab, 0.92), f14_h))
+export_all("F14_diuretic", width = 8.5, height = f14_h, draw = function() {
+  txt_reset(); par(mar = c(f14_plan$bot, 4.2, 0.8, 0.8), family = "sans")   # v33: no title
+  x <- c(0.9, 1.1, 1.9, 2.1)
+  y <- c(med$m_f1[1] - med$m_b1[1], med$m_f0[1] - med$m_b0[1],
+         med$m_f1[2] - med$m_b1[2], med$m_f0[2] - med$m_b0[2])
+  plot(x, y, pch = c(15, 0, 15, 0), cex = 1.4, xlim = c(0.5, 2.5),
+       ylim = range(c(y, 0)) + c(-4, 4), xaxt = "n",
+       xlab = "", ylab = f14_ylab, cex.axis = 0.92, cex.lab = 0.92)
+  axis(1, at = c(1, 2), labels = c("TRILUMINATE", "TRISCEND II"), cex.axis = 0.92)
+  abline(h = 0, col = "red", lty = 2, lwd = 1.5)
+  legend("topleft", pch = c(15, 0), legend = c("TTVI arm", "Control arm"), bty = "n", cex = 0.92)   # v33 (DP-266): no title
+  geom_side1(f14_plan$lines, 0.88, "F14_diuretic", l0 = f14_plan$l0)
+  for (f in seq_along(f14_plan$lines))
+    mtx_g(f14_plan$lines[f], 1, f14_plan$l0 + FOOT_STEP * (f - 1), cex = 0.88, adj = 0)
+  overlap_stop("F14_diuretic")
+})
+```
+
+## Section N. C14 quality-of-life responders by threshold (label: added by registration revision; DP-49)
+
+```{r section_N}
+resp <- data.frame(
+  threshold = c("KCCQ >=15", "KCCQ >=10"),
+  trial = c("TRILUMINATE (572)", "TRISCEND II"),
+  e1 = c(round(0.52 * 249), round(0.664 * 211)), n1 = c(249, 211),
+  e0 = c(round(0.24 * 248), round(0.365 * 96)),  n0 = c(248, 96),
+  src = c("UID 22 Central Illustration (52% vs 24%; counts calculado from analysed n)",
+          "UID 1 Figure 3A (66.4% vs 36.5%; counts calculado)"))
+for (i in 1:2) {
+  mb <- metabin(event.e = resp$e1[i], n.e = resp$n1[i], event.c = resp$e0[i], n.c = resp$n0[i],
+                studlab = resp$trial[i], sm = "RR", method = "MH", MH.exact = TRUE)
+  rd <- resp$e1[i]/resp$n1[i] - resp$e0[i]/resp$n0[i]
+  se_rd <- sqrt(resp$e1[i]/resp$n1[i]*(1-resp$e1[i]/resp$n1[i])/resp$n1[i] +
+                resp$e0[i]/resp$n0[i]*(1-resp$e0[i]/resp$n0[i])/resp$n0[i])
+  nnt <- if (rd - qnorm(0.975)*se_rd > 0) sprintf("%.1f", 1/rd) else "NNT nao estimavel"
+  add_ext(paste0("N_responder_", gsub("[^0-9]", "", resp$threshold[i])), resp$threshold[i], "12 m",
+          "single-trial RR (MH exact); thresholds never pooled (DP-49)", 1,
+          exp(mb$TE.common), exp(mb$lower.common), exp(mb$upper.common), p = mb$pval.common,
+          extra_name = "NNT_responder", extra_value = nnt, label = LBL_REV,
+          note = paste(resp$src[i], "| death-imputation convention per trial: author query pending (DP-49)."))
+}
+add_ext("N_alive_and_well", "alive and well (KCCQ threshold), published", "12 m",
+        "published composite (UID 35)", 1, 74.8/45.9, NA, NA,
+        extra_name = "arms;NNT", extra_value = "74.8% vs 45.9%; NNT 3.5 (2.5-5.5)",
+        label = LBL_REV, note = "Published NNT relayed, not recomputed.")
+flush_ext("N")   # v09 (DP-64): before any figure
+rr <- EXT[grepl("^N_responder_", EXT$analysis_id), ]
+f15_old <- function() house_forest("F15_responders", labels = paste0(rr$outcome, "  (", c("TRILUMINATE 572", "TRISCEND II"), ")"),   # v33: fallback
+  est = rr$estimate, lo = rr$ci_low, hi = rr$ci_high, ref = 1, xticks = c(0.5, 1, 2, 4),
+  xlab = "Risk ratio for responder",
+  footer = c("Thresholds are distinct outcomes and are never pooled; each line prints its threshold.",
+             sprintf("Separate alive-and-well endpoint (TRILUMINATE initial 350; evaluable 147/148): 74.8%% vs 45.9%%, published NNT 3.5 (2.5-5.5). Threshold boundary and death/missingness applicability unresolved. %s.",
+                     FIG_REV)),
+  title = "KCCQ responders by threshold")
+# v33 (DP-266): F15 in the reference layout, one block per threshold (never pooled, DP-49); counts are those of resp (derived from the
+#  published percentages and analysed numbers, calculado), estimates those of the EXT rows.
+f15_build <- function() {
+  r15 <- EXT[EXT$analysis_id == "N_responder_15", ]; r10 <- EXT[EXT$analysis_id == "N_responder_10", ]
+  stopifnot(nrow(r15) == 1, nrow(r10) == 1, resp$threshold[1] == "KCCQ >=15", resp$threshold[2] == "KCCQ >=10")
+  L <- rbind(fr_lines("head", "KCCQ improvement \u2265 15 points"),
+             fr_lines("study", "TRILUMINATE", r15$estimate, r15$ci_low, r15$ci_high,
+                      as.character(resp$e1[1]), as.character(resp$n1[1]), as.character(resp$e0[1]), as.character(resp$n0[1])),
+             fr_lines("head", "KCCQ improvement \u2265 10 points"),
+             fr_lines("study", "TRISCEND II", r10$estimate, r10$ci_low, r10$ci_high,
+                      as.character(resp$e1[2]), as.character(resp$n1[2]), as.character(resp$e0[2]), as.character(resp$n0[2])))
+  fr_figure(list(fr_panel(L, eff = "RR [95% CI]", dir = FR_DIR_HIGHER)), W = 6.5, stub = "F15")
+}
+fr_export("F15_responders", f15_build, f15_old)
+```
+
+## Section O. Post-hoc exploratory (label: post hoc exploratory)
+
+```{r section_O}
+# SIGNATURE GUARD, v08 (DP-52: a guard reproduces the code's OWN expression). The two calls below use
+# metafor::rma, not metafor::rma.uni, so rma is what is checked; rma.uni is kept because rma delegates
+# to it. Verified against the metafor reference manual, where both Usage blocks carry test = "z" with
+# "knha" among its options. CAVEAT STATED RATHER THAN GLOSSED: renv.lock pins metafor 5.0-1, and the
+# two manuals reachable from here document 4.8-0 and 5.1-16, so 5.0-1 is bracketed and not read
+# directly; the argument is present on both sides of it, and this guard is what settles it at render.
+stopifnot("test" %in% names(formals(metafor::rma)),
+          "test" %in% names(formals(metafor::rma.uni)))
+# v02: exact trial strings of B_coprimary_inputs.csv (a 4-char prefix match breaks on "Tri.Fr 12m")
+mods <- data.frame(trial = c("TRILUMINATE 24m", "Tri.Fr 31m", "TRISCEND II 12m", "TRICAVAL 12m",   # v24: Tri.Fr label from QMD 02 v39
+                             "TRIC-I-HF 36m"),
+                   prop_lemod = c(0.876, 0.798, 0.991, 0.0, 0.703))  # TRIC-I-HF: 135/192 at 30 d (UID 5001 p.6)
+mrt <- BC[BC$outcome == "mortality_longest", ]
+stopifnot(nrow(mrt) == 7)  # v04: five trials; v37: BC holds seven (DP-272); O_C1 (HOLD) stays on the five trials of mods, selected by ord
+ord <- match(mods$trial, mrt$trial)
+stopifnot(!anyNA(ord))
+reg <- metafor::rma(yi = mrt$logHR[ord], sei = mrt$SE[ord], mods = ~ mods$prop_lemod,
+                    method = "REML", test = "knha")
+add_ext("O_C1_metareg_TRreduction", "all-cause mortality vs achieved TR<=moderate", "longest",
+        "meta-regression (rma, REML, knha); k = 5: hypothesis-generating only", 5,
+        reg$beta[2], reg$ci.lb[2], reg$ci.ub[2], p = reg$pval[2], label = LBL_POST,
+        note = "Moderator: proportion TR<=moderate at 12 m (0.876/0.798 calculado/0.991/0.0); minimal power at k = 4.")
+add_ext("O_C12_total_vs_first_HFH", "total vs first HFH", "24 m",
+        "side-by-side published estimates, no pooling", 2, NA, NA, NA, label = LBL_POST,
+        note = "TRILUMINATE joint frailty HR 0.72 (upper one-sided 0.93, P=0.02; UID 18); TRISCEND II annualized rates inside win ratio; Tri.Fr NR.")
+add_ext("O_C17_baseline_KCCQ_modifier", "treatment x baseline KCCQ", "12 m",
+        "published interactions, direction divergence reported as finding", 2, NA, NA, NA, label = LBL_POST,
+        note = "UID 35 (TRILUMINATE): benefit larger at LOWER baseline KCCQ (P<0.001). UID 24 (TRISCEND II): benefit consistent across baseline KCCQ. Divergence is the finding.")
+add_ext("O_C4_RV_coupling", "RV size/function/coupling as modifiers", "24 m",
+        "stratum-level P values from congress abstract", 1, NA, NA, NA, label = LBL_POST,
+        note = "UID 679: HFH benefit present with RV dilation (P=0.0079), severe RV dysfunction (P=0.0008), preserved coupling TAPSE/PASP>0.4 (P=0.0024), without severe RA dilation (P=0.0018); tier-5-adjacent, VERIFICAR against full table.")
+add_ext("O_C8_replacement_vs_repair", "device-class subgroup", "12 m",
+        "cross-reference to QMD 02 section G (common effect, k = 2)", 4, NA, NA, NA, label = LBL_POST,
+        note = "Not recomputed here; QMD 02 G rows govern. Indirectness caveat stands.")
+flush_ext("O")   # v09 (DP-64)
+```
+
+## Section P. Descriptive, no pooling (label: descriptive)
+
+```{r section_P}
+desc <- data.frame(
+  id = c("P_C2_mechanism", "P_C3_CIED", "P_C5_renal_hepatic", "P_C10_learning_curve",
+         "P_C13_safety_scales", "P_C19_pacemaker_class", "P_C16_not_pursued"),
+  content = c(
+    "Atrial vs ventricular mechanism: formal panel only in Tri.Fr (supp2 eTable 8); TRISCEND II reports primary/secondary/mixed without arm-wise interaction.",
+    "CIED leads (UID 27, device-treated cohorts): mortality 11.2% vs 10.8% (P=0.90), HFH 16.3% vs 15.9% (P=0.92), SLDA 2.0% vs 8.4% (P=0.03), TR<=moderate 30 d 88% vs 87%.",
+    "Renal/hepatic (UID 104): eGFR/MELD-XI prognostic strata; ANCOVA treatment effect only in successful-TEER + abnormal-baseline stratum (eGFR P=0.022, MELD-XI P=0.0007).",
+    "Enrolment phase (UID 22 Suppl Table 13): annualized HFH interaction P=0.04; confounded with device generation (G4 97.2% in subsequent phase) and COVID era.",
+    "Safety by category: scales discordant (BARC >=3a vs severe vs SAE listing) per T03; umbrella harmonisation only, scale printed per trial.",
+    "New pacemaker by device class: TRISCEND II 45/259 (17.4%) vs 3/133 (2.3%) in all patients and 45/162 (27.8%) vs 3/80 (3.8%) without a pre-existing pacemaker (UID 1 Table 2); TRILUMINATE 2-y KM 7.4% vs 5.7%; Tri.Fr SAE listing; denominators differ (T03).",
+    "C16 (dose >125 mg/d proportion) not pursued: metrics not harmonisable (Tri.Fr bands vs TRISCEND II medians); reason stated in the manuscript."),
+  label = c(LBL_DESC, LBL_DESC, LBL_DESC, LBL_DESC, LBL_DESC, LBL_DESC, "not pursued"))
+write.csv(desc, file.path(RES_OUT, "P_descriptive_notes.csv"), row.names = FALSE)
+for (i in seq_len(nrow(desc)))
+  add_ext(desc$id[i], "see note", NA, "descriptive", NA, NA, NA, NA, label = desc$label[i], note = desc$content[i])
+flush_ext("P")   # v09 (DP-64)
+
+```
+
+## Section Q. DP-54 baseline risk as an effect modifier (label: post hoc exploratory)
+
+```{r section_Q}
+# DP-54. TRIC-I-HF enrolled a heart-failure-enriched population (decompensation within 12 months,
+# or cardiorenal or cardiohepatic syndrome) with one-year control mortality of 17.5 percent against
+# 8 and 5.4 percent in the earlier trials. Baseline risk is therefore analysed as an effect
+# modifier, in two ways, BOTH post hoc exploratory with k = 5 and a single enriched trial.
+BC5 <- BC[BC$outcome == "mortality_longest", ]
+stopifnot(nrow(BC5) == 7)   # v37 (DP-272, DP-273): the k = 7 co-primary mortality set; CLASP II TR and TRAVEL III not enriched
+BC5$enriched <- ifelse(grepl("^TRIC-I-HF", BC5$trial), "HF-enriched", "not enriched")
+# (1) Subgroup contrast: the enriched trial against the others. At k = 1 versus k = 4 this is a
+# between-subgroup test on one trial, which is the weakest form of subgroup analysis; it is
+# reported with that limitation stated, never as evidence of a difference.
+mg_enr <- metagen(TE = BC5$logHR, seTE = BC5$SE, studlab = BC5$trial, sm = "HR",
+                  method.tau = "REML", method.random.ci = "HK", subgroup = BC5$enriched)
+for (g in seq_along(mg_enr$TE.random.w)) {
+  kg <- mg_enr$k.w[g]
+  est <- if (kg == 1) mg_enr$TE.common.w[g] else mg_enr$TE.random.w[g]
+  lo  <- if (kg == 1) mg_enr$lower.common.w[g] else mg_enr$lower.random.w[g]
+  hi  <- if (kg == 1) mg_enr$upper.common.w[g] else mg_enr$upper.random.w[g]
+  add_ext(paste0("Q_DP54_subgroup_", gsub("[^A-Za-z]", "", names(mg_enr$TE.random.w)[g])),
+          "all-cause mortality by enrichment", "longest",
+          paste0("subgroup ", if (kg == 1) "single trial" else "random REML HK", ", k = ", kg),
+          kg, exp(est), exp(lo), exp(hi),
+          label = LBL_POST,
+          note = paste0("DP-54; between-subgroup Q p = ", signif(mg_enr$pval.Q.b.random, 3),
+                        "; one enriched trial only, so the contrast is confounded with every other",
+                        " difference between TRIC-I-HF and the rest (device mix, era, follow-up)"))
+}
+# (2) Meta-regression of the log hazard ratio on the control-arm event rate. Regressing an effect
+# on the observed control rate is biased by regression to the mean, because the control rate enters
+# both sides through sampling error. The bias-aware form regresses on the arcsine-square-root
+# TRANSFORMED average of the two arms, which is the standard correction (Arends 2000; Sharp 1998).
+BC5$rc  <- BC5$e0 / BC5$n0
+BC5$rt  <- BC5$e1 / BC5$n1
+asin_t  <- function(p, n) asin(sqrt(p))          # variance-stabilising, variance 1/(4n)
+BC5$x_naive <- log(pmax(BC5$rc, .Machine$double.eps))
+BC5$x_bias  <- (asin_t(BC5$rt, BC5$n1) + asin_t(BC5$rc, BC5$n0)) / 2
+for (cfg in list(list("naive_log_control_rate", BC5$x_naive,
+                      "biased by regression to the mean; reported only to show the difference"),
+                 list("arcsine_mean_of_arms", BC5$x_bias,
+                      "bias-aware: the moderator is the arcsine-root average of both arms, so the control rate does not appear on both sides, which reduces but does not remove regression-to-the-mean bias (Sharp, Thompson and Altman, BMJ 1996; Arends et al., Stat Med 2000)"))) {
+  fit <- try(metafor::rma(yi = BC5$logHR, sei = BC5$SE, mods = ~ cfg[[2]],
+                          method = "REML", test = "knha"), silent = TRUE)
+  if (inherits(fit, "try-error")) {
+    cat("\nSection Q: meta-regression", cfg[[1]], "did not converge:", conditionMessage(attr(fit, "condition")), "\n")
+    next
+  }
+  add_ext(paste0("Q_DP54_metareg_", cfg[[1]]), "all-cause mortality vs baseline risk", "longest",
+          paste0("meta-regression (rma, REML, knha), k = ", nrow(BC5)), nrow(BC5),
+          exp(fit$b[2]), exp(fit$ci.lb[2]), exp(fit$ci.ub[2]), p = fit$pval[2],
+          extra_name = "R2;tau2_residual", extra_value = sprintf("%.3f;%.4f",
+            ifelse(is.null(fit$R2), NA_real_, fit$R2), fit$tau2),
+          label = LBL_POST,
+          note = paste0("DP-54, ", cfg[[3]],
+                        "; slope is the multiplicative change in the hazard ratio per unit of the moderator;",
+                        " k = ", nrow(BC5), " with one enriched trial: hypothesis-generating only, never a subgroup claim"))
+}
+cat("\n---- DP-54 control-arm event rates (mortality, longest follow-up) ----\n")
+print(data.frame(trial = BC5$trial, e0 = BC5$e0, n0 = BC5$n0,
+                 control_rate = round(BC5$rc, 4), enriched = BC5$enriched))
+flush_ext("Q")   # v09 (DP-64)
+```
+
+```{r write-ext}
+# ---- write MASTER_RESULTS_EXT + session info --------------------------------
+# v08: this guard was verified statically before the render by enumerating every label passed to
+# add_ext across the file: 8 LBL_REV, 7 LBL_POST, 3 LBL_DESC written directly, and the section P loop
+# adding 6 LBL_DESC and one "not pursued" from the desc$label column. Every reachable value is in the
+# allowed set, so this cannot fire on the current file; it stays armed for the next edit.
+stopifnot(all(EXT$label %in% c(LBL_REV, LBL_POST, LBL_DESC, "not pursued")))
+# v09 (DP-64). The ten per-section flushes have already put every row on disk, so this chunk is no
+# longer the only thing standing between a completed analysis and an empty directory. What it adds
+# is RECONCILIATION: it de-duplicates on the (analysis_id, model) pair, keeping the LAST occurrence,
+# reports what it removed, and states whether the reconciled count matches what the flushes wrote.
+key <- paste(EXT$analysis_id, EXT$model, sep = " || ")
+dup <- duplicated(key, fromLast = TRUE)
+if (any(dup))
+  cat("Final reconciliation removed", sum(dup), "duplicate (analysis_id, model) rows:",
+      paste(unique(key[dup]), collapse = "; "), "\n") else
+  cat("Final reconciliation: no duplicate (analysis_id, model) pair; nothing removed\n")
+EXT_FINAL <- EXT[!dup, , drop = FALSE]
+write.csv(EXT_FINAL, EXT_PATH, row.names = FALSE)
+cat("MASTER_RESULTS_EXT rows:", nrow(EXT_FINAL), "| rows written by the section flushes:", .ext_flushed,
+    "| labels:", paste(names(table(EXT_FINAL$label)), table(EXT_FINAL$label), collapse = "; "), "\n")
+cat("FOREST REF SUMMARY:", if (length(FR_FAILED)) paste("v32 FALLBACK used for", paste(FR_FAILED, collapse = ", "))
+    else "every forest of this document drawn in the reference layout of the example QMD", "\n")
+writeLines(capture.output(sessionInfo()),
+           file.path(PROJECT_DIR, "04_ANALYSIS", "SESSION_INFO_extended.txt"))
+```

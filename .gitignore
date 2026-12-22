@@ -1,0 +1,27 @@
+# R and RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# renv: the package library is rebuilt by renv::restore()
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
+
+# Written by a local run of 04_ANALYSIS/QMD/RUN_PIPELINE.R
+.quarto/
+04_ANALYSIS/RUNS/
+04_ANALYSIS/RENDER_LOGS/
+04_ANALYSIS/SESSION_INFO_*.txt
+04_ANALYSIS/QMD/*.html
+04_ANALYSIS/QMD/*_files/
+05_FIGURES/*_1200dpi.tif
+05_FIGURES/FIGURE_MANIFEST.txt
+
+# Python cache of tools/verify_manifest.py
+__pycache__/

@@ -1,0 +1,16 @@
+#trial,TRILUMINATE Pivotal
+#source,UID 18 Circulation 2025 Suppl Fig S1 (600 dpi)
+#panel,TVsurgery_2y_572
+#arm,Device
+#reported_end,97.7
+#n_at_risk_0_180_365_540_730_days,285 263 250 235 201
+#cleaning,"v03: as v02, plus manual merge of the split event at t=9.39/9.70 d and absorption of the 0.07 pp residual into the step at t=686.8 d (6 steps = 6 reported TV surgeries)"
+time_days,surv_pct,surv_prob
+0.0,100.0,1.0
+9.3913,99.6167,0.99617
+46.6435,99.338,0.99338
+64.1739,98.9895,0.9899
+150.2609,98.7108,0.98711
+342.3406,98.0139,0.98014
+686.838,97.6655,0.97665
+730.0,97.6655,0.97665

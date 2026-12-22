@@ -1,0 +1,21 @@
+#trial,TRILUMINATE Pivotal
+#source,UID 18 Circulation 2025 Suppl Fig S1 (600 dpi)
+#panel,TVsurgery_2y_572
+#arm,Control
+#reported_end,95.7
+#n_at_risk_0_180_365_540_730_days,287 257 242 219 183
+#cleaning,"v02: t0 anchored; changes smaller than max(0.12 pp, 0.4*100/n0) merged into the next step (anti-aliasing jitter)"
+time_days,surv_pct,surv_prob
+0.0,100.0,1.0
+27.2348,99.6516,0.99652
+67.3043,99.3728,0.99373
+83.2696,99.0244,0.99024
+92.6609,98.7456,0.98746
+101.4261,98.3275,0.98328
+147.7565,97.9791,0.97979
+262.5671,97.2822,0.97282
+419.7344,96.9338,0.96934
+437.5621,96.6551,0.96655
+474.7815,96.2369,0.96237
+548.5947,95.6098,0.9561
+730.0,95.6098,0.9561

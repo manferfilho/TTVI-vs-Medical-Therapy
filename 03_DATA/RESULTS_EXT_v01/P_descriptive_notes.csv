@@ -1,0 +1,8 @@
+"id","content","label"
+"P_C2_mechanism","Atrial vs ventricular mechanism: formal panel only in Tri.Fr (supp2 eTable 8); TRISCEND II reports primary/secondary/mixed without arm-wise interaction.","descriptive"
+"P_C3_CIED","CIED leads (UID 27, device-treated cohorts): mortality 11.2% vs 10.8% (P=0.90), HFH 16.3% vs 15.9% (P=0.92), SLDA 2.0% vs 8.4% (P=0.03), TR<=moderate 30 d 88% vs 87%.","descriptive"
+"P_C5_renal_hepatic","Renal/hepatic (UID 104): eGFR/MELD-XI prognostic strata; ANCOVA treatment effect only in successful-TEER + abnormal-baseline stratum (eGFR P=0.022, MELD-XI P=0.0007).","descriptive"
+"P_C10_learning_curve","Enrolment phase (UID 22 Suppl Table 13): annualized HFH interaction P=0.04; confounded with device generation (G4 97.2% in subsequent phase) and COVID era.","descriptive"
+"P_C13_safety_scales","Safety by category: scales discordant (BARC >=3a vs severe vs SAE listing) per T03; umbrella harmonisation only, scale printed per trial.","descriptive"
+"P_C19_pacemaker_class","New pacemaker by device class: TRISCEND II 45/259 (17.4%) vs 3/133 (2.3%) in all patients and 45/162 (27.8%) vs 3/80 (3.8%) without a pre-existing pacemaker (UID 1 Table 2); TRILUMINATE 2-y KM 7.4% vs 5.7%; Tri.Fr SAE listing; denominators differ (T03).","descriptive"
+"P_C16_not_pursued","C16 (dose >125 mg/d proportion) not pursued: metrics not harmonisable (Tri.Fr bands vs TRISCEND II medians); reason stated in the manuscript.","not pursued"

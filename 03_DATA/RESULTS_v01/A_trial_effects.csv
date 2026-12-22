@@ -1,0 +1,31 @@
+"trial","outcome","timepoint","followup_used","cohort","source_type","logHR","SE","HR"
+"TRILUMINATE","death",12,"12 m","full 572","reported",0.086178,0.295154,1.09
+"TRILUMINATE","HFH_first",12,"12 m","full 572","reported",-0.083382,0.241683,0.92
+"TRILUMINATE","CV_death",12,"12 m","full 572","reported",0.378436,0.391904,1.46
+"TRILUMINATE","death_or_TVS",12,"12 m","full 572","reported",-0.061875,0.272413,0.94
+"TRILUMINATE","stroke",12,"12 m","full 572","reported",0.00995,0.820134,1.01
+"TRILUMINATE","reintervention_TVS",12,"12 m","full 572","reported",-0.328504,0.585177,0.72
+"Tri.Fr","MACE",12,"12 m","full","reported",-0.248461,0.282146,0.78
+"Tri.Fr","CV_death",12,"12 m","full","reported",-0.510826,0.566134,0.6
+"TRISCEND II","death",12,"12 m","mITT","IPD_cox",-0.135593465331789,0.294702776912665,0.8732
+"TRISCEND II","HFH_first",12,"12 m","mITT","IPD_cox",-0.231537291155826,0.228648125004269,0.7933
+"TRISCEND II","composite_death_HFH",12,"12 m","mITT","IPD_cox",-0.141597623701549,0.195685818337083,0.868
+"TRISCEND II","death_or_TVI",12,"12 m","mITT","IPD_cox",-0.383889074263051,0.261955047751646,0.6812
+"TRILUMINATE","death",24,"24 m","full 572","IPD_cox",0.0442846821552762,0.20651423272504,1.0453
+"Tri.Fr","death",12,"12 m","full","count_approx",-0.5087083232141,0.56622830150095,0.6013
+"Tri.Fr","HFH_first",12,"12 m","full","count_approx",-0.35252268866966,0.359126322297529,0.7029
+"Tri.Fr","CV_death_ipd_crosscheck",12,"12 m","full","IPD_cox",-0.530847136539434,0.570298148207318,0.5881
+"TRICAVAL","death",12,"12 m","full","count_approx",1.125,0.75,3.0802
+"TRILUMINATE","death_ipd_crosscheck_12m",12,"12 m","full 572","IPD_cox",0.0862531783454551,0.295185530008807,1.0901
+"TRILUMINATE","HFH_ipd_crosscheck_12m",12,"12 m","full 572","IPD_cox",-0.0923541681986386,0.241024841725646,0.9118
+"Tri.Fr","MACE_ipd_crosscheck",12,"12 m","full","IPD_cox",-0.276565658187726,0.28494401497574,0.7584
+"Tri.Fr","MACE_reported_dup",12,"12 m","full","reported",-0.248461,0.282146,0.78
+"TRIC-I-HF","death",12,"12 m","full 360","reported",-0.301105,0.286266,0.74
+"TRIC-I-HF","death",36,"36 m","full 360","reported",-0.478036,0.223338,0.62
+"TRIC-I-HF","HFH_first",12,"12 m","full 360","reported",-1.049822,0.176827,0.35
+"TRIC-I-HF","HFH_first",36,"36 m","full 360","reported",-1.049822,0.181878,0.35
+"TRIC-I-HF","composite_death_HFH",36,"36 m","full 360","reported",-0.916291,0.163278,0.4
+"CLASP II TR","death",12,"12 m","mITT 294/148","IPD_cox",0.694052961602511,0.454646816182875,2.0018
+"CLASP II TR","HFH_first",12,"12 m","mITT 294/148","IPD_cox",0.049715034509531,0.293018843188804,1.051
+"TRAVEL III","HFH_first",6,"6 m","FAS 76/42","IPD_cox",-0.617596139334141,0.816624750019988,0.5392
+"TRAVEL III","death",6,"6 m","FAS 76/42","count_approx",-0.633863754213119,1.4831992745924,0.5305

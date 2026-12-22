@@ -1,0 +1,47 @@
+#trial,TRILUMINATE Pivotal (primary cohort n=350)
+#source,UID 2 nejmoa2300525_appendix.pdf page 21 Figure S5 panel B (Freedom from First Heart Failure Hospitalization), vector drawing commands
+#extraction,"DP-112: page content stream tokenised, graphics state tracked, paths in page coordinates; no pixels read for the curve"
+#panel,HFH_350
+#arm,Control
+#arm_colour_in_source,"stroking RGB (1.0, 0.0, 0.0); blue is the TEER group and red the control group, confirmed from the panel B legend swatch and from the printed survival ordering in both panels"
+#axis_calibration,"Figure S5 draws NO tick marks, so the axes are calibrated on the tick LABEL boxes of the same page: 11 y labels (100 to 50 per cent by 5) by least squares, maximum residual 0.275 pt, and 4 x labels (0, 30, 180, 365 days) piecewise linear; the label boxes sit 0.91 pt off the 100 per cent line the two curves of this panel share, and that constant offset (-0.364 pp) is removed by anchoring on S(0) = 100, which is an identity of the estimator and not a printed value"
+#origin,"leftmost drawn point maps to +0.868 d and 100.000 per cent after the offset; time written as 0.000, value capped at 100.0000"
+#reported_end,87.9
+#drawn_end,87.8855
+#reported_30d,97.7
+#drawn_30d,97.7386
+#reported_180d,92.4
+#drawn_180d,92.4083
+#deviation_drawn_minus_printed_pp,"+0.039 at 30 d, +0.008 at 180 d, -0.014 at 365 d"
+#n_at_risk_0_30_180_365_days,175 171 148 130
+#cum_events_0_30_180_365,0 4 13 20
+#published_events_365d,20
+#drawn_steps_to_365d,20
+#events_by_guyot_inversion_of_the_drawn_steps,20
+#truncation,"truncated at the 365-day tick; the terminal row carries the last value to 365.000"
+#rescaling,"none beyond the declared constant axis offset; no re-anchoring to the printed estimates (DP-113)"
+#note,event-free per cent; one row per drawn step carrying the post-step value
+#guard,"DP-114: the anchor guard reads drawn_end, drawn_30d and drawn_180d, not the reported values"
+time_days,surv_pct,surv_prob
+0.0,100.0,1.0
+1.6118,99.3539,0.99354
+6.8183,98.8693,0.98869
+20.9503,98.2232,0.98223
+28.3883,97.7386,0.97739
+45.331,97.0925,0.97093
+57.1053,96.608,0.96608
+64.4643,95.9618,0.95962
+71.0874,95.4773,0.95477
+105.6745,94.8312,0.94831
+131.4309,94.1851,0.94185
+135.1104,93.7005,0.937
+155.7155,93.0544,0.93054
+174.8488,92.4083,0.92408
+216.7064,91.7622,0.91762
+226.2501,91.1161,0.91116
+251.2104,90.47,0.9047
+275.4366,89.8239,0.89824
+307.7382,89.1777,0.89178
+308.4724,88.5316,0.88532
+314.3454,87.8855,0.87886
+365.0,87.8855,0.87886

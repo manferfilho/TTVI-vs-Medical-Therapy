@@ -1,0 +1,18 @@
+#trial,TRILUMINATE Pivotal
+#source,UID 22 JACC 2025 Suppl Fig 1 (docx image ~150 dpi)
+#panel,HFH_222
+#arm,Device
+#reported_end,93.4
+#n_at_risk_0_30_180_365_days,110 108 104 96
+#cleaning,"v02: t0 anchored; changes smaller than max(0.12 pp, 0.4*100/n0) merged into the next step (anti-aliasing jitter)"
+time_days,surv_pct,surv_prob
+0.0,100.0,1.0
+19.3333,99.4048,0.99405
+20.6667,98.9583,0.98958
+68.3408,98.2143,0.98214
+92.5561,97.1726,0.97173
+285.4301,96.2798,0.9628
+296.0394,95.3869,0.95387
+329.8566,94.3452,0.94345
+336.4875,93.3036,0.93304
+365.0,93.3036,0.93304
